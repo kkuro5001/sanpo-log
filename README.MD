@@ -183,6 +183,28 @@ sanpo-log/
 └── docs/         # 仕様書・設計判断の記録(ADR)
 ```
 
+```
+docs/
+├── spec/                  # 仕様書(何を作るか)
+│   ├── features.md        # 機能一覧と優先度
+│   ├── screens.md         # 画面設計・画面遷移
+│   ├── data-model.md      # DB設計(Supabaseとスマホ側)
+│   ├── logic.md           # 提案・ノイズ除去・滞在判定などの考え方
+│   └── non-functional.md  # 応答時間・電池消費などの目標値
+├── adr/                   # 設計判断の記録(なぜそうしたか)
+│   ├── 0001-use-flutter.md
+│   ├── 0002-use-go-for-backend.md
+│   ├── 0003-offline-first.md
+│   └── ...
+├── experiments/           # 実験レポート(どう確かめたか)
+│   └── network-degradation.md
+├── user-test/             # ユーザーテストの記録
+│   └── round1.md
+├── dev-log/               # 週ごとの開発メモ
+│   └── week01.md
+└── privacy-policy.md      # プライバシーポリシー
+```
+
 ---
 
 ## セットアップ
