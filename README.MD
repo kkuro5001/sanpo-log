@@ -3,8 +3,7 @@
 **寄り道が見つかる。歩いた街が残る。電波がなくても途切れない。**
 
 散歩中に「少し先にある、寄り道する価値のある場所」を教えてくれて、歩いた道のりと出会った場所が自分だけの地図として残っていくスマホアプリです。
-路地裏や地下など電波が不安定な場所でも体験が途切れないよう、オフラインファーストと HTTP/3 を軸にした通信設計を行っています。
-
+路地裏や地下など電波が不安定な場所でも体験が途切れないよう、オフラインファーストと HTTP/3 を軸にした通信設計を行っています。サーバーは自宅サーバーで運用し、公開経路は Cloudflare Tunnel、管理用の経路は Tailscale に分けています。
 
 ---
 
@@ -31,7 +30,7 @@
 
 既存の地図アプリは目的地が決まっている人には便利ですが、「何を探すか」を自分で決めて検索する必要があり、目的のない散歩には向いていません。また、多くのアプリは通信できることを前提に作られており、散歩で歩くような路地裏や地下では読み込みが止まってしまいます。さらに、どこを歩いてどこに寄ったかは記憶にしか残らず、次の散歩でもつい同じ道を通ってしまいます。
 
-yorimichi は、こうした課題を次の 3 つのアプローチで解決します。
+sanpo+ は、こうした課題を次の 3 つのアプローチで解決します。
 
 1. **発見する**:歩いているだけで、進行方向の少し先にある見どころを提案する
 2. **振り返る**:歩いた軌跡と立ち寄った場所を、一日の流れとして見返せる
@@ -75,14 +74,23 @@ flowchart LR
     LDB <--> SYNC["同期キュー<br/>先読み"]
   end
 
-  SYNC <-->|"HTTP/3"| API["Go API<br/>Cloud Run"]
+  SYNC <-->|"HTTP/3 (QUIC)"| CF["Cloudflare<br/>エッジ"]
+
+  subgraph HOME["自宅サーバー (Docker)"]
+    CFD["cloudflared"] --> API["Go API"]
+  end
+
+  CF <-->|"Cloudflare Tunnel<br/>(HTTP/2 or 1.1)"| CFD
   API --> REDIS[("Redis<br/>Upstash")]
   API --> PG[("PostgreSQL + PostGIS<br/>Supabase")]
   APP -->|"認証"| AUTH["Supabase Auth"]
   BATCH["スポット収集バッチ"] --> PG
+  ADMIN["管理者の端末"] -.->|"Tailscale<br/>(SSH・監視)"| HOME
 ```
 
 画面はスマホ内のローカル DB だけを読み、サーバーとの通信はその裏側で行います。そのため、通信が遅くても切れても画面は止まりません。
+
+公開経路は Cloudflare Tunnel のみで、自宅ルーターのポートは開けていません。管理用のアクセスは Tailscale 内に閉じています。
 
 ---
 
@@ -91,12 +99,12 @@ flowchart LR
 | 領域 | 技術 |
 |---|---|
 | アプリ | Flutter / Riverpod / drift / geolocator / flutter_map |
-| 通信 | cronet_http(Android)/ cupertino_http(iOS)による HTTP/3 |
-| API | Go / net/http / pgx / sqlc / quic-go |
+| 通信 | cronet_http(Android)/ cupertino_http(iOS)による HTTP/3(Cloudflare エッジで終端) |
+| API | Go / net/http / pgx / sqlc |
 | API 仕様 | OpenAPI(oapi-codegen で Go、OpenAPI Generator で Dart を生成) |
 | DB・認証 | Supabase(PostgreSQL + PostGIS、Auth) |
 | キャッシュ | Upstash Redis |
-| インフラ | Docker / Cloud Run / GitHub Actions |
+| インフラ | Docker / 自宅サーバー / Cloudflare Tunnel / Tailscale / GitHub Actions |
 | データ収集 | Python / Overpass API / DuckDB |
 | 検証 | tc netem / qlog / Wireshark |
 
@@ -119,6 +127,14 @@ flowchart LR
 ### 3. HTTP/3(QUIC)
 散歩中に Wi-Fi とモバイル回線が切り替わっても接続を維持しやすく、パケットロスのある環境にも強い HTTP/3 を採用しています。アプリ内で HTTP/1.1 と HTTP/3 を切り替えられるようにし、比較実験を行いました。
 
+HTTP/3 は Cloudflare のエッジで終端し、Cloudflare から自宅サーバーまでは Tunnel 経由で HTTP/2 または HTTP/1.1 で通信します。この構成にした理由は次のとおりです。
+
+- 自宅回線のポート開放や DDNS が不要になり、公開面を Tunnel だけに絞れる
+- Go 側は通常の HTTP サーバーのままで、運用が単純になる
+- Cloudflare の設定で HTTP/3 の ON/OFF を切り替えられ、同じ経路・同じサーバーで比較実験ができる
+
+HTTP/3 が効くのは「スマホ〜Cloudflare 間」です。この区間が、散歩中に回線が不安定になる部分にあたります。
+
 ### 4. 軌跡データの処理
 GPS の生データにはビル反射などによるノイズが多く含まれるため、次の処理を行っています。
 
@@ -132,6 +148,15 @@ GPS の生データにはビル反射などによるノイズが多く含まれ�
 ### 5. スポットデータの収集とスコアリング
 OpenStreetMap、Foursquare Open Source Places、Wikipedia、自治体のオープンデータを統合し、重複を除いたうえで独自のカテゴリに分類しています。Wikipedia の閲覧数などから「知名度スコア」を算出し、定番と穴場のバランスを調整しています。
 
+### 6. 自宅サーバーの運用とセキュリティ
+サーバーは自宅で運用し、公開と管理の経路を分けています。
+
+- **公開**:Cloudflare Tunnel 経由のみ。ルーターのポートは開けない
+- **管理**:SSH や監視画面は Tailscale 内に閉じる
+- **公開範囲**:外部に公開するのは API だけ
+
+<!-- 自宅 LAN からの分離など、実施した対策を記入する -->
+
 ---
 
 ## 検証結果
@@ -140,6 +165,13 @@ OpenStreetMap、Foursquare Open Source Places、Wikipedia、自治体のオー�
 
 ### 回線劣化環境での比較
 Raspberry Pi をアクセスポイントにし、tc netem で遅延・パケットロスを再現した環境で計測しました。手順とスクリプトは [experiments/](experiments/) にあります。
+
+計測の前提は次のとおりです。
+
+- 計測対象の区間は、スマホ〜Cloudflare エッジ間(tc netem で劣化させる区間)
+- API レスポンスは `Cache-Control: no-store` とし、Cloudflare のキャッシュの影響を排除
+- HTTP/3 の ON/OFF は Cloudflare の設定で切り替え(同一の経路・同一のサーバー)
+- 初回接続は TCP になりうるため、計測前に 1 回通信して Alt-Svc を学習させる
 
 | 条件 | 対策なし | オフラインファースト | + 先読み | + HTTP/3 |
 |---|---|---|---|---|
@@ -168,7 +200,7 @@ Raspberry Pi をアクセスポイントにし、tc netem で遅延・パケッ�
 ## ディレクトリ構成
 
 ```
-sanpo-log/
+sanpo-plus/
 ├── app/          # Flutter アプリ
 ├── backend/      # Go API サーバー
 │   ├── cmd/server/
@@ -179,6 +211,7 @@ sanpo-log/
 │       └── cache/
 ├── data/         # スポット収集スクリプト
 ├── api/          # OpenAPI 仕様書
+├── deploy/       # 自宅サーバー用の Docker Compose・cloudflared の設定
 ├── experiments/  # 回線劣化実験の設定と計測スクリプト
 └── docs/         # 仕様書・設計判断の記録(ADR)
 ```
@@ -195,6 +228,8 @@ docs/
 │   ├── 0001-use-flutter.md
 │   ├── 0002-use-go-for-backend.md
 │   ├── 0003-offline-first.md
+│   ├── 0004-self-hosting-with-cloudflare-tunnel.md
+│   ├── 0005-terminate-http3-at-cloudflare.md
 │   └── ...
 ├── experiments/           # 実験レポート(どう確かめたか)
 │   └── network-degradation.md
@@ -215,6 +250,13 @@ docs/
 - Docker
 - Supabase CLI
 
+自宅サーバーで公開運用する場合は、次も必要です。
+
+- Cloudflare アカウントと独自ドメイン(cloudflared でトンネルを作成)
+- Tailscale(管理用)
+
+ローカルでの開発には、cloudflared と Tailscale は不要です。
+
 ### 1. 環境変数の設定
 ```bash
 cp backend/.env.example backend/.env
@@ -222,13 +264,15 @@ cp app/.env.example app/.env
 # Supabase の URL・キー、Redis の接続先などを記入
 ```
 
-### 2. バックエンドの起動
+### 2. バックエンドの起動(ローカル開発)
 ```bash
 supabase start                 # ローカルの Supabase を起動
 cd backend
 make migrate                   # マイグレーションの実行
 make run                       # API サーバーの起動
 ```
+
+ローカル開発では Tunnel を使わず、HTTP/1.1 で接続します。
 
 ### 3. スポットデータの投入
 ```bash
@@ -243,7 +287,16 @@ flutter pub get
 flutter run
 ```
 
-※ バックグラウンドでの位置取得や通知の動作確認には実機が必要です。
+※ バックグラウンドでの位置取得や通知の動作確認、HTTP/3 の動作確認には実機が必要です。
+
+### 5. 自宅サーバーでの公開運用
+```bash
+cd deploy
+# cloudflared のトークンなどを .env に記入
+docker compose up -d
+```
+
+<!-- Cloudflare 側の設定(HTTP/3 の有効化、キャッシュ無効化)の手順を記入する -->
 
 ---
 
@@ -263,6 +316,7 @@ flutter run
 - GPS のノイズで軌跡が乱れた問題と、その解決方法
 - 電波が切れたときに送信が重複した問題と、冪等性による解決
 - Android で HTTP/3 を使うために Cronet を導入した経緯
+- Cloud Run ではなく自宅サーバー + Cloudflare Tunnel を選んだ経緯と、HTTP/3 の終端位置の判断
 -->
 
 ---
@@ -273,6 +327,7 @@ flutter run
 - ユーザー数が限られているため、スコアリングの妥当性は限られた条件でしか検証できていない
 - iOS と Android で位置取得の挙動に差がある
 - 対象エリアの拡大とデータ更新の自動化
+- HTTP/3 が効くのはスマホ〜Cloudflare 間のみで、Cloudflare〜自宅間は HTTP/2 または HTTP/1.1
 -->
 
 ---
