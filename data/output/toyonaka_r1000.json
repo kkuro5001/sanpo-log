@@ -1,0 +1,1615 @@
+{
+  "elements": [
+    {
+      "type": "node",
+      "id": 2086946360,
+      "lat": 34.7789477,
+      "lon": 135.4626946,
+      "tags": {
+        "historic": "archaeological_site",
+        "name": "大石塚古墳"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2086946363,
+      "lat": 34.7797531,
+      "lon": 135.4629002,
+      "tags": {
+        "historic": "archaeological_site",
+        "name": "小石塚古墳"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4800135422,
+      "lat": 34.7799025,
+      "lon": 135.4674645,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "松江大明神",
+        "name:ja": "松江大明神",
+        "religion": "shinto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4920418899,
+      "lat": 34.7884542,
+      "lon": 135.4623134,
+      "tags": {
+        "addr:block_number": "11",
+        "addr:city": "豊中市",
+        "addr:housenumber": "1",
+        "addr:neighbourhood": "1丁目",
+        "addr:postcode": "560-0021",
+        "addr:province": "大阪府",
+        "addr:quarter": "本町",
+        "amenity": "cafe",
+        "cuisine": "coffee;sandwich;cake",
+        "name": "Holly's Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4920418900,
+      "lat": 34.7890445,
+      "lon": 135.4635287,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "coffee;cafe;lunch",
+        "name": "ぽえむ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957691921,
+      "lat": 34.780047,
+      "lon": 135.4629817,
+      "tags": {
+        "historic": "monument",
+        "name": "史跡大石塚小石塚古墳",
+        "name:ja": "史跡大石塚小石塚古墳"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957875620,
+      "lat": 34.7899145,
+      "lon": 135.4657455,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957877521,
+      "lat": 34.7899167,
+      "lon": 135.4657589,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957957210,
+      "lat": 34.7801664,
+      "lon": 135.4674126,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "俳宗西吟之塔"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957967721,
+      "lat": 34.7898947,
+      "lon": 135.4658125,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "豊中稲荷神社"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4958024415,
+      "lat": 34.7801834,
+      "lon": 135.4674047,
+      "tags": {
+        "artwork_type": "sculpture",
+        "name": "扇塚",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4959208831,
+      "lat": 34.7801502,
+      "lon": 135.4629513,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "史跡大石塚小石塚古墳"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4959208833,
+      "lat": 34.7802471,
+      "lon": 135.4634669,
+      "tags": {
+        "description": "峠三吉氏の詩「序」",
+        "historic": "memorial",
+        "memorial": "stone"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4959218109,
+      "lat": 34.7805787,
+      "lon": 135.4624779,
+      "tags": {
+        "name": "奥内陶芸美術館",
+        "opening_hours": "Tu-Fr,Su 10:00-16:00; Dec 20-31,Jan 01-10 off; PH off",
+        "phone": "+81 6 6852 3842",
+        "tourism": "museum"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4959259168,
+      "lat": 34.7798674,
+      "lon": 135.4653703,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "原田神社 裏参拝道"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4959344031,
+      "lat": 34.7793945,
+      "lon": 135.4663369,
+      "tags": {
+        "historic": "memorial",
+        "material": "stone",
+        "memorial": "stele",
+        "name": "百度石"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4959347056,
+      "lat": 34.7796743,
+      "lon": 135.4659165,
+      "tags": {
+        "historic": "memorial",
+        "material": "stone",
+        "memorial": "stele",
+        "name": "百度石"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4959431664,
+      "lat": 34.7800835,
+      "lon": 135.4674461,
+      "tags": {
+        "historic": "wayside_shrine",
+        "name": "千佛地蔵尊",
+        "note": "地蔵",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4959867387,
+      "lat": 34.7861741,
+      "lon": 135.4638538,
+      "tags": {
+        "historic": "wayside_shrine",
+        "name": "榮地蔵",
+        "note": "地蔵",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4960003296,
+      "lat": 34.7887758,
+      "lon": 135.463689,
+      "tags": {
+        "description": "右 豊中々 梅花女 学校道; 左 箕面街道 桜井谷村 内田 少路 野畑 道",
+        "historic": "memorial",
+        "material": "stone",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5211678521,
+      "lat": 34.7751421,
+      "lon": 135.4718929,
+      "tags": {
+        "amenity": "cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6016716750,
+      "lat": 34.7870717,
+      "lon": 135.4611998,
+      "tags": {
+        "amenity": "library",
+        "name": "とよなか男女共同参画推進センターすてっぷ・情報ライブラリー"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6579655697,
+      "lat": 34.7745577,
+      "lon": 135.4676373,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6579655698,
+      "lat": 34.774559,
+      "lon": 135.4676327,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "三國傳來 降魔座釋尊安置"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6579655699,
+      "lat": 34.7745122,
+      "lon": 135.4675476,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6579655721,
+      "lat": 34.7745374,
+      "lon": 135.4676379,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "新西国第十二番霊場 曹洞宗萩の寺"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6579655733,
+      "lat": 34.7744744,
+      "lon": 135.4676465,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6579655750,
+      "lat": 34.7744786,
+      "lon": 135.4675392,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "大阪みどりの百選 東光院萩の寺"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144794,
+      "lat": 34.7748572,
+      "lon": 135.467726,
+      "tags": {
+        "man_made": "tower"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144811,
+      "lat": 34.7748344,
+      "lon": 135.467672,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144815,
+      "lat": 34.7747328,
+      "lon": 135.4680327,
+      "tags": {
+        "artwork_type": "statue",
+        "name": "西國七福神 第一番霊場",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144818,
+      "lat": 34.7746912,
+      "lon": 135.4680632,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144824,
+      "lat": 34.7746912,
+      "lon": 135.4679804,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144845,
+      "lat": 34.7747625,
+      "lon": 135.4678447,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144852,
+      "lat": 34.7748162,
+      "lon": 135.467853,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144856,
+      "lat": 34.7747873,
+      "lon": 135.4677776,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144866,
+      "lat": 34.7748886,
+      "lon": 135.4676941,
+      "tags": {
+        "artwork_type": "statue",
+        "name": "道了大権現",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144868,
+      "lat": 34.7748369,
+      "lon": 135.4677451,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144870,
+      "lat": 34.7747482,
+      "lon": 135.4677022,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "川崎東照宮御本地堂"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144871,
+      "lat": 34.7747337,
+      "lon": 135.4676881,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "三十三所観世音"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144878,
+      "lat": 34.7746931,
+      "lon": 135.4677308,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "大法輪 お百度石"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144879,
+      "lat": 34.7746139,
+      "lon": 135.4676589,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "皇太子殿下御成婚"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593144883,
+      "lat": 34.7746422,
+      "lon": 135.4676277,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "魯山人観音"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593151285,
+      "lat": 34.7746452,
+      "lon": 135.4676103,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7828073578,
+      "lat": 34.776345,
+      "lon": 135.4710227,
+      "tags": {
+        "historic": "wayside_shrine"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9913683218,
+      "lat": 34.7732563,
+      "lon": 135.4701743,
+      "tags": {
+        "addr:block_number": "11",
+        "addr:housenumber": "46",
+        "addr:neighbourhood": "一丁目",
+        "addr:quarter": "曽根東町",
+        "addr:room": "204",
+        "amenity": "community_centre",
+        "books:language:eo": "yes",
+        "community_centre": "esperanto",
+        "contact:phone": "+81 6-6841-1928",
+        "esperanto": "yes",
+        "level": "1",
+        "name": "関西エスペラント連盟",
+        "name:eo": "Kansaja Ligo de Esperanto-Grupoj",
+        "name:ja": "関西エスペラント連盟",
+        "official_name": "一般社団法人関西エスペラント連盟",
+        "opening_hours": "Mo-Sa 10:00-12:00,13:00-17:00; Su,PH off",
+        "operator": "一般社団法人関西エスペラント連盟",
+        "operator:type": "private",
+        "reservation": "recommended",
+        "short_name:eo": "KLEG",
+        "source": "survey",
+        "toilets": "yes",
+        "toilets:access": "customers",
+        "website": "https://www.kleg.org/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9914276019,
+      "lat": 34.7799697,
+      "lon": 135.4660506,
+      "tags": {
+        "amenity": "cafe",
+        "name": "レトロ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10086469917,
+      "lat": 34.7804228,
+      "lon": 135.4660102,
+      "tags": {
+        "historic": "monument",
+        "name": "能勢街道"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10139380639,
+      "lat": 34.7788179,
+      "lon": 135.4679798,
+      "tags": {
+        "amenity": "community_centre",
+        "name": "桜塚会館"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10815574705,
+      "lat": 34.7768588,
+      "lon": 135.466968,
+      "tags": {
+        "amenity": "cafe",
+        "name": "サロンド イベール 上野"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12366415801,
+      "lat": 34.7734971,
+      "lon": 135.4712351,
+      "tags": {
+        "amenity": "cafe",
+        "contact:instagram": "naka_coffee",
+        "name": "Naka Coffee",
+        "opening_hours": "We-Su 10:00-18:00",
+        "phone": "08029579030",
+        "website": "http://naka-coffee.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13302614379,
+      "lat": 34.7891992,
+      "lon": 135.4660915,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "金禅寺",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13302677732,
+      "lat": 34.7901956,
+      "lon": 135.4708546,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "興立寺",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13302939880,
+      "lat": 34.7903446,
+      "lon": 135.466952,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "カトリック豊中教会",
+        "religion": "christian"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13305548520,
+      "lat": 34.7883579,
+      "lon": 135.4715438,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "日本キリスト教会 豊中中央教会",
+        "religion": "christian"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13318093744,
+      "lat": 34.7861773,
+      "lon": 135.4619945,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "日本キリスト教団 豊中教会",
+        "religion": "christian"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13318254645,
+      "lat": 34.7822191,
+      "lon": 135.45902,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "信行寺",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13387695659,
+      "lat": 34.7781091,
+      "lon": 135.4610229,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "浄久寺",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13387735170,
+      "lat": 34.7778262,
+      "lon": 135.4623873,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "末日聖徒イエス・キリスト教会 岡町ワード",
+        "religion": "christian"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13389788157,
+      "lat": 34.7818722,
+      "lon": 135.4624451,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "根本寺",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13394126943,
+      "lat": 34.7803422,
+      "lon": 135.4722693,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "日本福音ルーテル豊中教会",
+        "religion": "christian"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13409990141,
+      "lat": 34.7758054,
+      "lon": 135.4774889,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "念佛寺",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13566092291,
+      "lat": 34.7870252,
+      "lon": 135.462562,
+      "tags": {
+        "amenity": "cafe",
+        "level": "1",
+        "name": "SKY"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13572927655,
+      "lat": 34.7880946,
+      "lon": 135.4626718,
+      "tags": {
+        "amenity": "cafe",
+        "level": "1",
+        "name": "喫茶 サントス"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13648806422,
+      "lat": 34.7790597,
+      "lon": 135.4629707,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "史蹟 大石塚小石塚古墳"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13648821833,
+      "lat": 34.7775492,
+      "lon": 135.462273,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "国指定史跡 西山氏庭園（青龍庭）"
+      }
+    },
+    {
+      "type": "way",
+      "id": 111324830,
+      "center": {
+        "lat": 34.7742189,
+        "lon": 135.4674911
+      },
+      "tags": {
+        "leisure": "park",
+        "source": "Bing,2007-09"
+      }
+    },
+    {
+      "type": "way",
+      "id": 152768913,
+      "center": {
+        "lat": 34.7831616,
+        "lon": 135.4671349
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "大門公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 152775397,
+      "center": {
+        "lat": 34.7861981,
+        "lon": 135.4720979
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "大曽公園",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 152775485,
+      "center": {
+        "lat": 34.7786069,
+        "lon": 135.4728968
+      },
+      "tags": {
+        "historic": "archaeological_site",
+        "name": "御獅子塚古墳 (Oshishizuka kohun)",
+        "name:en": "Oshishizuka kohun",
+        "name:ja": "御獅子塚古墳",
+        "name:ja_rm": "Oshishizuka kohun"
+      }
+    },
+    {
+      "type": "way",
+      "id": 152775486,
+      "center": {
+        "lat": 34.7737228,
+        "lon": 135.4736719
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "長興寺公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 152775487,
+      "center": {
+        "lat": 34.7794031,
+        "lon": 135.4726685
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "大塚公園",
+        "name:en": "Otsuka Park",
+        "name:ja": "大塚公園",
+        "name:ja_rm": "Otsuka kouen",
+        "wikidata": "Q21652629",
+        "wikipedia": "ja:大塚公園 (豊中市)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 198569062,
+      "center": {
+        "lat": 34.7795374,
+        "lon": 135.4725031
+      },
+      "tags": {
+        "historic": "archaeological_site",
+        "name": "大塚古墳",
+        "name:en": "Otsuka kohun",
+        "name:ja": "大塚古墳",
+        "name:ja_rm": "Otsuka kohun"
+      }
+    },
+    {
+      "type": "way",
+      "id": 198569067,
+      "center": {
+        "lat": 34.780302,
+        "lon": 135.4635129
+      },
+      "tags": {
+        "KSJ2:ADS": "岡町北3-4-2",
+        "KSJ2:AdminArea": "大阪府豊中市",
+        "KSJ2:PubFacAdmin": "市区町村",
+        "amenity": "library",
+        "check_date": "2022-10-09",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "豊中市立岡町図書館",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html",
+        "wikidata": "Q11633223",
+        "wikipedia": "ja:豊中市立岡町図書館"
+      }
+    },
+    {
+      "type": "way",
+      "id": 198569115,
+      "center": {
+        "lat": 34.7792458,
+        "lon": 135.4628
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 237706623,
+      "center": {
+        "lat": 34.7790139,
+        "lon": 135.4787489
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "皿池公園",
+        "source": "http://gis.city.toyonaka.osaka.jp/webgis/index.html"
+      }
+    },
+    {
+      "type": "way",
+      "id": 237709484,
+      "center": {
+        "lat": 34.7781027,
+        "lon": 135.478207
+      },
+      "tags": {
+        "addr:block_number": "3",
+        "addr:city": "大阪府豊中市",
+        "addr:housename": "住吉神社",
+        "addr:housenumber": "41",
+        "addr:postcode": "561-0875",
+        "addr:street": "長興寺北二丁目",
+        "amenity": "place_of_worship",
+        "name": "住吉神社",
+        "religion": "shinto",
+        "source": "http://gis.city.toyonaka.osaka.jp/webgis/index.html"
+      }
+    },
+    {
+      "type": "way",
+      "id": 237709485,
+      "center": {
+        "lat": 34.7782823,
+        "lon": 135.4776903
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "住吉公園",
+        "source": "http://gis.city.toyonaka.osaka.jp/webgis/index.html"
+      }
+    },
+    {
+      "type": "way",
+      "id": 237965262,
+      "center": {
+        "lat": 34.7808023,
+        "lon": 135.4755765
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "下原公園",
+        "source": "http://gis.city.toyonaka.osaka.jp/webgis/index.html"
+      }
+    },
+    {
+      "type": "way",
+      "id": 238871575,
+      "center": {
+        "lat": 34.7852605,
+        "lon": 135.4799053
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "熊野田公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 238919202,
+      "center": {
+        "lat": 34.782947,
+        "lon": 135.4740679
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "栗ヶ丘公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 238919225,
+      "center": {
+        "lat": 34.7845774,
+        "lon": 135.4759447
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "夕日丘公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 239034496,
+      "center": {
+        "lat": 34.7795184,
+        "lon": 135.4681908
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "桜塚公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 239034516,
+      "center": {
+        "lat": 34.7794325,
+        "lon": 135.4659345
+      },
+      "tags": {
+        "addr:block_number": "2",
+        "addr:city": "豊中市",
+        "addr:housename": "原田神社",
+        "addr:housenumber": "18",
+        "addr:neighbourhood": "一丁目",
+        "addr:postcode": "561-0881",
+        "addr:province": "大阪府",
+        "addr:quarter": "中桜塚",
+        "amenity": "place_of_worship",
+        "name": "原田神社",
+        "religion": "shinto",
+        "wikidata": "Q11409912",
+        "wikipedia": "ja:原田神社"
+      }
+    },
+    {
+      "type": "way",
+      "id": 239438214,
+      "center": {
+        "lat": 34.774729,
+        "lon": 135.46794
+      },
+      "tags": {
+        "addr:block_number": "12",
+        "addr:city": "大阪府豊中市",
+        "addr:housenumber": "7",
+        "addr:postcode": "561-0882",
+        "addr:street": "南桜塚一丁目",
+        "amenity": "place_of_worship",
+        "name": "東光院 萩の寺",
+        "religion": "buddhist",
+        "wikidata": "Q11526045",
+        "wikimedia_commons": "Category:Tōkōin (Toyonaka)",
+        "wikipedia": "ja:東光院 (豊中市)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 240596870,
+      "center": {
+        "lat": 34.7852266,
+        "lon": 135.4653455
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "平塚公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 240596876,
+      "center": {
+        "lat": 34.7855629,
+        "lon": 135.4637397
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "上の町公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 475674489,
+      "center": {
+        "lat": 34.7810748,
+        "lon": 135.4603421
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "轟木公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 475674490,
+      "center": {
+        "lat": 34.7815083,
+        "lon": 135.4606864
+      },
+      "tags": {
+        "natural": "water"
+      }
+    },
+    {
+      "type": "way",
+      "id": 476110410,
+      "center": {
+        "lat": 34.7787962,
+        "lon": 135.4789861
+      },
+      "tags": {
+        "name": "皿池",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 503402012,
+      "center": {
+        "lat": 34.7901526,
+        "lon": 135.4657259
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "稲荷山公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 503402021,
+      "center": {
+        "lat": 34.790076,
+        "lon": 135.46573
+      },
+      "tags": {
+        "intermittent": "yes",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 503754063,
+      "center": {
+        "lat": 34.7798469,
+        "lon": 135.4653336
+      },
+      "tags": {
+        "amenity": "cafe",
+        "building": "yes",
+        "name": "DERAN"
+      }
+    },
+    {
+      "type": "way",
+      "id": 504747224,
+      "center": {
+        "lat": 34.7823165,
+        "lon": 135.4596368
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 504747236,
+      "center": {
+        "lat": 34.7817467,
+        "lon": 135.460483
+      },
+      "tags": {
+        "amenity": "community_centre",
+        "building": "yes",
+        "name": "豊中市立人権平和センター豊中",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html"
+      }
+    },
+    {
+      "type": "way",
+      "id": 504767319,
+      "center": {
+        "lat": 34.7880264,
+        "lon": 135.4659305
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "観音池公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 505986713,
+      "center": {
+        "lat": 34.7801752,
+        "lon": 135.4674241
+      },
+      "tags": {
+        "addr:city": "大阪府豊中市",
+        "addr:housename": "瑞輪寺",
+        "addr:housenumber": "2-24",
+        "addr:postcode": "561-0881",
+        "addr:street": "中桜塚二丁目",
+        "amenity": "place_of_worship",
+        "name": "瑞輪寺",
+        "religion": "buddhist",
+        "wikidata": "Q38276271",
+        "wikipedia": "ja:瑞輪寺 (豊中市)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 505992147,
+      "center": {
+        "lat": 34.783175,
+        "lon": 135.4619781
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 699869412,
+      "center": {
+        "lat": 34.7741707,
+        "lon": 135.4643593
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "曽根西公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 699872106,
+      "center": {
+        "lat": 34.7742923,
+        "lon": 135.4656203
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "曽根西町3丁目公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 699879036,
+      "center": {
+        "lat": 34.7760564,
+        "lon": 135.4639262
+      },
+      "tags": {
+        "amenity": "community_centre",
+        "building": "yes",
+        "name": "大塚会館"
+      }
+    },
+    {
+      "type": "way",
+      "id": 700641662,
+      "center": {
+        "lat": 34.7745407,
+        "lon": 135.4675451
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 700641664,
+      "center": {
+        "lat": 34.7745391,
+        "lon": 135.4676845
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 700641670,
+      "center": {
+        "lat": 34.7744702,
+        "lon": 135.4676507
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 702076915,
+      "center": {
+        "lat": 34.774857,
+        "lon": 135.4677397
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 702076919,
+      "center": {
+        "lat": 34.7746833,
+        "lon": 135.4677787
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 702142442,
+      "center": {
+        "lat": 34.7747687,
+        "lon": 135.4679582
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 702142443,
+      "center": {
+        "lat": 34.7748095,
+        "lon": 135.4678614
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1099625290,
+      "center": {
+        "lat": 34.7788796,
+        "lon": 135.462665
+      },
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1102160538,
+      "center": {
+        "lat": 34.7787031,
+        "lon": 135.466069
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1108126262,
+      "center": {
+        "lat": 34.7788911,
+        "lon": 135.4679119
+      },
+      "tags": {
+        "alt_name": "まるぷらっと",
+        "amenity": "community_centre",
+        "building": "public",
+        "name": "豊中市立地域共生センター 西館"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1203094540,
+      "center": {
+        "lat": 34.7760764,
+        "lon": 135.4641838
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "桜蓮寺",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1218295321,
+      "center": {
+        "lat": 34.7869944,
+        "lon": 135.4752489
+      },
+      "tags": {
+        "access": "yes",
+        "leisure": "park",
+        "name": "わかば公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1338791900,
+      "center": {
+        "lat": 34.7829101,
+        "lon": 135.4801966
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1338791912,
+      "center": {
+        "lat": 34.7841176,
+        "lon": 135.4790418
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1449863676,
+      "center": {
+        "lat": 34.7898817,
+        "lon": 135.4736728
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "上野東1丁目西公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1450451922,
+      "center": {
+        "lat": 34.7893096,
+        "lon": 135.4700556
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "本町6丁目公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1450770449,
+      "center": {
+        "lat": 34.7873393,
+        "lon": 135.4676434
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "本町5丁目公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1450990897,
+      "center": {
+        "lat": 34.7833732,
+        "lon": 135.4643238
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "岡上の町2丁目広場"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1451835922,
+      "center": {
+        "lat": 34.7829916,
+        "lon": 135.4589862
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "立花町2丁目児童遊園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1460627396,
+      "center": {
+        "lat": 34.7812259,
+        "lon": 135.4784369
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "夕日丘2丁目公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1460876995,
+      "center": {
+        "lat": 34.7771824,
+        "lon": 135.4738752
+      },
+      "tags": {
+        "area": "yes",
+        "historic": "tomb",
+        "name": "南天平塚古墳"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1461362506,
+      "center": {
+        "lat": 34.7734111,
+        "lon": 135.4705318
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "曽根東町1丁目公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1461445551,
+      "center": {
+        "lat": 34.7727802,
+        "lon": 135.4711527
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "曽根東町2丁目児童遊園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1489003532,
+      "center": {
+        "lat": 34.7797548,
+        "lon": 135.462899
+      },
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1489007220,
+      "center": {
+        "lat": 34.7773499,
+        "lon": 135.4622663
+      },
+      "tags": {
+        "historic": "archaeological_site",
+        "name": "国指定史跡 西山氏庭園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1489007222,
+      "center": {
+        "lat": 34.7773053,
+        "lon": 135.4623104
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1489962075,
+      "center": {
+        "lat": 34.779747,
+        "lon": 135.4656344
+      },
+      "tags": {
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1490231191,
+      "center": {
+        "lat": 34.7741379,
+        "lon": 135.467281
+      },
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1490231193,
+      "center": {
+        "lat": 34.7735405,
+        "lon": 135.4707293
+      },
+      "tags": {
+        "access": "private",
+        "garden:type": "residential",
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1490237771,
+      "center": {
+        "lat": 34.783618,
+        "lon": 135.4738762
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1496114870,
+      "center": {
+        "lat": 34.7895933,
+        "lon": 135.473996
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "豊松園"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 16253855,
+      "center": {
+        "lat": 34.776302,
+        "lon": 135.4640099
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "谷田公園",
+        "type": "multipolygon"
+      }
+    }
+  ]
+}

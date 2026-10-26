@@ -1,0 +1,977 @@
+{
+  "elements": [
+    {
+      "type": "node",
+      "id": 1423015084,
+      "lat": 34.8104023,
+      "lon": 135.4945138,
+      "tags": {
+        "amenity": "library",
+        "name": "豊中市立千里図書館",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "operator": "豊中市",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html",
+        "wheelchair": "yes",
+        "wikidata": "Q11633213",
+        "wikipedia": "ja:豊中市立千里図書館"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2124646071,
+      "lat": 34.810165,
+      "lon": 135.495022,
+      "tags": {
+        "amenity": "cafe",
+        "level": "-1",
+        "name": "Binasta Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4609429273,
+      "lat": 34.8104983,
+      "lon": 135.4945125,
+      "tags": {
+        "amenity": "community_centre",
+        "name": "千里公民館"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4609429280,
+      "lat": 34.8077234,
+      "lon": 135.4954501,
+      "tags": {
+        "amenity": "theatre",
+        "name": "多目的ホール A&H"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4609509404,
+      "lat": 34.8080913,
+      "lon": 135.4943416,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "brand:wikipedia": "ja:スターバックス",
+        "cuisine": "coffee_shop",
+        "level": "1",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4611888812,
+      "lat": 34.809607,
+      "lon": 135.4961306,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "千里阪急",
+        "brand": "アフターヌーンティー・ティールーム",
+        "level": "0",
+        "name": "アフターヌーンティー・ティールーム",
+        "operator:wikidata": "Q11304613",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5295069855,
+      "lat": 34.808017,
+      "lon": 135.4952654,
+      "tags": {
+        "artwork_type": "sculpture",
+        "level": "1",
+        "name": "Transfiguration \"LINK\" Ⅲ",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5334706306,
+      "lat": 34.8081307,
+      "lon": 135.5045138,
+      "tags": {
+        "artwork_type": "statue",
+        "name": "あほんだら獅子",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5334706309,
+      "lat": 34.8099341,
+      "lon": 135.5050314,
+      "tags": {
+        "amenity": "fountain"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5403408617,
+      "lat": 34.8112979,
+      "lon": 135.4958358,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "MUC COFFEE ROASTERS"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5619212171,
+      "lat": 34.8088933,
+      "lon": 135.4905147,
+      "tags": {
+        "artist_name": "工藤 健",
+        "artwork_type": "statue",
+        "name": "にわか雨",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6226765666,
+      "lat": 34.8109664,
+      "lon": 135.4950794,
+      "tags": {
+        "amenity": "cafe",
+        "level": "1",
+        "name": "サント アンドレア カフェ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6230017148,
+      "lat": 34.8107974,
+      "lon": 135.4964031,
+      "tags": {
+        "level": "2",
+        "name": "せんりまちかどギャラリー",
+        "tourism": "gallery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7088061609,
+      "lat": 34.8083738,
+      "lon": 135.4944974,
+      "tags": {
+        "amenity": "cafe",
+        "level": "1",
+        "name": "デリフランス",
+        "name:en": "Deli france",
+        "operator:wikidata": "Q7928249",
+        "wikidata": "Q5320229"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7088061610,
+      "lat": 34.8087008,
+      "lon": 135.4945483,
+      "tags": {
+        "amenity": "cafe",
+        "level": "2",
+        "name": "カフェ モロゾフ",
+        "operator:wikidata": "Q11344650"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7238598061,
+      "lat": 34.7997592,
+      "lon": 135.5035492,
+      "tags": {
+        "amenity": "cafe",
+        "name": "ローズ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7304843897,
+      "lat": 34.8079812,
+      "lon": 135.4958318,
+      "tags": {
+        "artwork_type": "sculpture",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7684788064,
+      "lat": 34.8115549,
+      "lon": 135.4956427,
+      "tags": {
+        "historic": "memorial",
+        "name:ja": "千里丘陵のまち"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8288624527,
+      "lat": 34.8099055,
+      "lon": 135.4947314,
+      "tags": {
+        "amenity": "cafe",
+        "level": "-1",
+        "location": "underground",
+        "name": "プロント"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8720513128,
+      "lat": 34.8078447,
+      "lon": 135.4904439,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "Bowl coffee connected"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9250292850,
+      "lat": 34.8086427,
+      "lon": 135.493905,
+      "tags": {
+        "amenity": "theatre",
+        "name": "SENRITOよみうりホール",
+        "website": "https://senrito.jp/rent_space/senrito_yomiuri_hall"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9317681856,
+      "lat": 34.7985365,
+      "lon": 135.4989989,
+      "tags": {
+        "amenity": "cafe",
+        "name": "ギャラリー現(Gallery GEN)",
+        "shop": "art"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12248318684,
+      "lat": 34.8074914,
+      "lon": 135.4952394,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "モノウェル千里中央店",
+        "cuisine": "coffee_shop",
+        "name": "È PRONTO",
+        "operator:wikidata": "Q11336224"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12422408335,
+      "lat": 34.809862,
+      "lon": 135.5046281,
+      "tags": {
+        "amenity": "cafe",
+        "name": "SEN℃"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12652026372,
+      "lat": 34.8090283,
+      "lon": 135.4949471,
+      "tags": {
+        "addr:floor": "2",
+        "amenity": "cafe",
+        "check_date": "2025-03-11",
+        "level": "1",
+        "name": "TAKAGI COFFEE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13734309794,
+      "lat": 34.8055998,
+      "lon": 135.5041467,
+      "tags": {
+        "man_made": "tower",
+        "tower:type": "communication"
+      }
+    },
+    {
+      "type": "way",
+      "id": 180259774,
+      "center": {
+        "lat": 34.8138384,
+        "lon": 135.5028823
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "もくせい公園",
+        "source": "Bing 2010"
+      }
+    },
+    {
+      "type": "way",
+      "id": 180265483,
+      "center": {
+        "lat": 34.8109094,
+        "lon": 135.5060594
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "千里中央公園",
+        "source": "Bing 2010"
+      }
+    },
+    {
+      "type": "way",
+      "id": 180313701,
+      "center": {
+        "lat": 34.8030144,
+        "lon": 135.4904327
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "千里南町公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 185397465,
+      "center": {
+        "lat": 34.8081361,
+        "lon": 135.4859202
+      },
+      "tags": {
+        "name": "古池",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 188722383,
+      "center": {
+        "lat": 34.8094126,
+        "lon": 135.497638
+      },
+      "tags": {
+        "name": "長谷池",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 247981521,
+      "center": {
+        "lat": 34.8129254,
+        "lon": 135.4902111
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "からたち公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 247981522,
+      "center": {
+        "lat": 34.8096145,
+        "lon": 135.4890599
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "千里西町公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 447989603,
+      "center": {
+        "lat": 34.8103322,
+        "lon": 135.5067988
+      },
+      "tags": {
+        "name": "安場池",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 469421753,
+      "center": {
+        "lat": 34.8001847,
+        "lon": 135.4991626
+      },
+      "tags": {
+        "amenity": "cafe",
+        "building": "retail",
+        "check_date": "2023-08-13",
+        "name": "コメダ珈琲店",
+        "opening_hours": "07:00-23:00",
+        "outdoor_seating": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 475671581,
+      "center": {
+        "lat": 34.8104505,
+        "lon": 135.5001818
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "千里東町公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 520330953,
+      "center": {
+        "lat": 34.8057058,
+        "lon": 135.5023343
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "church",
+        "name": "カトリック千里ニュータウン教会",
+        "religion": "christian",
+        "source": "GSImaps/std,_2017"
+      }
+    },
+    {
+      "type": "way",
+      "id": 551535624,
+      "center": {
+        "lat": 34.809932,
+        "lon": 135.5049861
+      },
+      "tags": {
+        "natural": "water"
+      }
+    },
+    {
+      "type": "way",
+      "id": 551535625,
+      "center": {
+        "lat": 34.8101155,
+        "lon": 135.5049156
+      },
+      "tags": {
+        "natural": "water"
+      }
+    },
+    {
+      "type": "way",
+      "id": 551535626,
+      "center": {
+        "lat": 34.8100905,
+        "lon": 135.5050279
+      },
+      "tags": {
+        "natural": "water"
+      }
+    },
+    {
+      "type": "way",
+      "id": 551535628,
+      "center": {
+        "lat": 34.8103016,
+        "lon": 135.5053749
+      },
+      "tags": {
+        "natural": "water"
+      }
+    },
+    {
+      "type": "way",
+      "id": 552708675,
+      "center": {
+        "lat": 34.8001121,
+        "lon": 135.5010058
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "新田南公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 566084539,
+      "center": {
+        "lat": 34.8080237,
+        "lon": 135.4922232
+      },
+      "tags": {
+        "leisure": "garden",
+        "name": "つながりのひろば"
+      }
+    },
+    {
+      "type": "way",
+      "id": 611954719,
+      "center": {
+        "lat": 34.8088261,
+        "lon": 135.4955637
+      },
+      "tags": {
+        "access": "no",
+        "disused": "yes",
+        "name": "セルシー広場",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 780651978,
+      "center": {
+        "lat": 34.7995648,
+        "lon": 135.4970459
+      },
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 780651987,
+      "center": {
+        "lat": 34.8035285,
+        "lon": 135.4936954
+      },
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 780651992,
+      "center": {
+        "lat": 34.8030074,
+        "lon": 135.4992351
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "temple",
+        "name": "徳林院",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "way",
+      "id": 780651993,
+      "center": {
+        "lat": 34.803074,
+        "lon": 135.4991829
+      },
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 780652006,
+      "center": {
+        "lat": 34.8034637,
+        "lon": 135.502015
+      },
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 782428277,
+      "center": {
+        "lat": 34.8039181,
+        "lon": 135.4969979
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "shrine",
+        "name": "上新田天神社",
+        "religion": "shinto",
+        "wikidata": "Q11359060",
+        "wikipedia": "ja:上新田天神社"
+      }
+    },
+    {
+      "type": "way",
+      "id": 782639907,
+      "center": {
+        "lat": 34.8043837,
+        "lon": 135.5025199
+      },
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 782639939,
+      "center": {
+        "lat": 34.8010333,
+        "lon": 135.4996351
+      },
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 782639943,
+      "center": {
+        "lat": 34.8015627,
+        "lon": 135.4990981
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "temple",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "way",
+      "id": 827817266,
+      "center": {
+        "lat": 34.8094933,
+        "lon": 135.4888968
+      },
+      "tags": {
+        "amenity": "theatre"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1080235133,
+      "center": {
+        "lat": 34.8045581,
+        "lon": 135.4971536
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "上新田1丁目第4公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1191982717,
+      "center": {
+        "lat": 34.807328,
+        "lon": 135.4895718
+      },
+      "tags": {
+        "leisure": "park",
+        "location": "roof"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425218962,
+      "center": {
+        "lat": 34.8142614,
+        "lon": 135.4985537
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425221920,
+      "center": {
+        "lat": 34.812919,
+        "lon": 135.4892173
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425221929,
+      "center": {
+        "lat": 34.8081581,
+        "lon": 135.4880876
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425221933,
+      "center": {
+        "lat": 34.8095908,
+        "lon": 135.4863593
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425221936,
+      "center": {
+        "lat": 34.8106094,
+        "lon": 135.487165
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425234520,
+      "center": {
+        "lat": 34.8032794,
+        "lon": 135.500841
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425234523,
+      "center": {
+        "lat": 34.8028089,
+        "lon": 135.4943425
+      },
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425234524,
+      "center": {
+        "lat": 34.8025915,
+        "lon": 135.4942767
+      },
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425234527,
+      "center": {
+        "lat": 34.8027393,
+        "lon": 135.4945114
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425234529,
+      "center": {
+        "lat": 34.8051902,
+        "lon": 135.4947428
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425234530,
+      "center": {
+        "lat": 34.8062081,
+        "lon": 135.4988879
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425234536,
+      "center": {
+        "lat": 34.8059149,
+        "lon": 135.4977506
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425234538,
+      "center": {
+        "lat": 34.8069263,
+        "lon": 135.4993418
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425234539,
+      "center": {
+        "lat": 34.8046923,
+        "lon": 135.5010239
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425238370,
+      "center": {
+        "lat": 34.7987774,
+        "lon": 135.4998935
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425238371,
+      "center": {
+        "lat": 34.7997187,
+        "lon": 135.4956817
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425238387,
+      "center": {
+        "lat": 34.7979739,
+        "lon": 135.4974773
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425238391,
+      "center": {
+        "lat": 34.800942,
+        "lon": 135.49527
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425238394,
+      "center": {
+        "lat": 34.7985073,
+        "lon": 135.4970517
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425238396,
+      "center": {
+        "lat": 34.7984609,
+        "lon": 135.4999492
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425238401,
+      "center": {
+        "lat": 34.8004351,
+        "lon": 135.4962562
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1447252762,
+      "center": {
+        "lat": 34.8023735,
+        "lon": 135.4889211
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "南町1丁目公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1447252856,
+      "center": {
+        "lat": 34.8006009,
+        "lon": 135.4889718
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "南町2丁目第1公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1447312162,
+      "center": {
+        "lat": 34.8041591,
+        "lon": 135.486091
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "東豊中3丁目第3公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1447312234,
+      "center": {
+        "lat": 34.80305,
+        "lon": 135.4859188
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "東豊中3丁目第5公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1497316560,
+      "center": {
+        "lat": 34.8003906,
+        "lon": 135.5029607
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8371 @@
+{
+  "elements": [
+    {
+      "type": "node",
+      "id": 1906506921,
+      "lat": 34.6985547,
+      "lon": 135.4976307,
+      "tags": {
+        "addr:housename": "大阪駅前第二ビル5階",
+        "amenity": "community_centre",
+        "name": "総合生涯学習センター",
+        "website": "https://osakademanabu.com/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1914913816,
+      "lat": 34.7019718,
+      "lon": 135.5037658,
+      "tags": {
+        "historic": "archaeological_site",
+        "name": "淀君の墓",
+        "source": "Survey"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2146215202,
+      "lat": 34.6989045,
+      "lon": 135.4914533,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "brand:wikipedia": "ja:スターバックス",
+        "check_date": "2026-10-11",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2293323538,
+      "lat": 34.7023761,
+      "lon": 135.5031726,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "ドトール",
+        "brand:en": "DOUTOR",
+        "brand:ja": "ドトール",
+        "brand:wikidata": "Q11322732",
+        "brand:wikipedia": "ja:ドトールコーヒーショップ",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "ドトールコーヒーショップ",
+        "name:en": "Doutor Coffee Shop",
+        "name:ja": "ドトールコーヒーショップ",
+        "name:ja_rm": "Dotoru Kohi Shoppu",
+        "short_name": "DCS",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2293343453,
+      "lat": 34.708221,
+      "lon": 135.500808,
+      "tags": {
+        "amenity": "cafe",
+        "name": "実身美"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2293346090,
+      "lat": 34.7067641,
+      "lon": 135.5009318,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "crepe",
+        "name": "クレープ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2293348129,
+      "lat": 34.706509,
+      "lon": 135.500336,
+      "tags": {
+        "amenity": "cafe",
+        "name": "椿珈琲"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2293350505,
+      "lat": 34.7058273,
+      "lon": 135.50062,
+      "tags": {
+        "amenity": "cafe",
+        "contact:website": "https://palm-cafecreperie.business.site/",
+        "level": "0",
+        "name": "PALM Cafe & Creperie",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2293358318,
+      "lat": 34.7049146,
+      "lon": 135.49939,
+      "tags": {
+        "alt_name:en": "Saint Marc Café",
+        "amenity": "cafe",
+        "brand": "サンマルクカフェ",
+        "brand:en": "ST.MARC CAFÉ",
+        "brand:ja": "サンマルクカフェ",
+        "brand:wikidata": "Q11305988",
+        "brand:wikipedia": "ja:サンマルクホールディングス",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "サンマルクカフェ",
+        "name:en": "Saint Marc Cafe",
+        "name:ja": "サンマルクカフェ",
+        "name:ja_rm": "Sanmaruku Kafe",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2308960455,
+      "lat": 34.7069968,
+      "lon": 135.5025094,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;sandwich;ice_cream",
+        "level": "0",
+        "lunch": "11:15-15:00",
+        "name": "マリンカ",
+        "name:ja-Latn": "Marinka",
+        "payment:cash": "yes",
+        "payment:credit_cards": "no",
+        "smoking": "yes",
+        "takeaway": "yes",
+        "toilets:wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2308967177,
+      "lat": 34.7082161,
+      "lon": 135.5009711,
+      "tags": {
+        "amenity": "cafe",
+        "name": "santa cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2310649043,
+      "lat": 34.7000126,
+      "lon": 135.5063558,
+      "tags": {
+        "amenity": "cafe",
+        "name": "欅"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2327818567,
+      "lat": 34.7067888,
+      "lon": 135.4994118,
+      "tags": {
+        "addr:block_number": "10",
+        "addr:city": "大阪市",
+        "addr:housenumber": "12",
+        "addr:neighbourhood": "茶屋町",
+        "addr:postcode": "530-0013",
+        "addr:province": "大阪府",
+        "addr:suburb": "北区",
+        "amenity": "cafe",
+        "check_date": "2024-09-03",
+        "level": "1",
+        "name": "WIRED CAFE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2327870073,
+      "lat": 34.707796,
+      "lon": 135.499933,
+      "tags": {
+        "amenity": "cafe",
+        "name": "UMEDA BOX CAFE＆SPACE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2376772034,
+      "lat": 34.709395,
+      "lon": 135.499003,
+      "tags": {
+        "amenity": "cafe",
+        "name": "mus",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2376776055,
+      "lat": 34.710492,
+      "lon": 135.498082,
+      "tags": {
+        "amenity": "cafe",
+        "name": "OOZ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2376818627,
+      "lat": 34.709457,
+      "lon": 135.4919,
+      "tags": {
+        "name": "南蛮文化館",
+        "name:en": "Gallery Namban",
+        "tourism": "museum",
+        "wikidata": "Q11408411",
+        "wikipedia": "ja:南蛮文化館"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2450178009,
+      "lat": 34.7101103,
+      "lon": 135.4939156,
+      "tags": {
+        "amenity": "cafe",
+        "name": "きゅうり喫茶店",
+        "source": "survey"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2569657956,
+      "lat": 34.6981733,
+      "lon": 135.5050103,
+      "tags": {
+        "amenity": "cafe",
+        "name": "VITA DOLCE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2569658372,
+      "lat": 34.6978107,
+      "lon": 135.5039102,
+      "tags": {
+        "amenity": "cafe",
+        "name": "ランプ珈琲"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2596383866,
+      "lat": 34.7005188,
+      "lon": 135.4978303,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "タリーズコーヒー",
+        "brand:en": "Tully's Coffee",
+        "brand:ja": "タリーズコーヒー",
+        "brand:wikidata": "Q3541983",
+        "brand:wikipedia": "en:Tully's Coffee",
+        "cuisine": "coffee_shop",
+        "name": "タリーズコーヒー",
+        "name:en": "Tully's Coffee",
+        "name:ja": "タリーズコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2608943132,
+      "lat": 34.6960967,
+      "lon": 135.4986183,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "国産ビール 発祥の地"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2666719768,
+      "lat": 34.704862,
+      "lon": 135.4979631,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "北向地蔵尊",
+        "religion": "buddhist",
+        "wikidata": "Q17211344",
+        "wikipedia": "ja:北向地蔵 (大阪市)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2706646380,
+      "lat": 34.706948,
+      "lon": 135.49897,
+      "tags": {
+        "addr:block_number": "10",
+        "addr:city": "大阪市",
+        "addr:housenumber": "12",
+        "addr:neighbourhood": "茶屋町",
+        "addr:postcode": "530-0013",
+        "addr:province": "大阪府",
+        "addr:suburb": "北区",
+        "amenity": "cafe",
+        "name": "DRUNK BEARS",
+        "smoking": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2830872520,
+      "lat": 34.7085244,
+      "lon": 135.4998958,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "タリーズコーヒー",
+        "brand:en": "Tully's Coffee",
+        "brand:ja": "タリーズコーヒー",
+        "brand:wikidata": "Q3541983",
+        "brand:wikipedia": "en:Tully's Coffee",
+        "check_date": "2024-09-03",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "タリーズコーヒー",
+        "name:en": "Tully's Coffee",
+        "name:ja": "タリーズコーヒー",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3090075665,
+      "lat": 34.707191,
+      "lon": 135.49649,
+      "tags": {
+        "addr:block_number": "7",
+        "addr:city": "大阪市",
+        "addr:housenumber": "18",
+        "addr:neighbourhood": "芝田二丁目",
+        "addr:postcode": "530-0012",
+        "amenity": "cafe",
+        "branch": "梅田芝田店",
+        "brand": "ドトール",
+        "brand:en": "DOUTOR",
+        "brand:ja": "ドトール",
+        "brand:wikidata": "Q11322732",
+        "brand:wikipedia": "ja:ドトールコーヒーショップ",
+        "check_date": "2026-09-27",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "ドトールコーヒーショップ",
+        "name:en": "Doutor Coffee Shop",
+        "name:ja": "ドトールコーヒーショップ",
+        "phone": "06-6375-5600",
+        "short_name": "DCS",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3144964752,
+      "lat": 34.7074569,
+      "lon": 135.4994966,
+      "tags": {
+        "addr:city": "大阪市",
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "brand:wikipedia": "ja:スターバックス",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "note": "NU茶屋町プラスのF1にあり。",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su,PH 08:00-23:00",
+        "smoking": "no",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3153995764,
+      "lat": 34.7076529,
+      "lon": 135.5047603,
+      "tags": {
+        "amenity": "theatre",
+        "atm": "no",
+        "name": "中崎町ホール",
+        "name:en": "Nakazakicho HALL",
+        "name:ja-Hira": "なかざきちょうほーる",
+        "operator": "済美地区町内会",
+        "website": "http://www.nakazakichohall.com/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3174622524,
+      "lat": 34.6954614,
+      "lon": 135.5014994,
+      "tags": {
+        "addr:block_number": "6",
+        "addr:city": "大阪市",
+        "addr:housenumber": "8",
+        "addr:postcode": "530-0047",
+        "addr:street": "西天満二丁目",
+        "amenity": "cafe",
+        "branch": "堂島ビルヂング店",
+        "brand": "珈琲館",
+        "brand:en": "Kohikan",
+        "brand:ja": "珈琲館",
+        "brand:wikidata": "Q11573290",
+        "capacity": "40",
+        "check_date": "2026-10-02",
+        "cuisine": "coffee_shop",
+        "name": "珈琲館",
+        "name:en": "Kohikan",
+        "name:ja": "珈琲館",
+        "opening_hours": "08:00-20:00",
+        "outdoor_seating": "no",
+        "phone": "06-6311-8315",
+        "short_name": "DCS",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3175868861,
+      "lat": 34.706981,
+      "lon": 135.504931,
+      "tags": {
+        "amenity": "cafe",
+        "name": "common cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3175908561,
+      "lat": 34.7079694,
+      "lon": 135.5035882,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-09-20",
+        "level": "0",
+        "name": "うてな喫茶店"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3176065229,
+      "lat": 34.7073288,
+      "lon": 135.5038729,
+      "tags": {
+        "amenity": "cafe",
+        "name": "お花とカフェ mi-mu",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3176065233,
+      "lat": 34.707855,
+      "lon": 135.5045415,
+      "tags": {
+        "amenity": "cafe",
+        "name": "モノカフェワヲン",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3176065234,
+      "lat": 34.7078048,
+      "lon": 135.5043286,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-09-06",
+        "name": "サロンカフェ零",
+        "name:fr": "salon de café zéro",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3176116590,
+      "lat": 34.7080618,
+      "lon": 135.5043734,
+      "tags": {
+        "addr:block_number": "7",
+        "addr:city": "大阪市",
+        "addr:housenumber": "26",
+        "addr:neighbourhood": "中崎西一丁目",
+        "addr:postcode": "530-0015",
+        "addr:suburb": "北区",
+        "amenity": "cafe",
+        "check_date": "2026-09-05",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "internet_access:ssid": "amanto free",
+        "level": "0;1",
+        "name": "Salon de AmanTo天人",
+        "name:en": "Salon de AmanTo",
+        "opening_hours": "Mo-Su 12:00-22:00",
+        "opening_hours:covid19": "Mo-Su 12:00-20:00",
+        "outdoor_seating": "yes",
+        "phone": "+81 6 6371 5840",
+        "takeaway": "no",
+        "toilets:wheelchair": "no",
+        "website": "http://amanto.jp/japanese",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3251630161,
+      "lat": 34.6945643,
+      "lon": 135.4985506,
+      "tags": {
+        "name": "そよかぜ",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3254685561,
+      "lat": 34.6981522,
+      "lon": 135.4959261,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "brand:wikipedia": "ja:スターバックス",
+        "check_date": "2026-08-04",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3469278593,
+      "lat": 34.7018466,
+      "lon": 135.501428,
+      "tags": {
+        "amenity": "cafe",
+        "name": "メディアカフェ ポパイ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3490060578,
+      "lat": 34.7014811,
+      "lon": 135.505924,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "龍王大神",
+        "religion": "shinto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3490409450,
+      "lat": 34.7099498,
+      "lon": 135.4945046,
+      "tags": {
+        "historic": "wayside_shrine",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3540524993,
+      "lat": 34.702463,
+      "lon": 135.490102,
+      "tags": {
+        "amenity": "cafe",
+        "name": "ベーグルベーグル"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3540530793,
+      "lat": 34.703305,
+      "lon": 135.49046,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "ramen;asian",
+        "diet:vegan": "yes",
+        "internet_access": "wlan",
+        "name:en": "Mitsuka Bose (Kamoshi)",
+        "opening_hours": "Tu-Su 11:30-14:30, 18:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3646929294,
+      "lat": 34.7002818,
+      "lon": 135.4970269,
+      "tags": {
+        "artwork_type": "sculpture",
+        "name": "花の 二人",
+        "name:en": "Two in Flowers",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3664051926,
+      "lat": 34.7030198,
+      "lon": 135.4995713,
+      "tags": {
+        "addr:block_number": "2",
+        "addr:city": "大阪市",
+        "addr:housenumber": "8",
+        "addr:place": "ホワイティウメダ店 梅田地下街",
+        "addr:postcode": "530-0017",
+        "amenity": "cafe",
+        "branch": "ホワイティウメダ店",
+        "brand": "ドトール",
+        "brand:en": "DOUTOR",
+        "brand:ja": "ドトール",
+        "brand:wikidata": "Q11322732",
+        "brand:wikipedia": "ja:ドトールコーヒーショップ",
+        "cuisine": "coffee_shop",
+        "location": "underground",
+        "name": "ドトールコーヒーショップ",
+        "name:en": "Doutor Coffee Shop",
+        "name:ja": "ドトールコーヒーショップ",
+        "phone": "06-6361-4411",
+        "short_name": "DCS",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3664059825,
+      "lat": 34.7019859,
+      "lon": 135.4985602,
+      "tags": {
+        "addr:block_number": "5",
+        "addr:housenumber": "1",
+        "addr:neighbourhood": "角田町",
+        "addr:postcode": "530-0017",
+        "addr:street": "ホワイティうめだ 梅田地下街",
+        "amenity": "cafe",
+        "branch": "ホワイティうめだセンターモール店",
+        "brand": "ドトール",
+        "brand:en": "DOUTOR",
+        "brand:ja": "ドトール",
+        "brand:wikidata": "Q11322732",
+        "brand:wikipedia": "ja:ドトールコーヒーショップ",
+        "cuisine": "coffee_shop",
+        "level": "-1",
+        "name": "ドトールコーヒーショップ",
+        "name:en": "Doutor Coffee Shop",
+        "name:ja": "ドトールコーヒーショップ",
+        "phone": "06-6361-3090",
+        "short_name": "DCS",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3664062228,
+      "lat": 34.6987153,
+      "lon": 135.4958408,
+      "tags": {
+        "addr:block_number": "3",
+        "addr:city": "大阪市",
+        "addr:housename": "大阪駅前第1ビル",
+        "addr:housenumber": "1",
+        "addr:neighbourhood": "梅田一丁目",
+        "amenity": "cafe",
+        "branch": "大阪駅前第一ビル店",
+        "brand": "ドトール",
+        "brand:en": "DOUTOR",
+        "brand:ja": "ドトール",
+        "brand:wikidata": "Q11322732",
+        "brand:wikipedia": "ja:ドトールコーヒーショップ",
+        "cuisine": "coffee_shop",
+        "level": "-1",
+        "name": "ドトールコーヒーショップ",
+        "name:en": "Doutor Coffee Shop",
+        "name:ja": "ドトールコーヒーショップ",
+        "phone": "06-6341-6221",
+        "short_name": "DCS",
+        "takeaway": "yes",
+        "toilets:wheelchair": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3668344118,
+      "lat": 34.6975114,
+      "lon": 135.5044628,
+      "tags": {
+        "addr:block_number": "8",
+        "addr:city": "大阪市",
+        "addr:housenumber": "17",
+        "addr:neighbourhood": "西天満四丁目",
+        "addr:postcode": "530-0047",
+        "amenity": "cafe",
+        "branch": "西天満宇治電ビル店",
+        "brand": "ドトール",
+        "brand:en": "DOUTOR",
+        "brand:ja": "ドトール",
+        "brand:wikidata": "Q11322732",
+        "brand:wikipedia": "ja:ドトールコーヒーショップ",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "ドトールコーヒーショップ",
+        "name:en": "Doutor Coffee Shop",
+        "name:ja": "ドトールコーヒーショップ",
+        "phone": "06-6366-6166",
+        "short_name": "DCS",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3668348834,
+      "lat": 34.6991447,
+      "lon": 135.4970548,
+      "tags": {
+        "addr:block_number": "3",
+        "addr:city": "大阪市",
+        "addr:housenumber": "1",
+        "addr:neighbourhood": "梅田一丁目",
+        "addr:postcode": "530-0001",
+        "addr:province": "大阪府",
+        "addr:suburb": "北区",
+        "amenity": "cafe",
+        "branch": "大阪駅前第一ビル店",
+        "cuisine": "coffee_shop",
+        "name": "ホリーズカフェ",
+        "name:en": "Holly's Cafe",
+        "name:ja": "ホリーズカフェ",
+        "toilets:wheelchair": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3668361221,
+      "lat": 34.7008092,
+      "lon": 135.4980764,
+      "tags": {
+        "addr:city": "大阪市",
+        "addr:housenumber": "12",
+        "addr:neighbourhood": "梅田一丁目",
+        "addr:postcode": "530-0001",
+        "amenity": "cafe",
+        "branch": "ディアモール店",
+        "brand": "ドトール",
+        "brand:en": "DOUTOR",
+        "brand:ja": "ドトール",
+        "brand:wikidata": "Q11322732",
+        "brand:wikipedia": "ja:ドトールコーヒーショップ",
+        "cuisine": "coffee_shop",
+        "level": "-2",
+        "location": "underground",
+        "name": "ドトールコーヒーショップ",
+        "name:en": "Doutor Coffee Shop",
+        "name:ja": "ドトールコーヒーショップ",
+        "phone": "06-6348-4676",
+        "short_name": "DCS",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3836816057,
+      "lat": 34.7046092,
+      "lon": 135.5020631,
+      "tags": {
+        "amenity": "cafe",
+        "name": "ウィン"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3910219803,
+      "lat": 34.6950023,
+      "lon": 135.4955727,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-07-16",
+        "level": "0",
+        "name": "PRONT",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su,PH 10:00-18:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3935442761,
+      "lat": 34.7080389,
+      "lon": 135.5038481,
+      "tags": {
+        "ele": "0.9",
+        "historic": "wayside_shrine",
+        "name": "白龍大神",
+        "religion": "shinto",
+        "source": "Survey"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3937117557,
+      "lat": 34.7075824,
+      "lon": 135.5046056,
+      "tags": {
+        "amenity": "community_centre",
+        "name": "済美福祉センター",
+        "name:en": "Seibi Welfare center",
+        "name:ja-Hira": "せいびふくしせんたー",
+        "name:ja_rm": "Seibi Fukushi Senta"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3937602179,
+      "lat": 34.7082335,
+      "lon": 135.5041226,
+      "tags": {
+        "amenity": "cafe",
+        "contact:instagram": "nakazaki_cafe",
+        "name": "NAKAZAKI CAFE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3937619423,
+      "lat": 34.7084444,
+      "lon": 135.5040559,
+      "tags": {
+        "amenity": "cafe",
+        "name": "ホワレカフェ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3941263057,
+      "lat": 34.7079796,
+      "lon": 135.503873,
+      "tags": {
+        "addr:block_number": "9",
+        "addr:housenumber": "3",
+        "addr:neighbourhood": "中崎西一丁目",
+        "amenity": "cafe",
+        "contact:website": "https://89cafe.com/",
+        "name": "89cafe",
+        "name:ja-Hira": "えいときゅーかふぇ",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3941282326,
+      "lat": 34.7086109,
+      "lon": 135.5038553,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Silent Flow",
+        "name:en": "Silent Flow",
+        "phone": "06-6371-1337"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3991996894,
+      "lat": 34.7109072,
+      "lon": 135.4958048,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "元萩之橋",
+        "name:en": "Former Haginohashi Bridge"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4071775808,
+      "lat": 34.6973382,
+      "lon": 135.5036525,
+      "tags": {
+        "name": "ギャラリー菊",
+        "tourism": "gallery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4213400891,
+      "lat": 34.70542,
+      "lon": 135.4984652,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "上島珈琲店",
+        "brand:en": "Ueshima Coffee House",
+        "brand:ja": "上島珈琲店",
+        "brand:wikidata": "Q96152143",
+        "cuisine": "coffee_shop",
+        "description": "阪急三番街南館地下1階",
+        "level": "-1",
+        "name": "上島珈琲店",
+        "name:en": "Ueshima Coffee House",
+        "name:ja": "上島珈琲店",
+        "name:ko": "우에시마커피(한큐3번가 남관 지하1층)",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4254521913,
+      "lat": 34.7072191,
+      "lon": 135.4944694,
+      "tags": {
+        "historic": "memorial",
+        "inscription": "風アルトキハ風ニ酔フ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4254521914,
+      "lat": 34.7072196,
+      "lon": 135.4944916,
+      "tags": {
+        "historic": "memorial",
+        "inscription": "花アルトキハ花ニ酔ヒ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4325335299,
+      "lat": 34.7053004,
+      "lon": 135.4901397,
+      "tags": {
+        "charge:adult": "2000 JPY",
+        "charge:child": "500 JPY",
+        "description": "Concept attraction within circular observatory area, on top of the tall building. 高層ビルの屋上にある円形の展望台エリアのアトラクションをモチーフにしたコンセプチュアルガーデンです。",
+        "fee": "yes",
+        "level": "40",
+        "level:ref": "39F",
+        "name": "空中庭園展望台",
+        "name:en": "Floating Garden Observatory",
+        "name:es": "Umeda Sky Building",
+        "name:fr": "Observatoire du jardin flottant",
+        "name:it": "Umeda Sky Building",
+        "name:ja-Hira": "くうちゅう ていえん てんぼうだい",
+        "name:ja-Latn": "Kūchū teien tenbō-dai",
+        "name:ko": "우메다 공중정원 전망대",
+        "name:zh": "梅田藍天大廈",
+        "note": "Go to 3rd floor, to take elevator to 39th floor. 3階へ移動し、エレベーターで39階へ移動します。",
+        "opening_hours": "Mo-Su 09:30-22:30",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4335025989,
+      "lat": 34.7044523,
+      "lon": 135.4949328,
+      "tags": {
+        "amenity": "cafe",
+        "level": "1",
+        "name": "Qu'il fait bon",
+        "name:ja": "キル フェ ボン",
+        "opening_hours": "Mo-Su 10:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4413139521,
+      "lat": 34.7037206,
+      "lon": 135.5047656,
+      "tags": {
+        "amenity": "place_of_worship",
+        "branch": "扇町教会",
+        "name": "金光教",
+        "religion": "konkokyo",
+        "source": "survey 2016-09-20"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4427338989,
+      "lat": 34.6974744,
+      "lon": 135.4956381,
+      "tags": {
+        "historic": "monument",
+        "name": "元櫻橋南詰",
+        "name:ja": "元櫻橋南詰"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4427865860,
+      "lat": 34.7014956,
+      "lon": 135.5063706,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "大阪讀賣新聞社発祥之地",
+        "source": "survey 2015-10-01"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4431065295,
+      "lat": 34.6970643,
+      "lon": 135.4969266,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "堂島薬師堂 功労者追悼 記念碑"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4431065296,
+      "lat": 34.6970524,
+      "lon": 135.4969058,
+      "tags": {
+        "artwork_type": "statue",
+        "name": "堂島薬師堂弁財天",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4431065297,
+      "lat": 34.6969325,
+      "lon": 135.4968465,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "大阪都市景観建築賞"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4431065298,
+      "lat": 34.6969314,
+      "lon": 135.4968589,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "町を緑に"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4438422810,
+      "lat": 34.7015229,
+      "lon": 135.5000872,
+      "tags": {
+        "historic": "wayside_shrine",
+        "name": "ごて地蔵",
+        "note": "地蔵",
+        "religion": "buddhist",
+        "wikidata": "Q124482437",
+        "wikipedia": "ja:ごて地蔵"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4496336591,
+      "lat": 34.7046482,
+      "lon": 135.4984168,
+      "tags": {
+        "addr:floor": "阪急三番街南館B1",
+        "amenity": "cafe",
+        "level": "-1",
+        "name": "ハーブス",
+        "name:en": "HARBS"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4498262789,
+      "lat": 34.7069945,
+      "lon": 135.5042269,
+      "tags": {
+        "amenity": "cafe",
+        "name": "癒やし空間亭",
+        "name:ja": "癒やし空間亭"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4555493331,
+      "lat": 34.7030844,
+      "lon": 135.5023893,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "sandwich",
+        "name": "雪ノ下 梅田",
+        "source": "Field survey results by myself"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4568132891,
+      "lat": 34.6990021,
+      "lon": 135.4966263,
+      "tags": {
+        "amenity": "cafe",
+        "level": "-1",
+        "name": "マヅラ",
+        "name:en": "MADURA",
+        "name:ja": "マヅラ",
+        "opening_hours": "Mo-Fr 09:00-21:00; Sa 09:00-18:00",
+        "toilets:wheelchair": "no",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4572487893,
+      "lat": 34.6994726,
+      "lon": 135.4942529,
+      "tags": {
+        "addr:block_number": "2",
+        "addr:housenumber": "22",
+        "addr:neighbourhood": "梅田二丁目",
+        "amenity": "cafe",
+        "level": "-2",
+        "name": "Antico Caffe Al Avis",
+        "opening_hours": "Su-Th 11:00-22:00,Fr-Sa 11:00-22:30",
+        "shop": "bakery",
+        "toilets:wheelchair": "yes",
+        "website": "https://www.hakka-group.co.jp/?cmd=read&page=roll%20madu%20umeda",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4587131691,
+      "lat": 34.7071672,
+      "lon": 135.4984888,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "天満宮"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4587131692,
+      "lat": 34.7071407,
+      "lon": 135.4984956,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "網敷天満宮御旅所"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4587131694,
+      "lat": 34.7071409,
+      "lon": 135.4984984,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4587131695,
+      "lat": 34.7071644,
+      "lon": 135.498492,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4587131725,
+      "lat": 34.7071935,
+      "lon": 135.4985401,
+      "tags": {
+        "artwork_type": "stone",
+        "layer": "1",
+        "name": "牛と天神さま",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4587131726,
+      "lat": 34.7071916,
+      "lon": 135.4985287,
+      "tags": {
+        "historic": "memorial",
+        "layer": "1",
+        "memorial": "stele",
+        "name": "玉姫社由来"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4592700906,
+      "lat": 34.7047593,
+      "lon": 135.5009839,
+      "tags": {
+        "artwork_type": "stone",
+        "name": "なで石",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4593927136,
+      "lat": 34.7034685,
+      "lon": 135.504893,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4593927137,
+      "lat": 34.7034637,
+      "lon": 135.5048585,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4593930889,
+      "lat": 34.7034758,
+      "lon": 135.5048561,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4593930890,
+      "lat": 34.7034805,
+      "lon": 135.5048905,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4594207699,
+      "lat": 34.7034033,
+      "lon": 135.5047546,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4594207700,
+      "lat": 34.7033435,
+      "lon": 135.5047657,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4597361117,
+      "lat": 34.7034338,
+      "lon": 135.5049474,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4597361118,
+      "lat": 34.7033638,
+      "lon": 135.5049607,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4597361169,
+      "lat": 34.703327,
+      "lon": 135.5048486,
+      "tags": {
+        "artwork_type": "stone",
+        "name": "神牛",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4608999573,
+      "lat": 34.70347,
+      "lon": 135.5050483,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "大阪城築城 四百年記念搭"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4608999595,
+      "lat": 34.7032875,
+      "lon": 135.5051425,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "筆塚"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4608999596,
+      "lat": 34.7032692,
+      "lon": 135.5050129,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "従軍合祀碑"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4608999621,
+      "lat": 34.7034768,
+      "lon": 135.5052933,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4608999622,
+      "lat": 34.7034166,
+      "lon": 135.5053037,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4634857433,
+      "lat": 34.7082006,
+      "lon": 135.4988743,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "brand:wikipedia": "ja:スターバックス",
+        "cuisine": "coffee_shop",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "source": "メモ #81664",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4646406892,
+      "lat": 34.6975044,
+      "lon": 135.4957472,
+      "tags": {
+        "alt_name:en": "Saint Marc Café",
+        "amenity": "cafe",
+        "brand": "サンマルクカフェ",
+        "brand:en": "ST.MARC CAFÉ",
+        "brand:ja": "サンマルクカフェ",
+        "brand:wikidata": "Q11305988",
+        "brand:wikipedia": "ja:サンマルクホールディングス",
+        "capacity": "80",
+        "check_date": "2026-07-21",
+        "cuisine": "coffee_shop",
+        "level": "0;1",
+        "name": "サンマルクカフェ",
+        "name:en": "Saint Marc Cafe",
+        "name:ja": "サンマルクカフェ",
+        "opening_hours": "Mo-Su,PH 07:00-22:30",
+        "takeaway": "yes",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4646460489,
+      "lat": 34.6991344,
+      "lon": 135.4988014,
+      "tags": {
+        "amenity": "cafe",
+        "level": "-1",
+        "name": "ホリーズカフェ",
+        "name:en": "Holly's Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4737065085,
+      "lat": 34.7059414,
+      "lon": 135.5018254,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Holly's café"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4737065091,
+      "lat": 34.7057161,
+      "lon": 135.5025085,
+      "tags": {
+        "amenity": "cafe",
+        "name": "RICH GARDEN"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4737065094,
+      "lat": 34.7074795,
+      "lon": 135.4971847,
+      "tags": {
+        "amenity": "cafe",
+        "name": "cafeゆう"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4755568882,
+      "lat": 34.7065298,
+      "lon": 135.5055157,
+      "tags": {
+        "name": "イロリムラ",
+        "tourism": "gallery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4772812518,
+      "lat": 34.7074275,
+      "lon": 135.4997496,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2024-09-03",
+        "level": "1",
+        "name": "WOCCA ROCCA curry and…"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4784187237,
+      "lat": 34.7059608,
+      "lon": 135.4947006,
+      "tags": {
+        "addr:floor": "1",
+        "amenity": "cafe",
+        "brand": "タリーズコーヒー",
+        "brand:en": "Tully's Coffee",
+        "brand:ja": "タリーズコーヒー",
+        "brand:wikidata": "Q3541983",
+        "brand:wikipedia": "en:Tully's Coffee",
+        "check_date": "2026-02-01",
+        "cuisine": "coffee_shop",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "level": "0",
+        "name": "タリーズコーヒー",
+        "name:en": "Tully's Coffee",
+        "name:ja": "タリーズコーヒー",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4843226321,
+      "lat": 34.699818,
+      "lon": 135.4947551,
+      "tags": {
+        "amenity": "theatre",
+        "level": "6",
+        "name": "大阪四季劇場",
+        "name:en": "Osaka Shiki Musical Theater",
+        "name:es": "Teatro musical Osaka Shiki",
+        "name:ja": "大阪四季劇場",
+        "toilets:wheelchair": "yes",
+        "wheelchair": "yes",
+        "wikidata": "Q11440113",
+        "wikimedia_commons": "Category:Osaka Shiki Theatre",
+        "wikipedia": "ja:大阪四季劇場"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4849496059,
+      "lat": 34.7081096,
+      "lon": 135.5043362,
+      "tags": {
+        "artwork_type": "painting",
+        "name": "地球平和発祥の地 Super Peace",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4865948521,
+      "lat": 34.6992416,
+      "lon": 135.4982218,
+      "tags": {
+        "amenity": "cafe",
+        "bar": "no",
+        "check_date": "2026-08-24",
+        "level": "-2",
+        "name": "HARBS",
+        "name:en": "Harbs",
+        "opening_hours": "11:00-21:00",
+        "outdoor_seating": "no",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4865954221,
+      "lat": 34.7012942,
+      "lon": 135.4960692,
+      "tags": {
+        "amenity": "cafe",
+        "level": "5",
+        "name": "ハーブス",
+        "name:en": "Harbs",
+        "website": "https://www.harbs.co.jp/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4900389800,
+      "lat": 34.7016851,
+      "lon": 135.4966139,
+      "tags": {
+        "amenity": "fountain",
+        "level": "0",
+        "name": "水の時計",
+        "name:en": "Water Clock",
+        "name:ru": "Графический фонтан",
+        "tourism": "attraction",
+        "url": "https://www.youtube.com/watch?v=9cFN_S8NflQ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4905795921,
+      "lat": 34.7069091,
+      "lon": 135.5041644,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-09-20",
+        "name": "ニューMASA"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4905907823,
+      "lat": 34.7072385,
+      "lon": 135.5035537,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "いちご",
+        "name:en": "ichigo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4959785376,
+      "lat": 34.7051152,
+      "lon": 135.4947606,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "タリーズコーヒー",
+        "brand:en": "Tully's Coffee",
+        "brand:ja": "タリーズコーヒー",
+        "brand:wikidata": "Q3541983",
+        "brand:wikipedia": "en:Tully's Coffee",
+        "cuisine": "coffee_shop",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "level": "8",
+        "name": "タリーズコーヒー",
+        "name:en": "Tully's Coffee",
+        "name:ja": "タリーズコーヒー",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5017248155,
+      "lat": 34.7061536,
+      "lon": 135.4986498,
+      "tags": {
+        "alt_name:zh": "星乃咖啡店",
+        "amenity": "cafe",
+        "branch": "阪急三番街店",
+        "brand": "星乃珈琲店",
+        "brand:en": "Hoshino Coffee",
+        "brand:ja": "星乃珈琲店",
+        "brand:wikidata": "Q88396880",
+        "cuisine": "coffee_shop",
+        "level": "1",
+        "name": "星乃珈琲店",
+        "name:en": "Hoshino Coffee",
+        "name:ja": "星乃珈琲店",
+        "name:zh": "星乃珈琲店",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5017248161,
+      "lat": 34.7025336,
+      "lon": 135.501912,
+      "tags": {
+        "alt_name:zh": "星乃咖啡店",
+        "amenity": "cafe",
+        "branch": "ホワイティ梅田店",
+        "brand": "星乃珈琲店",
+        "brand:en": "Hoshino Coffee",
+        "brand:ja": "星乃珈琲店",
+        "brand:wikidata": "Q88396880",
+        "cuisine": "coffee_shop",
+        "level": "-1",
+        "location": "underground",
+        "name": "星乃珈琲店",
+        "name:en": "Hoshino Coffee",
+        "name:ja": "星乃珈琲店",
+        "name:zh": "星乃珈琲店",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5018031057,
+      "lat": 34.7020743,
+      "lon": 135.5019124,
+      "tags": {
+        "level": "-1",
+        "location": "underground",
+        "name": "泉の広場",
+        "place": "square"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5023923393,
+      "lat": 34.7047812,
+      "lon": 135.4986939,
+      "tags": {
+        "level": "0",
+        "name": "ビッグマン前広場",
+        "name:en": "BIG MAN Square",
+        "name:id": "BIG MAN Square",
+        "place": "square",
+        "toilets:wheelchair": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5028087122,
+      "lat": 34.699985,
+      "lon": 135.489726,
+      "tags": {
+        "amenity": "cafe",
+        "name": "森のくじら",
+        "name:en": "mori no kujira",
+        "opening_hours": "Mo-Su 09:30-20:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5085067422,
+      "lat": 34.6988474,
+      "lon": 135.4932698,
+      "tags": {
+        "amenity": "cafe",
+        "level": "-2",
+        "name": "丸福珈琲店",
+        "toilets:wheelchair": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5085855925,
+      "lat": 34.7006606,
+      "lon": 135.4959264,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "タリーズコーヒー",
+        "brand:en": "Tully's Coffee",
+        "brand:ja": "タリーズコーヒー",
+        "brand:wikidata": "Q3541983",
+        "check_date": "2026-07-30",
+        "cuisine": "coffee_shop",
+        "level": "-1",
+        "name": "タリーズコーヒー",
+        "name:en": "Tully's Coffee",
+        "name:ja": "タリーズコーヒー",
+        "opening_hours": "Mo-Su,PH 07:00-22:30",
+        "takeaway": "yes",
+        "toilets:wheelchair": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5128425605,
+      "lat": 34.7058699,
+      "lon": 135.4978402,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Seattle's Best Coffee",
+        "brand:wikidata": "Q766329",
+        "cuisine": "coffee_shop",
+        "internet_access:fee": "no",
+        "level": "0",
+        "name": "Seattle's Best Coffee",
+        "name:en": "SEATTLE'S BEST COFFEE",
+        "smoking": "no",
+        "takeaway": "yes",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5178187486,
+      "lat": 34.6990651,
+      "lon": 135.4991005,
+      "tags": {
+        "alt_name": "喫茶グリル ロイヤルエイト",
+        "amenity": "cafe",
+        "cuisine:ja": "喫茶グリル;洋食",
+        "level": "-2",
+        "name": "ロイヤルエイト",
+        "opening_hours": "Mo-Fr 11:00-20:30;Sa-Su 11:00-18:30",
+        "phone": "06-6345-2934",
+        "smoking": "yes",
+        "source": "survey",
+        "takeaway": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5200000756,
+      "lat": 34.7058331,
+      "lon": 135.4956789,
+      "tags": {
+        "alt_name": "Monshere",
+        "amenity": "cafe",
+        "check_date": "2024-09-09",
+        "cuisine": "coffee_shop",
+        "level": "-1",
+        "lunch": "yes",
+        "lunch:menu": "10",
+        "name": "モンシェリー",
+        "smoking": "yes",
+        "source": "survey",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5208153029,
+      "lat": 34.7031856,
+      "lon": 135.4987987,
+      "tags": {
+        "amenity": "cafe",
+        "level": "-1",
+        "name": "たねや茶屋",
+        "name:en": "Taneyajaya",
+        "opening_hours": "Mo-Su 10:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5226406219,
+      "lat": 34.7055966,
+      "lon": 135.4979056,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "sandwich",
+        "level": "0",
+        "name": "ビクター",
+        "name:en": "Victor",
+        "smoking": "separated",
+        "source": "survey"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5226406721,
+      "lat": 34.7056656,
+      "lon": 135.4944636,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "Mercedes me DOWNSTAIRS COFFEE",
+        "name:ja": "ダウンステアーズ コーヒー",
+        "operator": "Mercedes-Benz",
+        "short_name": "Mercedes me"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5230319788,
+      "lat": 34.7025783,
+      "lon": 135.4958761,
+      "tags": {
+        "amenity": "cafe",
+        "level": "4",
+        "name": "バール・デルソーレ",
+        "name:en": "Bar Del Sole",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5250309010,
+      "lat": 34.7045265,
+      "lon": 135.494369,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "AUX BACCHANALES",
+        "name:ja": "オーバカナル",
+        "source": "survey",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5250309014,
+      "lat": 34.7051664,
+      "lon": 135.4941738,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "Over The Century",
+        "name:ja": "オーバー ザ センチュリー",
+        "shop": "clothes",
+        "website": "http://over-the-century.com",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5255571623,
+      "lat": 34.7014327,
+      "lon": 135.4960539,
+      "tags": {
+        "addr:block_number": "1",
+        "addr:city": "大阪市",
+        "addr:housenumber": "3",
+        "addr:neighbourhood": "梅田三丁目",
+        "addr:street": "大阪府大阪市北区梅田",
+        "addr:suburb": "北区",
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "brand:wikipedia": "ja:スターバックス",
+        "cuisine": "coffee_shop",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5255597321,
+      "lat": 34.7032184,
+      "lon": 135.4964446,
+      "tags": {
+        "addr:full": "大阪府大阪市北区梅田3丁目1-1",
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "check_date": "2026-09-03",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5289805727,
+      "lat": 34.6968658,
+      "lon": 135.5038476,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "TeeTa",
+        "shop": "tea"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5291849556,
+      "lat": 34.7060408,
+      "lon": 135.4941025,
+      "tags": {
+        "amenity": "cafe",
+        "level": "3",
+        "name": "Cafe&Meal MUJI",
+        "name:ja": "カフェ＆ミール ムジ",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5304009356,
+      "lat": 34.7059719,
+      "lon": 135.494425,
+      "tags": {
+        "leisure": "garden",
+        "level": "8",
+        "name": "北館テラスガーデン",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5348948422,
+      "lat": 34.7062772,
+      "lon": 135.5009904,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "brand:wikipedia": "ja:スターバックス",
+        "cuisine": "coffee_shop",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5384400512,
+      "lat": 34.6996955,
+      "lon": 135.4941996,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "cafe boo",
+        "source": "survey 2018-02-02"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5407360277,
+      "lat": 34.6963883,
+      "lon": 135.503687,
+      "tags": {
+        "historic": "memorial",
+        "name": "旧町名継承碑「真砂町」"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5421593921,
+      "lat": 34.7071938,
+      "lon": 135.5027757,
+      "tags": {
+        "addr:block_number": "1",
+        "addr:city": "大阪市",
+        "addr:housenumber": "5",
+        "addr:neighbourhood": "中崎西三丁目",
+        "addr:postcode": "530-0015",
+        "addr:province": "大阪府",
+        "addr:suburb": "北区",
+        "amenity": "cafe",
+        "contact:instagram": "cafekinmokusei",
+        "cuisine": "cake",
+        "name": "カフェ kinmokusei",
+        "name:en": "cafe kinmokusei",
+        "note": "ciacohouse101",
+        "opening_hours": "Th-Tu 12:00-19:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5435050138,
+      "lat": 34.7046431,
+      "lon": 135.4949647,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "level": "5",
+        "outdoor_seating": "yes",
+        "smoking": "no",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5442492016,
+      "lat": 34.7017484,
+      "lon": 135.5037893,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "源融公之舊蹟"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5442492017,
+      "lat": 34.7018217,
+      "lon": 135.5037842,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "ふだらくや　きしうつなみはみくまのの　なちのおやまに　ひひくたきつせ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5442492129,
+      "lat": 34.7021155,
+      "lon": 135.5037326,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "一願不動明王"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5442492130,
+      "lat": 34.7021235,
+      "lon": 135.5037326,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "太融寺"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078443,
+      "lat": 34.7019561,
+      "lon": 135.5039934,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "太融寺永代供養塔"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078444,
+      "lat": 34.7019613,
+      "lon": 135.50398,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078446,
+      "lat": 34.7019044,
+      "lon": 135.5039908,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078447,
+      "lat": 34.7019452,
+      "lon": 135.5038369,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078448,
+      "lat": 34.7019322,
+      "lon": 135.5038221,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078451,
+      "lat": 34.7019667,
+      "lon": 135.5038453,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078457,
+      "lat": 34.7019151,
+      "lon": 135.5038181,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "淀の方"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078463,
+      "lat": 34.7019278,
+      "lon": 135.5037822,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078464,
+      "lat": 34.7019167,
+      "lon": 135.5037821,
+      "tags": {
+        "historic": "wayside_shrine",
+        "name": "豆八大明神"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078465,
+      "lat": 34.7019192,
+      "lon": 135.5037821,
+      "tags": {
+        "historic": "wayside_shrine",
+        "name": "高繁大明神"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078466,
+      "lat": 34.7019218,
+      "lon": 135.5037821,
+      "tags": {
+        "historic": "wayside_shrine",
+        "name": "繁高大明神"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078471,
+      "lat": 34.7019086,
+      "lon": 135.5037875,
+      "tags": {
+        "artwork_type": "statue",
+        "name": "千成地蔵尊",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078472,
+      "lat": 34.7019037,
+      "lon": 135.5037878,
+      "tags": {
+        "artwork_type": "statue",
+        "name": "真砂厄除地蔵尊",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078473,
+      "lat": 34.7018988,
+      "lon": 135.503788,
+      "tags": {
+        "artwork_type": "statue",
+        "name": "黄金火除地蔵尊",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078480,
+      "lat": 34.7018326,
+      "lon": 135.5037819,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "御室宮 容眞御流紀念碑"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078481,
+      "lat": 34.7018826,
+      "lon": 135.5037886,
+      "tags": {
+        "artwork_type": "statue",
+        "name": "水子地蔵尊",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078484,
+      "lat": 34.7019218,
+      "lon": 135.5039036,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "歩兵第二百十六聯隊 戦歿者供養塔"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078485,
+      "lat": 34.7019256,
+      "lon": 135.5038962,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444078487,
+      "lat": 34.7019245,
+      "lon": 135.5038764,
+      "tags": {
+        "artwork_type": "statue",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5454067832,
+      "lat": 34.6975359,
+      "lon": 135.4952121,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "堂島本店",
+        "level": "-1",
+        "name": "ロンドンティールーム",
+        "name:en": "London Tea Room",
+        "smoking": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466758407,
+      "lat": 34.7017917,
+      "lon": 135.5042399,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "供養"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466758411,
+      "lat": 34.7018203,
+      "lon": 135.5042533,
+      "tags": {
+        "artwork_type": "statue",
+        "historic": "memorial",
+        "memorial": "statue",
+        "name": "厄除弘法大師",
+        "note": "仏像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990663,
+      "lat": 34.7017939,
+      "lon": 135.5040045,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990664,
+      "lat": 34.701924,
+      "lon": 135.5043337,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "一願堂",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990665,
+      "lat": 34.7018451,
+      "lon": 135.5043438,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "護摩堂",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990666,
+      "lat": 34.7018093,
+      "lon": 135.5043492,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "大師堂",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990669,
+      "lat": 34.7016445,
+      "lon": 135.5043009,
+      "tags": {
+        "natural": "rock"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990670,
+      "lat": 34.7016472,
+      "lon": 135.5043706,
+      "tags": {
+        "natural": "rock"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990671,
+      "lat": 34.7016279,
+      "lon": 135.5044042,
+      "tags": {
+        "natural": "rock"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990677,
+      "lat": 34.701645,
+      "lon": 135.5044783,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990678,
+      "lat": 34.7016152,
+      "lon": 135.5043099,
+      "tags": {
+        "natural": "rock"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990680,
+      "lat": 34.7016836,
+      "lon": 135.5043948,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "國會期成同盟發祥之地"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990681,
+      "lat": 34.7016883,
+      "lon": 135.5044494,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "雲来詩墳"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990682,
+      "lat": 34.7016919,
+      "lon": 135.504485,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "放生塚"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990683,
+      "lat": 34.7016938,
+      "lon": 135.5045064,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "広田富三郎殉職碑"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990684,
+      "lat": 34.7016955,
+      "lon": 135.5045309,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "第五十一代横綱 玉の海正洋之碑"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990705,
+      "lat": 34.7017338,
+      "lon": 135.5045708,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "太融寺伽藍再建記念碑"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990707,
+      "lat": 34.7017018,
+      "lon": 135.5044276,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "太融寺庭園"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5466990708,
+      "lat": 34.7017225,
+      "lon": 135.504318,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "石徳五訓"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5553536511,
+      "lat": 34.7071722,
+      "lon": 135.5030707,
+      "tags": {
+        "historic": "memorial",
+        "name": "旧町名継承碑「舟場町」"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5568286522,
+      "lat": 34.70765,
+      "lon": 135.496363,
+      "tags": {
+        "name": "芝田町画廊",
+        "shop": "art",
+        "tourism": "gallery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5619249821,
+      "lat": 34.6959859,
+      "lon": 135.5023481,
+      "tags": {
+        "name": "乙画廊",
+        "shop": "art",
+        "tourism": "gallery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5634080296,
+      "lat": 34.7037977,
+      "lon": 135.4998511,
+      "tags": {
+        "amenity": "theatre",
+        "level": "7",
+        "name": "HEP Hall",
+        "wikidata": "Q11222472",
+        "wikipedia": "ja:HEP HALL"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5634080297,
+      "lat": 34.7038881,
+      "lon": 135.4998739,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "brand:wikipedia": "ja:スターバックス",
+        "cuisine": "coffee_shop",
+        "level": "6",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5687864724,
+      "lat": 34.6995255,
+      "lon": 135.4985064,
+      "tags": {
+        "alt_name:en": "Saint Marc Café",
+        "amenity": "cafe",
+        "brand": "サンマルクカフェ",
+        "brand:en": "ST.MARC CAFÉ",
+        "brand:ja": "サンマルクカフェ",
+        "brand:wikidata": "Q11305988",
+        "brand:wikipedia": "ja:サンマルクホールディングス",
+        "capacity": "75",
+        "check_date": "2026-08-24",
+        "cuisine": "coffee_shop",
+        "level": "-2",
+        "name": "サンマルクカフェ",
+        "name:en": "Saint Marc Cafe",
+        "name:ja": "サンマルクカフェ",
+        "opening_hours": "Mo-Su 07:00-22:00",
+        "smoking": "separated",
+        "takeaway": "yes",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5689104480,
+      "lat": 34.6990056,
+      "lon": 135.4921695,
+      "tags": {
+        "amenity": "cafe",
+        "capacity": "92",
+        "check_date": "2026-10-11",
+        "level": "-1",
+        "name": "Holly's Café",
+        "name:ja": "ホリーズカフェ",
+        "opening_hours": "Mo-Fr 07:30-19:00; Sa-Su,PH 09:00-17:00",
+        "outdoor_seating": "no",
+        "payment:american_express": "yes",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:diners_club": "yes",
+        "payment:discover_card": "yes",
+        "payment:edy": "yes",
+        "payment:icsf": "yes",
+        "payment:jcb": "yes",
+        "payment:mastercard": "yes",
+        "payment:nanaco": "yes",
+        "payment:paypay": "yes",
+        "payment:quicpay": "yes",
+        "payment:visa": "yes",
+        "payment:waon": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5689894804,
+      "lat": 34.6963237,
+      "lon": 135.4918031,
+      "tags": {
+        "historic": "memorial",
+        "name": "大阪市役所堂島庁舎跡"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5700939021,
+      "lat": 34.6974844,
+      "lon": 135.4935491,
+      "tags": {
+        "amenity": "cafe",
+        "name": "あまでお"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5700939421,
+      "lat": 34.696952,
+      "lon": 135.4938163,
+      "tags": {
+        "amenity": "cafe",
+        "name": "NITO"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5701054672,
+      "lat": 34.7038096,
+      "lon": 135.4951836,
+      "tags": {
+        "amenity": "cafe",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "level": "1",
+        "lunch": "yes",
+        "name": "Komin Cafe",
+        "smoking": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5731623424,
+      "lat": 34.6936577,
+      "lon": 135.4961817,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-10-07",
+        "level": "-1",
+        "name": "靖一郎豆乳&cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5737998050,
+      "lat": 34.7038844,
+      "lon": 135.4983754,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2025-12-07",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "ニューYC"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5761026223,
+      "lat": 34.6981608,
+      "lon": 135.4902856,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "毎日稲荷社",
+        "religion": "shinto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5780512254,
+      "lat": 34.703802,
+      "lon": 135.4942563,
+      "tags": {
+        "artwork_type": "sculpture",
+        "image": "https://photos.app.goo.gl/hYWJNvpg9jsCswV26",
+        "name:en": "Umeda green bear fontaine",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5785412655,
+      "lat": 34.7009543,
+      "lon": 135.4988185,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "タシロ コーヒー ロースターズ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5785412657,
+      "lat": 34.7014499,
+      "lon": 135.4980591,
+      "tags": {
+        "amenity": "cafe",
+        "diet:vegan": "yes",
+        "level": "2",
+        "level:ref": "3F",
+        "name": "コスメキッチンアダプテーション",
+        "name:en": "Cosme Kitchen Adaptation"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5785412658,
+      "lat": 34.7013393,
+      "lon": 135.4983058,
+      "tags": {
+        "amenity": "cafe",
+        "level": "6",
+        "name": "喫茶館 英國屋倶楽部"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5785412659,
+      "lat": 34.701382,
+      "lon": 135.4981385,
+      "tags": {
+        "amenity": "cafe",
+        "level": "4",
+        "name": "カフェ モロゾフ",
+        "name:en": "Cafe Morozoff"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5788342990,
+      "lat": 34.7015145,
+      "lon": 135.505909,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "太融寺境外社"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5789621141,
+      "lat": 34.7035461,
+      "lon": 135.4991327,
+      "tags": {
+        "artwork_type": "sculpture",
+        "name": "梅田",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5798712092,
+      "lat": 34.7078219,
+      "lon": 135.5043887,
+      "tags": {
+        "name": "モノコト",
+        "tourism": "gallery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5798712094,
+      "lat": 34.7076973,
+      "lon": 135.5039016,
+      "tags": {
+        "addr:floor": "1",
+        "amenity": "cafe",
+        "check_date": "2025-10-23",
+        "contact:instagram": "cafebarteteria",
+        "level": "0",
+        "name": "ててりあ",
+        "opening_hours": "11:30-24:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5798712183,
+      "lat": 34.6983924,
+      "lon": 135.5001103,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "sculpture",
+        "name": "大阪市道路元標",
+        "note": "道路元標"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5809967929,
+      "lat": 34.6945279,
+      "lon": 135.4920532,
+      "tags": {
+        "historic": "memorial",
+        "name": "五代友厚製藍所西朝陽館跡"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5809967930,
+      "lat": 34.6945348,
+      "lon": 135.4920881,
+      "tags": {
+        "historic": "memorial",
+        "name": "明治天皇聖躅"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5809967931,
+      "lat": 34.6945406,
+      "lon": 135.4921217,
+      "tags": {
+        "historic": "memorial",
+        "name": "大村藩蔵屋敷跡"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5813514053,
+      "lat": 34.6956899,
+      "lon": 135.4941921,
+      "tags": {
+        "amenity": "cafe",
+        "name": "コバヤシ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5835612259,
+      "lat": 34.6957678,
+      "lon": 135.4953861,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "堂島店",
+        "brand": "アクセア",
+        "brand:en": "Accea",
+        "brand:ja": "アクセア",
+        "brand:wikidata": "Q90043156",
+        "check_date": "2026-10-01",
+        "level": "0",
+        "name": "アクセア",
+        "name:en": "Accea",
+        "name:ja": "アクセア",
+        "opening_hours": "Mo 08:00-24:00; Tu-Fr 00:00-24:00; Sa 00:00-19:00; Su,PH 10:00-19:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5835787285,
+      "lat": 34.6971361,
+      "lon": 135.4939701,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "珈琲館",
+        "brand:en": "Kohikan",
+        "brand:ja": "珈琲館",
+        "brand:wikidata": "Q11573290",
+        "brand:wikipedia": "ja:珈琲館",
+        "cuisine": "coffee_shop",
+        "name": "珈琲館",
+        "name:en": "Kohikan",
+        "name:ja": "珈琲館",
+        "opening_hours": "Mo-Su 08:00-20:00",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5840891185,
+      "lat": 34.6992183,
+      "lon": 135.4946249,
+      "tags": {
+        "amenity": "cafe",
+        "name": "梅田コーヒー院"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5846147415,
+      "lat": 34.706301,
+      "lon": 135.4995239,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "茶屋町店",
+        "name": "Butter"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5846148865,
+      "lat": 34.7026365,
+      "lon": 135.4995923,
+      "tags": {
+        "name": "One Greenフラワーケーキ",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5855833687,
+      "lat": 34.7037868,
+      "lon": 135.4898899,
+      "tags": {
+        "name": "ränbu",
+        "opening_hours": "We-Mo 12:30-19:30",
+        "phone": "0663457122",
+        "shop": "variety_store",
+        "tourism": "gallery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5872589785,
+      "lat": 34.6963715,
+      "lon": 135.4963549,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Nuts Day"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5872989166,
+      "lat": 34.7054956,
+      "lon": 135.4999819,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "梅田茶屋町店",
+        "check_date": "2024-09-06",
+        "level": "1",
+        "name": "Eggs ‘n Things",
+        "name:ja": "エッグスンシングス",
+        "opening_hours": "Mo-Fr 09:00-20:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5884732578,
+      "lat": 34.7004761,
+      "lon": 135.4975715,
+      "tags": {
+        "amenity": "bench",
+        "artist_name": "河合隆三",
+        "artwork_type": "sculpture",
+        "backrest": "no",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5884732579,
+      "lat": 34.700081,
+      "lon": 135.4975364,
+      "tags": {
+        "artist_name": "Barry Flanagan",
+        "artwork_type": "sculpture",
+        "name": "GendrdⅠ・GendrdⅡ",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5884732793,
+      "lat": 34.7005753,
+      "lon": 135.4969973,
+      "tags": {
+        "artwork_type": "sculpture",
+        "name": "タイム・パル ADEMU",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5884732798,
+      "lat": 34.7007956,
+      "lon": 135.4967643,
+      "tags": {
+        "artist_name": "流 政之",
+        "artwork_type": "statue",
+        "name": "げんつきげんちゃん",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5898802685,
+      "lat": 34.6959166,
+      "lon": 135.4927391,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "タリーズコーヒー",
+        "brand:en": "Tully's Coffee",
+        "brand:ja": "タリーズコーヒー",
+        "brand:wikidata": "Q3541983",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "タリーズコーヒー",
+        "name:en": "Tully's Coffee",
+        "name:ja": "タリーズコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5899280408,
+      "lat": 34.7037939,
+      "lon": 135.4978279,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "Mior",
+        "shop": "confectionery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5915951814,
+      "lat": 34.7038259,
+      "lon": 135.4978529,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;sandwich",
+        "level": "0",
+        "name": "Bell"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5916069594,
+      "lat": 34.7081801,
+      "lon": 135.4990612,
+      "tags": {
+        "historic": "memorial",
+        "name": "菜の花や月は東に日は西に"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5916069656,
+      "lat": 34.7053925,
+      "lon": 135.4998712,
+      "tags": {
+        "historic": "memorial",
+        "name": "旧梅田東小学校跡地"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5942818036,
+      "lat": 34.7045323,
+      "lon": 135.5030716,
+      "tags": {
+        "amenity": "cafe",
+        "level": "1",
+        "lunch": "yes",
+        "name": "豆吉",
+        "opening_hours": "Mo-We,Fr-Sa 11:30-21:00; PH,Su 11:30-18:00; Th closed",
+        "smoking": "yes",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5963622643,
+      "lat": 34.7000403,
+      "lon": 135.4945051,
+      "tags": {
+        "artist_name": "谷山恭子",
+        "artwork_type": "sculpture",
+        "name": "ドレス",
+        "name:en": "dress",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5963622644,
+      "lat": 34.6996733,
+      "lon": 135.4939782,
+      "tags": {
+        "artist_name": "谷山恭子",
+        "artwork_type": "sculpture",
+        "name": "リング",
+        "name:en": "ring",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5989816219,
+      "lat": 34.7056908,
+      "lon": 135.4980546,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "タリーズコーヒー",
+        "brand:en": "Tully's Coffee",
+        "brand:ja": "タリーズコーヒー",
+        "brand:wikidata": "Q3541983",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "タリーズコーヒー",
+        "name:en": "Tully's Coffee",
+        "name:ja": "タリーズコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5995703417,
+      "lat": 34.7045474,
+      "lon": 135.5032587,
+      "tags": {
+        "amenity": "cafe",
+        "capacity": "30",
+        "genre": "jazz",
+        "leisure": "music_venue",
+        "level": "0",
+        "live_music": "yes",
+        "lunch": "yes",
+        "music": "recorded;live",
+        "music_genre": "jazz",
+        "name": "Jazz On Top",
+        "name:en": "Jazz On Top",
+        "name:ja-Hira": "ジャズオントップ",
+        "smoking": "yes",
+        "website": "https://jazzontop.info/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6024811113,
+      "lat": 34.6991515,
+      "lon": 135.4916456,
+      "tags": {
+        "artwork_type": "sculpture",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6024811141,
+      "lat": 34.6994735,
+      "lon": 135.4938912,
+      "tags": {
+        "amenity": "theatre",
+        "level": "-2",
+        "name": "ビルボードライブ大阪",
+        "name:en": "Billboard Live OSAKA"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6027152589,
+      "lat": 34.7049286,
+      "lon": 135.4988672,
+      "tags": {
+        "amenity": "cafe",
+        "level": "1",
+        "name": "フレッズカフェ",
+        "name:en": "Fred's Cafe",
+        "shop": "bakery",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6033192280,
+      "lat": 34.7012497,
+      "lon": 135.4855415,
+      "tags": {
+        "amenity": "cafe",
+        "name": "アントレ",
+        "source": "survey 2018-11-02"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6033192282,
+      "lat": 34.7025408,
+      "lon": 135.4856408,
+      "tags": {
+        "amenity": "cafe",
+        "name": "フレンド",
+        "source": "survey 2018-11-02"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6048835183,
+      "lat": 34.6979228,
+      "lon": 135.4913346,
+      "tags": {
+        "artwork_type": "sculpture",
+        "name": "太陽の肖像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6048835689,
+      "lat": 34.6985242,
+      "lon": 135.4922812,
+      "tags": {
+        "amenity": "fountain"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6048835692,
+      "lat": 34.6989985,
+      "lon": 135.4930437,
+      "tags": {
+        "artwork_type": "sculpture",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6048835700,
+      "lat": 34.7014879,
+      "lon": 135.4948702,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "brand:wikipedia": "ja:スターバックス",
+        "check_date": "2026-08-04",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "opening_hours": "Mo-Su,PH 07:00-23:00",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6092551148,
+      "lat": 34.6976757,
+      "lon": 135.4944433,
+      "tags": {
+        "historic": "wayside_shrine",
+        "note": "地蔵",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6139729364,
+      "lat": 34.7037161,
+      "lon": 135.4982981,
+      "tags": {
+        "amenity": "cafe",
+        "capacity": "79",
+        "cuisine": "ice_cream",
+        "level": "0;1",
+        "name": "ドリヤード",
+        "name:en": "Dryad",
+        "smoking": "yes",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6177891981,
+      "lat": 34.711218,
+      "lon": 135.4932261,
+      "tags": {
+        "amenity": "theatre",
+        "name": "play"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6177892398,
+      "lat": 34.7110124,
+      "lon": 135.4930577,
+      "tags": {
+        "amenity": "cafe",
+        "name": "中津ぱぶり家"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6185591485,
+      "lat": 34.7040745,
+      "lon": 135.4991316,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2024-05-10",
+        "cuisine": "crepe",
+        "level": "0",
+        "name": "カフェ・ド・ココリコ",
+        "name:fr": "crêperie cocorico"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6249557546,
+      "lat": 34.7070332,
+      "lon": 135.5049272,
+      "tags": {
+        "level": "2",
+        "name": "SUNABA GALLERY",
+        "shop": "art",
+        "tourism": "gallery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6256372785,
+      "lat": 34.70682,
+      "lon": 135.5020634,
+      "tags": {
+        "addr:block_number": "4",
+        "addr:city": "大阪市",
+        "addr:housenumber": "36",
+        "addr:neighbourhood": "中崎西二丁目",
+        "addr:postcode": "〒530-0015",
+        "addr:province": "大阪府",
+        "addr:suburb": "北区",
+        "amenity": "cafe",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "cafe太陽ノ塔 GREEN WEST",
+        "name:en": "Taiyo No Tou Green West"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6333103987,
+      "lat": 34.7042806,
+      "lon": 135.4983639,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "阪急三番街南館店",
+        "brand": "タリーズコーヒー",
+        "brand:en": "Tully's Coffee",
+        "brand:ja": "タリーズコーヒー",
+        "brand:wikidata": "Q3541983",
+        "brand:wikipedia": "en:Tully's Coffee",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "タリーズコーヒー",
+        "name:en": "Tully's Coffee",
+        "name:ja": "タリーズコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6333261585,
+      "lat": 34.7042874,
+      "lon": 135.5004609,
+      "tags": {
+        "amenity": "cafe",
+        "name:en": "Gudetama cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6402318685,
+      "lat": 34.6951992,
+      "lon": 135.4986857,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "statue",
+        "name": "一粒の光"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6402321379,
+      "lat": 34.6952035,
+      "lon": 135.4985472,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "statue",
+        "name": "稲に遊ぶ子供"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6434838922,
+      "lat": 34.7007793,
+      "lon": 135.4982607,
+      "tags": {
+        "historic": "wayside_shrine",
+        "name": "延命地蔵尊",
+        "note": "地蔵",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6514531185,
+      "lat": 34.6971815,
+      "lon": 135.5038082,
+      "tags": {
+        "amenity": "cafe",
+        "contact:facebook": "https://www.facebook.com/CafeR20190603/",
+        "delivery": "no",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "level": "1",
+        "name": "Cafe R",
+        "opening_hours": "Mo - Fr 10:00 - 17:00",
+        "phone": "+81 6 6315 0021",
+        "takeaway": "yes",
+        "website": "https://cafe-r.coffee/",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6516105286,
+      "lat": 34.7034681,
+      "lon": 135.4964427,
+      "tags": {
+        "level": "13",
+        "name": "天空の農園",
+        "name:en": "Tenku-no-noen Farm",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6586380250,
+      "lat": 34.704672,
+      "lon": 135.4989713,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "阪急大阪梅田駅3F店",
+        "brand": "タリーズコーヒー",
+        "brand:en": "Tully's Coffee",
+        "brand:ja": "タリーズコーヒー",
+        "brand:wikidata": "Q3541983",
+        "brand:wikipedia": "en:Tully's Coffee",
+        "cuisine": "coffee_shop",
+        "description": "ホーム内/In the home",
+        "level": "2",
+        "name": "タリーズコーヒー",
+        "name:en": "Tully's Coffee",
+        "name:ja": "タリーズコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593031708,
+      "lat": 34.7028262,
+      "lon": 135.4934223,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stone",
+        "name": "この地に梅田駅ありき"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593130137,
+      "lat": 34.7085614,
+      "lon": 135.4959274,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "statue",
+        "name": "嘉門コマ氏之像"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593130138,
+      "lat": 34.708574,
+      "lon": 135.4958932,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "statue",
+        "name": "嘉門長蔵氏之像"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593135211,
+      "lat": 34.7085906,
+      "lon": 135.4957966,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stone",
+        "name": "大阪府立 北野中学校跡 記念碑"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593246738,
+      "lat": 34.6995431,
+      "lon": 135.4912359,
+      "tags": {
+        "historic": "wayside_shrine"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593246739,
+      "lat": 34.6994918,
+      "lon": 135.4911853,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "清水太右衛門殉職碑"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593246740,
+      "lat": 34.6995212,
+      "lon": 135.4912088,
+      "tags": {
+        "description": "歌碑",
+        "historic": "memorial",
+        "memorial": "stone"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593321522,
+      "lat": 34.6971371,
+      "lon": 135.4918199,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "しんでいりばし"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6593331378,
+      "lat": 34.6966663,
+      "lon": 135.493902,
+      "tags": {
+        "historic": "memorial",
+        "name": "大阪市立堂島小学校"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6603242548,
+      "lat": 34.7065904,
+      "lon": 135.4984268,
+      "tags": {
+        "amenity": "cafe",
+        "contact:instagram": "citybakery_chayamachi",
+        "level": "0",
+        "name": "ザ シティ ベーカリー",
+        "name:en": "THE CITY BAKERY",
+        "opening_hours": "Mo-Su 08:00-20:00",
+        "phone": "+8106-6374-2355",
+        "website": "https://thecitybakery.jp/shop/chayamachi.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6633527974,
+      "lat": 34.6995374,
+      "lon": 135.5006182,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "お初天神 露 天神社"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6633527979,
+      "lat": 34.6987418,
+      "lon": 135.5009622,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "露 天神社"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6698975460,
+      "lat": 34.6990559,
+      "lon": 135.496959,
+      "tags": {
+        "amenity": "place_of_worship",
+        "level:ref": "R",
+        "name": "福永稲荷大明神",
+        "religion": "shinto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6698975463,
+      "lat": 34.6990398,
+      "lon": 135.4969444,
+      "tags": {
+        "artwork_type": "statue",
+        "level:ref": "R",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6698975464,
+      "lat": 34.6990399,
+      "lon": 135.4969733,
+      "tags": {
+        "artwork_type": "statue",
+        "level:ref": "R",
+        "note": "狛犬",
+        "note:en": "Guardian dog",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6698975469,
+      "lat": 34.699022,
+      "lon": 135.4969788,
+      "tags": {
+        "historic": "memorial",
+        "level:ref": "R",
+        "memorial": "stone",
+        "name": "狐塚碑"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6726515638,
+      "lat": 34.7031153,
+      "lon": 135.4973499,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "大阪ｍｉｄｏ",
+        "check_date": "2026-09-03",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "デリカフェ・キッチン",
+        "name:en": "Deli Cafe kitchen",
+        "name:ja": "デリカフェ・キッチン",
+        "opening_hours": "07:00-22:00",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6726515639,
+      "lat": 34.704446,
+      "lon": 135.5031214,
+      "tags": {
+        "amenity": "theatre",
+        "name": "梅田アクトⅢホール"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6726515641,
+      "lat": 34.7054471,
+      "lon": 135.5020673,
+      "tags": {
+        "amenity": "theatre",
+        "level": "-1",
+        "name": "クリスタルホール"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6805135786,
+      "lat": 34.7054516,
+      "lon": 135.5019321,
+      "tags": {
+        "amenity": "cafe",
+        "level": "-1",
+        "name": "VIDYA CAFE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6883894085,
+      "lat": 34.7037923,
+      "lon": 135.500359,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "PRONTO",
+        "brand:en": "PRONTO",
+        "brand:ja": "プロント",
+        "brand:wikidata": "Q11336224",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "PRONTO",
+        "name:en": "PRONTO",
+        "name:ja": "プロント",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6883894385,
+      "lat": 34.703842,
+      "lon": 135.5006001,
+      "tags": {
+        "amenity": "cafe",
+        "level": "1",
+        "name": "Sweets Paradise"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6926414552,
+      "lat": 34.6989184,
+      "lon": 135.4979784,
+      "tags": {
+        "artwork_type": "installation",
+        "name": "河原デザインスクール",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6938699686,
+      "lat": 34.7054393,
+      "lon": 135.4998521,
+      "tags": {
+        "historic": "monument",
+        "name": "創立百周年記念之碑"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6970649485,
+      "lat": 34.7036567,
+      "lon": 135.4980574,
+      "tags": {
+        "artwork_type": "statue",
+        "name": "女神像",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7037609685,
+      "lat": 34.7044169,
+      "lon": 135.4969987,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "brand:wikipedia": "ja:スターバックス",
+        "check_date": "2026-08-13",
+        "cuisine": "coffee_shop",
+        "level": "-1",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7081911849,
+      "lat": 34.7030155,
+      "lon": 135.4958066,
+      "tags": {
+        "amenity": "cafe",
+        "name": "ワイヤードカフェ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7144593677,
+      "lat": 34.7077414,
+      "lon": 135.4981894,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "梅田茶屋町カフェ",
+        "brand": "Blue Bottle Coffee",
+        "brand:en": "Blue Bottle Coffee",
+        "brand:ja": "ブルーボトルコーヒー",
+        "brand:wikidata": "Q4928917",
+        "cuisine": "coffee_shop",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Blue Bottle Coffee",
+        "name:en": "Blue Bottle Coffee",
+        "name:ja": "ブルーボトルコーヒー",
+        "opening_hours": "Mo-Su 08:00-21:00",
+        "outdoor_seating": "no",
+        "takeaway": "yes",
+        "website": "https://store.bluebottlecoffee.jp/pages/umeda-chayamachi"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7146199086,
+      "lat": 34.6990967,
+      "lon": 135.5035813,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "神明社",
+        "name:ja": "神明社舊跡"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7259838585,
+      "lat": 34.7078053,
+      "lon": 135.504493,
+      "tags": {
+        "name:en": "Nakazakicho Street",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7477261131,
+      "lat": 34.7068864,
+      "lon": 135.4986122,
+      "tags": {
+        "addr:block_number": "12",
+        "addr:city": "大阪市",
+        "addr:housenumber": "6",
+        "addr:neighbourhood": "茶屋町",
+        "addr:postcode": "530-0012",
+        "addr:suburb": "北区",
+        "amenity": "cafe",
+        "name": "ゴンチャ 梅田茶屋町店",
+        "opening_hours": "10:00-22:00",
+        "phone": "06-6467-8807",
+        "takeaway": "yes",
+        "website": "https://www.gongcha.co.jp/store/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7477432357,
+      "lat": 34.7078566,
+      "lon": 135.5044896,
+      "tags": {
+        "addr:block_number": "7",
+        "addr:city": "大阪市",
+        "addr:housenumber": "10",
+        "addr:neighbourhood": "中崎西一丁目",
+        "addr:postcode": "530-0015",
+        "addr:province": "大阪府",
+        "addr:suburb": "北区",
+        "amenity": "cafe",
+        "name": "めがね製作所 カフェ 藍丸",
+        "opening_hours": "11:00-19:00",
+        "takeaway": "yes",
+        "website": "https://aimaru-megane-cafe.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7477438893,
+      "lat": 34.7070237,
+      "lon": 135.504145,
+      "tags": {
+        "addr:block_number": "1",
+        "addr:city": "大阪市",
+        "addr:housenumber": "8",
+        "addr:neighbourhood": "中崎西一丁目",
+        "addr:province": "大阪府",
+        "addr:suburb": "北区",
+        "amenity": "cafe",
+        "level": "0",
+        "name": "La Granda Familio",
+        "opening_hours": "Mo-Sa 10:30-19:00; Tu 09:15-12:45; Su 10:30-18:00",
+        "phone": "06-6136-7811",
+        "takeaway": "yes",
+        "website": "http://www.grandafamilio.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7516366438,
+      "lat": 34.7030998,
+      "lon": 135.4984041,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "タリーズコーヒー",
+        "brand:en": "Tully's Coffee",
+        "brand:ja": "タリーズコーヒー",
+        "brand:wikidata": "Q3541983",
+        "brand:wikipedia": "en:Tully's Coffee",
+        "cuisine": "coffee_shop",
+        "level": "7",
+        "name": "タリーズコーヒー",
+        "name:en": "Tully's Coffee",
+        "name:ja": "タリーズコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7516366440,
+      "lat": 34.7029091,
+      "lon": 135.4984939,
+      "tags": {
+        "level": "8",
+        "name": "祝祭広場",
+        "place": "square"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7561200085,
+      "lat": 34.6963604,
+      "lon": 135.502533,
+      "tags": {
+        "amenity": "cafe",
+        "name": "ミツバチ堂"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7746787706,
+      "lat": 34.7070634,
+      "lon": 135.4994709,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "鶴乃茶屋跡",
+        "name:ja": "鶴乃茶屋跡",
+        "start_date": "1935/08"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7839075897,
+      "lat": 34.7084719,
+      "lon": 135.5037792,
+      "tags": {
+        "amenity": "cafe",
+        "contact:website": "https://diycafe.owst.jp/",
+        "indoor": "room",
+        "level": "1",
+        "name": "DIY Cafe",
+        "source": "local knowledge"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7972238427,
+      "lat": 34.7020969,
+      "lon": 135.501359,
+      "tags": {
+        "amenity": "cafe",
+        "level": "-1",
+        "name": "騒豆花"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8096912017,
+      "lat": 34.7092292,
+      "lon": 135.5017069,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "Bee’s"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8137176410,
+      "lat": 34.7045282,
+      "lon": 135.4907624,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "梅田シティ店",
+        "brand": "ドトール",
+        "brand:en": "DOUTOR",
+        "brand:ja": "ドトール",
+        "brand:wikidata": "Q11322732",
+        "brand:wikipedia": "ja:ドトールコーヒーショップ",
+        "cuisine": "coffee_shop",
+        "layer": "-1",
+        "location": "underground",
+        "name": "ドトールコーヒーショップ",
+        "name:en": "Doutor Coffee Shop",
+        "name:ja": "ドトールコーヒーショップ",
+        "phone": "06-6345-5539",
+        "short_name": "DCS",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8137176411,
+      "lat": 34.6966762,
+      "lon": 135.49551,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "ドーチカ店",
+        "brand": "ドトール",
+        "brand:en": "DOUTOR",
+        "brand:ja": "ドトール",
+        "brand:wikidata": "Q11322732",
+        "brand:wikipedia": "ja:ドトールコーヒーショップ",
+        "check_date": "2026-07-17",
+        "cuisine": "coffee_shop",
+        "level": "-1",
+        "location": "underground",
+        "name": "ドトールコーヒーショップ",
+        "name:en": "Doutor Coffee Shop",
+        "name:ja": "ドトールコーヒーショップ",
+        "short_name": "DCS",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8153255980,
+      "lat": 34.7106993,
+      "lon": 135.4968631,
+      "tags": {
+        "amenity": "fountain",
+        "drinking_water": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8588767299,
+      "lat": 34.710373,
+      "lon": 135.4957916,
+      "tags": {
+        "artist_name": "中村晋也",
+        "artwork_type": "sculpture",
+        "name": "子守歌 -いのち-",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8588767303,
+      "lat": 34.7100466,
+      "lon": 135.4958948,
+      "tags": {
+        "name": "gallery B.B",
+        "shop": "art",
+        "tourism": "gallery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8767381217,
+      "lat": 34.7037877,
+      "lon": 135.4900606,
+      "tags": {
+        "amenity": "cafe",
+        "name": "フルリール",
+        "name:en": "Fleurir"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8864616021,
+      "lat": 34.7049829,
+      "lon": 135.5046824,
+      "tags": {
+        "amenity": "cafe",
+        "name": "アカリマチ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8872635338,
+      "lat": 34.7102241,
+      "lon": 135.4970018,
+      "tags": {
+        "amenity": "cafe",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "level": "0",
+        "lunch": "11:00-14:30",
+        "name": "フジオ珈琲",
+        "name:en": "FUJIO COFFEE",
+        "smoking": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8878597303,
+      "lat": 34.7020976,
+      "lon": 135.4961067,
+      "tags": {
+        "historic": "memorial",
+        "level": "0",
+        "name": "旅立ちの鐘"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8878597308,
+      "lat": 34.7018121,
+      "lon": 135.4954751,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-08-21",
+        "level": "0",
+        "name": "fiveran Osaka Coffee BASE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9061510822,
+      "lat": 34.7048198,
+      "lon": 135.5008315,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "cuisine": "coffee_shop",
+        "internet_access": "wlan",
+        "level": "0",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "opening_hours": "Mo-Su 07:00-22:00",
+        "phone": "+81 6-6147-7157",
+        "takeaway": "yes",
+        "website": "https://store.starbucks.co.jp/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9129607406,
+      "lat": 34.7000524,
+      "lon": 135.4991671,
+      "tags": {
+        "artwork_type": "statue",
+        "level": "2",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9129614817,
+      "lat": 34.7001883,
+      "lon": 135.4993841,
+      "tags": {
+        "artwork_type": "sculpture",
+        "name": "ダイヤモンド地区・モニュメント",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9168726812,
+      "lat": 34.7029824,
+      "lon": 135.4954315,
+      "tags": {
+        "artwork_type": "sculpture",
+        "level": "0",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9214522246,
+      "lat": 34.711038,
+      "lon": 135.4927932,
+      "tags": {
+        "historic": "wayside_shrine",
+        "note": "地蔵",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9214522247,
+      "lat": 34.7110471,
+      "lon": 135.4928499,
+      "tags": {
+        "amenity": "cafe",
+        "name": "自家焙煎珈琲人"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9355260795,
+      "lat": 34.7014097,
+      "lon": 135.4982624,
+      "tags": {
+        "amenity": "cafe",
+        "level": "3",
+        "name": "フルーツ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9355260796,
+      "lat": 34.70136,
+      "lon": 135.4984104,
+      "tags": {
+        "amenity": "cafe",
+        "level": "5",
+        "name": "マザームーンカフェ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9355260799,
+      "lat": 34.70113,
+      "lon": 135.4973379,
+      "tags": {
+        "amenity": "cafe",
+        "level": "6",
+        "name": "アフタヌーンティー・ティールーム"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9355260804,
+      "lat": 34.7010952,
+      "lon": 135.4986575,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "brand:wikipedia": "ja:スターバックス",
+        "cuisine": "coffee_shop",
+        "level": "8",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9409044666,
+      "lat": 34.705534,
+      "lon": 135.5008138,
+      "tags": {
+        "addr:block_number": "1",
+        "addr:city": "大阪市",
+        "addr:housenumber": "1",
+        "addr:neighbourhood": "茶屋町",
+        "addr:postcode": "530-0013",
+        "addr:province": "大阪府",
+        "addr:suburb": "北区",
+        "amenity": "theatre",
+        "level": "8",
+        "name": "ドルチェ・アーティスト・サロン大阪",
+        "operator": "株式会社ドルチェ楽器",
+        "phone": "+81-6-6377-1186",
+        "website": "https://www.dolce.co.jp/salon/osaka/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9409046735,
+      "lat": 34.7048015,
+      "lon": 135.5010733,
+      "tags": {
+        "addr:block_number": "2",
+        "addr:city": "大阪市",
+        "addr:housenumber": "7",
+        "addr:neighbourhood": "角田町",
+        "addr:postcode": "530-0017",
+        "addr:province": "大阪府",
+        "addr:suburb": "北区",
+        "amenity": "theatre",
+        "level": "-1",
+        "name": "ドルチェ・アートホール Osaka",
+        "operator": "株式会社ドルチェ楽器",
+        "website": "https://www.dolce.co.jp/salon/dolce_art_hall_osaka/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9468408303,
+      "lat": 34.6963785,
+      "lon": 135.5009649,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2024-04-06",
+        "level": "0",
+        "name": "Holly's Cafe",
+        "opening_hours": "Mo-Fr 06:30-23:00; Sa 07:00-23:00; Su,PH 07:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9468408312,
+      "lat": 34.696475,
+      "lon": 135.491716,
+      "tags": {
+        "name": "電話100年記念花時計",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9468409546,
+      "lat": 34.6972165,
+      "lon": 135.4875197,
+      "tags": {
+        "artwork_type": "sculpture",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9489762455,
+      "lat": 34.7036776,
+      "lon": 135.5031905,
+      "tags": {
+        "amenity": "cafe",
+        "name": "アンティーク"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9631155756,
+      "lat": 34.6970268,
+      "lon": 135.5036612,
+      "tags": {
+        "amenity": "cafe",
+        "name": "珈琲専門店 MAC"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9706802902,
+      "lat": 34.7100918,
+      "lon": 135.4977174,
+      "tags": {
+        "amenity": "cafe",
+        "name": "アサクラコーヒー"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9721834717,
+      "lat": 34.708816,
+      "lon": 135.4966905,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "COCODOCO",
+        "name:ja-Kana": "ココドコ",
+        "opening_hours": "Mo-Th 11:00-24:00; Fr-Sa 11:00-01:00; PH 12:00-23:00; Su 12:00-23:00",
+        "phone": "06-6373-2939",
+        "smoking": "separated",
+        "website": "http://cocodoco.boo.jp",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9805588912,
+      "lat": 34.7074002,
+      "lon": 135.5038526,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2025-11-08",
+        "name": "マローネ",
+        "name:en": "Marrone"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9805588913,
+      "lat": 34.7073627,
+      "lon": 135.5038201,
+      "tags": {
+        "amenity": "cafe",
+        "name": "タビノネ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9805588915,
+      "lat": 34.708703,
+      "lon": 135.5033125,
+      "tags": {
+        "addr:block_number": "3",
+        "addr:housenumber": "45",
+        "addr:neighbourhood": "中崎西四丁目",
+        "amenity": "cafe",
+        "contact:website": "https://haraiso4345.com/",
+        "name": "ハライソ",
+        "name:en": "haraiso4345"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9833372324,
+      "lat": 34.706495,
+      "lon": 135.4981104,
+      "tags": {
+        "amenity": "cafe",
+        "name": "アリサ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9833372325,
+      "lat": 34.7064835,
+      "lon": 135.4980232,
+      "tags": {
+        "amenity": "cafe",
+        "name": "北"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9833372345,
+      "lat": 34.705822,
+      "lon": 135.4986615,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "ミオール",
+        "name:en": "MIOR"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9836021658,
+      "lat": 34.7067084,
+      "lon": 135.4983853,
+      "tags": {
+        "alt_name:en": "Saint Marc Café",
+        "amenity": "cafe",
+        "brand": "サンマルクカフェ",
+        "brand:en": "ST.MARC CAFÉ",
+        "brand:ja": "サンマルクカフェ",
+        "brand:wikidata": "Q11305988",
+        "cuisine": "coffee_shop",
+        "level": "1",
+        "name": "サンマルクカフェ",
+        "name:en": "Saint Marc Cafe",
+        "name:ja": "サンマルクカフェ",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9836021662,
+      "lat": 34.70493,
+      "lon": 135.4985623,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "カフェ・ド・クリエ",
+        "brand:en": "CAFÉ de CRIÉ",
+        "brand:ja": "カフェ・ド・クリエ",
+        "brand:wikidata": "Q131692144",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "カフェ・ド・クリエ",
+        "name:en": "CAFE de CRIE",
+        "name:ja": "カフェ・ド・クリエ",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9836021665,
+      "lat": 34.7049058,
+      "lon": 135.4986984,
+      "tags": {
+        "level": "0",
+        "name": "阪急BIGMAN",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9836021666,
+      "lat": 34.7047217,
+      "lon": 135.498915,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "キーフェル",
+        "name:en": "Kiefel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9841378732,
+      "lat": 34.7067602,
+      "lon": 135.4961121,
+      "tags": {
+        "amenity": "cafe",
+        "name": "cafenne"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9879882617,
+      "lat": 34.6936643,
+      "lon": 135.4955293,
+      "tags": {
+        "addr:block_number": "2",
+        "addr:city": "大阪市",
+        "addr:county": "大阪市",
+        "addr:housenumber": "4",
+        "addr:neighbourhood": "3",
+        "addr:postcode": "530-0005",
+        "addr:province": "大阪府",
+        "addr:suburb": "北区",
+        "amenity": "cafe",
+        "name": "グリッチコーヒー&ロースターズ",
+        "name:en": "Glitch coffee & roasters",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa-Su 09:00-19:00",
+        "website": "https://glitchcoffee.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9916230714,
+      "lat": 34.703876,
+      "lon": 135.4946847,
+      "tags": {
+        "amenity": "cafe",
+        "contact:phone": "+81 6-6359-5180",
+        "level": "0",
+        "name": "GARB MONAQUE",
+        "opening_hours": "07:30-00:30",
+        "opening_hours:lunch": "11:00-15:30",
+        "opening_hours:restaurant": "11:00-24:00",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10536811824,
+      "lat": 34.7109122,
+      "lon": 135.4942413,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "永照寺",
+        "religion": "buddhist",
+        "wikidata": "Q131274435",
+        "wikipedia": "ja:永照寺 (大阪市北区)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10705811363,
+      "lat": 34.7050044,
+      "lon": 135.4943003,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "グランフロント大阪北館1階店",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10724946420,
+      "lat": 34.7024499,
+      "lon": 135.5042205,
+      "tags": {
+        "addr:block_number": "1",
+        "addr:city": "大阪市",
+        "addr:housenumber": "5",
+        "addr:neighbourhood": "堂山町",
+        "addr:postcode": "530-0027",
+        "addr:province": "大阪府",
+        "addr:quarter": "堂山町",
+        "addr:suburb": "北区",
+        "amenity": "theatre",
+        "name": "Zeela",
+        "website": "https://osaka-zeela.jp/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10814078544,
+      "lat": 34.7060293,
+      "lon": 135.495287,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2023-04-15",
+        "name": "Drip-X-Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10839062005,
+      "lat": 34.7044328,
+      "lon": 135.4905545,
+      "tags": {
+        "name:en": "Viewpoint of Sky Tower",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10839531948,
+      "lat": 34.7106122,
+      "lon": 135.4957353,
+      "tags": {
+        "artwork_type": "sculpture",
+        "name": "三つの虹",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10921131945,
+      "lat": 34.6963103,
+      "lon": 135.4883658,
+      "tags": {
+        "amenity": "place_of_worship",
+        "check_date": "2023-05-23",
+        "name": "地蔵寺",
+        "religion": "buddhist",
+        "wikidata": "Q124482448",
+        "wikipedia": "ja:地蔵寺 (大阪市福島区)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11002742060,
+      "lat": 34.7073456,
+      "lon": 135.5024998,
+      "tags": {
+        "amenity": "cafe",
+        "contact:instagram": "auras_cafeblue_nyc",
+        "contact:website": "https://www.aurajapon.com/",
+        "level": "0",
+        "name": "Cafe Blue NYC"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11005365770,
+      "lat": 34.7087876,
+      "lon": 135.5034419,
+      "tags": {
+        "addr:block_number": "1",
+        "addr:housenumber": "13",
+        "addr:neighbourhood": "中崎西四丁目",
+        "amenity": "cafe",
+        "contact:instagram": "neel_nakazaki",
+        "contact:website": "https://neel.coffee/",
+        "cuisine": "coffee_shop;crepe;sandwich;tea",
+        "indoor_seating": "yes",
+        "name": "neel中崎町",
+        "name:en": "neel nakazakicho",
+        "opening_hours": "Mo-Su 10:00-20:30",
+        "outdoor_seating": "no",
+        "phone": "+81 6-6867-9996"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11006399985,
+      "lat": 34.7080228,
+      "lon": 135.5038426,
+      "tags": {
+        "historic": "wayside_shrine",
+        "name": "延命地蔵尊",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11006399988,
+      "lat": 34.7083285,
+      "lon": 135.5041822,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-09-05",
+        "contact:instagram": "coffee.spot_2023",
+        "name": "SPOT",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11201798965,
+      "lat": 34.6994881,
+      "lon": 135.5006859,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2023-09-19",
+        "name": "SOi"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11388907869,
+      "lat": 34.7044665,
+      "lon": 135.4969697,
+      "tags": {
+        "alt_name:zh": "星乃咖啡店",
+        "amenity": "cafe",
+        "brand": "星乃珈琲店",
+        "brand:en": "Hoshino Coffee",
+        "brand:ja": "星乃珈琲店",
+        "brand:wikidata": "Q88396880",
+        "cuisine": "coffee_shop",
+        "level": "7",
+        "name": "星乃珈琲店",
+        "name:en": "Hoshino Coffee",
+        "name:ja": "星乃珈琲店",
+        "name:zh": "星乃珈琲店",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11393132977,
+      "lat": 34.703698,
+      "lon": 135.5007999,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "梅田HEP通店",
+        "brand": "コメダ珈琲店",
+        "brand:en": "KOMEDA'S Coffee",
+        "brand:ja": "コメダ珈琲店",
+        "brand:wikidata": "Q11302679",
+        "cuisine": "coffee_shop",
+        "level": "1",
+        "name": "コメダ珈琲店",
+        "name:en": "Komeda's Coffee",
+        "name:ja": "コメダ珈琲店",
+        "name:ja-Hira": "こめだこーひーてん",
+        "name:ja-Latn": "Komeda Kohīten",
+        "opening_hours": "Mo-Su 07:00-23:00",
+        "operator": "コメダ",
+        "takeaway": "yes",
+        "website": "https://www.komeda.co.jp/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11393132980,
+      "lat": 34.7038049,
+      "lon": 135.5005351,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "かふぇ ぷりんす"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11394143744,
+      "lat": 34.7011615,
+      "lon": 135.5005592,
+      "tags": {
+        "amenity": "theatre",
+        "level": "2",
+        "name": "amHALL",
+        "name:ja": "アムホール"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11396024377,
+      "lat": 34.7018374,
+      "lon": 135.5008026,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "にしむら珈琲店",
+        "name:en": "Nishimura’s Coffee Shop"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11505453569,
+      "lat": 34.7041326,
+      "lon": 135.5006916,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "梅田HEP FIVE3階店",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "contact:twitter": "Starbucksjp",
+        "cuisine": "coffee_shop",
+        "internet_access": "wlan",
+        "level": "3",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "opening_hours": "Mo-Su 07:00-22:00",
+        "phone": "+81 6-6366-6383",
+        "takeaway": "yes",
+        "website": "https://store.starbucks.co.jp/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11795211182,
+      "lat": 34.6953968,
+      "lon": 135.5010809,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "御堂筋プロムナード",
+        "name:en": "MIDOSUJI PROMENADE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12000565562,
+      "lat": 34.6970637,
+      "lon": 135.4959893,
+      "tags": {
+        "addr:block_number": "6",
+        "addr:city": "大阪市",
+        "addr:housenumber": "20",
+        "addr:neighbourhood": "堂島一丁目",
+        "addr:province": "大阪府",
+        "addr:suburb": "北区",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "branch": "堂島アバンザ店",
+        "capacity": "118",
+        "check_date": "2026-08-08",
+        "level": "-1",
+        "name": "Holly's Café",
+        "name:ja": "ホリーズカフェ",
+        "opening_hours": "Mo-Fr 07:00-21:00; Sa-Su,PH 07:30-21:00",
+        "outdoor_seating": "no",
+        "payment:cash": "yes",
+        "payment:mastercard": "yes",
+        "payment:visa": "yes",
+        "smoking": "isolated",
+        "toilets": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12091379305,
+      "lat": 34.7019907,
+      "lon": 135.4934373,
+      "tags": {
+        "alt_name:en": "Fountain Boy",
+        "artist:wikidata": "Q719354",
+        "artist_name": "荒木飛呂彦",
+        "artist_name:ja": "荒木飛呂彦",
+        "artist_name:ja-Latn": "Hirohiko Araki",
+        "artwork_type": "stained_glass",
+        "material": "glass",
+        "name": "The Fountain Boy / 噴水小僧",
+        "name:en": "The Fountain Boy",
+        "name:ja": "噴水小僧",
+        "name:ja-Hira": "ふんすいこぞう",
+        "name:ja-Latn": "Funsui Kozō",
+        "start_date": "2024-07-31",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12095159228,
+      "lat": 34.7005342,
+      "lon": 135.4936525,
+      "tags": {
+        "amenity": "theatre",
+        "level": "5",
+        "name": "SkyシアターMBS"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12153384706,
+      "lat": 34.7079557,
+      "lon": 135.4991454,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2024-09-03",
+        "level": "2",
+        "name": "Nable Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12153650962,
+      "lat": 34.7111557,
+      "lon": 135.4984988,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2024-09-03",
+        "name": "Metro cafe KARATO"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12156931583,
+      "lat": 34.7073302,
+      "lon": 135.4994302,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2024-09-04",
+        "name": "HOTEL Chocolat"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12161322777,
+      "lat": 34.7051784,
+      "lon": 135.4931522,
+      "tags": {
+        "artist_name": "ラム・カツィール",
+        "artist_name:en": "Ram Katzir",
+        "artwork_type": "statue",
+        "material": "metal",
+        "name": "YUMEMITAI",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12161360017,
+      "lat": 34.7035045,
+      "lon": 135.4930389,
+      "tags": {
+        "amenity": "community_centre",
+        "check_date": "2024-09-07",
+        "name": "PLAT UMEKITA",
+        "website": "https://platumekita.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12161367937,
+      "lat": 34.7042461,
+      "lon": 135.4932875,
+      "tags": {
+        "name": "FULL BLOOM1",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12161369502,
+      "lat": 34.705839,
+      "lon": 135.4925181,
+      "tags": {
+        "amenity": "community_centre",
+        "check_date": "2024-09-07",
+        "name": "JAMBASE MULTI SPACE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12161382721,
+      "lat": 34.7037134,
+      "lon": 135.4916337,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2024-09-07",
+        "name": "Chillpple"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12161386452,
+      "lat": 34.703221,
+      "lon": 135.4929095,
+      "tags": {
+        "amenity": "theatre",
+        "check_date": "2024-09-07",
+        "name": "ロートハートスクエアうめきた",
+        "name:en": "ROHTO HEART SQUARE UMEKITA",
+        "name:ja": "ロートハートスクエアうめきた",
+        "website": "https://umekita.com/ad/event/rohto_heartsquare/index.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167192901,
+      "lat": 34.7038672,
+      "lon": 135.4932475,
+      "tags": {
+        "addr:floor": "2",
+        "amenity": "cafe",
+        "check_date": "2026-08-30",
+        "check_date:opening_hours": "2026-08-30",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "level": "1",
+        "name": "Nakanoshima Qross Cafe",
+        "opening_hours": "Mo-Su 10:00-17:00",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+81 67-7777-221",
+        "start_date": "2024-09-06",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167701342,
+      "lat": 34.70093,
+      "lon": 135.4942008,
+      "tags": {
+        "addr:floor": "2",
+        "amenity": "cafe",
+        "check_date": "2026-10-05",
+        "level": "1",
+        "name": "@JP Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167706026,
+      "lat": 34.7008138,
+      "lon": 135.4946789,
+      "tags": {
+        "addr:floor": "2",
+        "amenity": "cafe",
+        "check_date": "2026-10-05",
+        "level": "1",
+        "name": "あのん CAFE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169376401,
+      "lat": 34.7022779,
+      "lon": 135.4998976,
+      "tags": {
+        "amenity": "cafe",
+        "name": "トラジャコーヒー 富国生命ビル店",
+        "name:en": "Toraja Coffee",
+        "outdoor_seating": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12181678324,
+      "lat": 34.7043773,
+      "lon": 135.500764,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2024-09-17",
+        "name": "NICO AND ... COFFEE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12183308984,
+      "lat": 34.703556,
+      "lon": 135.4990391,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "cuisine": "coffee_shop",
+        "level": "-1",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12184015446,
+      "lat": 34.7065704,
+      "lon": 135.496175,
+      "tags": {
+        "amenity": "community_centre",
+        "check_date": "2024-09-18",
+        "level": "0",
+        "name": "HATSUSHIBA BASE",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12196691490,
+      "lat": 34.696972,
+      "lon": 135.487916,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "タリーズコーヒー",
+        "brand:en": "Tully's Coffee",
+        "brand:ja": "タリーズコーヒー",
+        "brand:wikidata": "Q3541983",
+        "cuisine": "coffee_shop",
+        "name": "タリーズコーヒー",
+        "name:en": "Tully's Coffee",
+        "name:ja": "タリーズコーヒー",
+        "name:ja-Latn": "Tully's coffee",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12280356555,
+      "lat": 34.7057453,
+      "lon": 135.4932797,
+      "tags": {
+        "addr:floor": "2",
+        "amenity": "cafe",
+        "branch": "グラングリーン大阪店",
+        "brand": "タリーズコーヒー",
+        "brand:en": "Tully's Coffee",
+        "brand:ja": "タリーズコーヒー",
+        "brand:wikidata": "Q3541983",
+        "check_date": "2026-02-01",
+        "cuisine": "coffee_shop",
+        "drive_through": "no",
+        "level": "1",
+        "name": "タリーズコーヒー",
+        "name:en": "Tully's Coffee",
+        "name:ja": "タリーズコーヒー",
+        "name:ja-Hira": "たりーずこーひー",
+        "name:ja-Latn": "Tarīzu Kohī",
+        "operator": "タリーズコーヒージャパン",
+        "outdoor_seating": "no",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+81 66-1472-135",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12320411834,
+      "lat": 34.6989736,
+      "lon": 135.4998088,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;sandwich",
+        "level": "-1",
+        "name": "Holly's Cafe",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12320411835,
+      "lat": 34.6989437,
+      "lon": 135.4998253,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "cake;coffee_shop;curry rice;pasta",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "level": "-1",
+        "name": "フジオ珈琲",
+        "smoking": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12465015476,
+      "lat": 34.707469,
+      "lon": 135.4950435,
+      "tags": {
+        "amenity": "place_of_worship",
+        "location": "roof",
+        "religion": "shinto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12465328260,
+      "lat": 34.7051687,
+      "lon": 135.4934037,
+      "tags": {
+        "amenity": "arts_centre",
+        "name": "VS."
+      }
+    },
+    {
+      "type": "node",
+      "id": 12466781968,
+      "lat": 34.7043115,
+      "lon": 135.4934614,
+      "tags": {
+        "artwork_type": "sculpture",
+        "name": "GRAND GREEN OSAKA",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12466806446,
+      "lat": 34.704096,
+      "lon": 135.4929592,
+      "tags": {
+        "artwork_type": "installation",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12478161973,
+      "lat": 34.6969354,
+      "lon": 135.4986854,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;sandwich",
+        "level": "0",
+        "lunch": "11:00-15:30",
+        "name": "グリーンピース",
+        "smoking": "yes",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12517864634,
+      "lat": 34.7003378,
+      "lon": 135.5001283,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2025-01-20",
+        "level": "-2",
+        "name": "サンシャイン"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12525396934,
+      "lat": 34.7033796,
+      "lon": 135.4991643,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "チャンアン",
+        "name:fr": "Chayuan",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12578342949,
+      "lat": 34.7061721,
+      "lon": 135.4932967,
+      "tags": {
+        "amenity": "community_centre",
+        "check_date": "2025-02-11",
+        "name": "JAMBASE",
+        "website": "https://umekita.com/jambase/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12635413427,
+      "lat": 34.7052064,
+      "lon": 135.5010645,
+      "tags": {
+        "amenity": "cafe",
+        "level": "0",
+        "name": "The Alley",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12698900302,
+      "lat": 34.7009449,
+      "lon": 135.4942319,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "KITTE大阪店",
+        "level": "2",
+        "name": "観音屋",
+        "website": "https://kannonya.co.jp/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12718103767,
+      "lat": 34.7057784,
+      "lon": 135.4930642,
+      "tags": {
+        "addr:floor": "2",
+        "amenity": "cafe",
+        "check_date": "2025-04-01",
+        "level": "1",
+        "name": "KOKO HEAD CAFE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12718308247,
+      "lat": 34.7032605,
+      "lon": 135.4980493,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "PRONTO",
+        "brand:en": "PRONTO",
+        "brand:ja": "プロント",
+        "brand:wikidata": "Q11336224",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "PRONTO",
+        "name:en": "PRONTO",
+        "name:ja": "プロント",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12738752301,
+      "lat": 34.6989267,
+      "lon": 135.4934024,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "tea",
+        "name": "The tea SUPPORTED BY MLESNA"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12782416201,
+      "lat": 34.7052685,
+      "lon": 135.4896361,
+      "tags": {
+        "addr:housenumber": "TOWER WEST, 27階",
+        "addr:postcode": "531-0076",
+        "name": "絹谷幸二 天空美術館",
+        "name:en": "Koji Kinutani Tenku Art Museum",
+        "tourism": "museum",
+        "website": "https://www.kinutani-tenku.jp/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12850996214,
+      "lat": 34.7041128,
+      "lon": 135.4942339,
+      "tags": {
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12857341525,
+      "lat": 34.7095562,
+      "lon": 135.4973545,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "name": "PIAS Gallery Art Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12860354392,
+      "lat": 34.7061896,
+      "lon": 135.4929365,
+      "tags": {
+        "addr:floor": "3",
+        "amenity": "community_centre",
+        "check_date": "2026-02-01",
+        "level": "2",
+        "name": "Blooming Camp",
+        "operator": "Sakura Internet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12960229502,
+      "lat": 34.7017306,
+      "lon": 135.4930961,
+      "tags": {
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "branch": "TSUTAYA BOOKSTORE イノゲート大阪店",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "cuisine": "coffee_shop",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "phone": "+81 6 6136 3546",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12989616303,
+      "lat": 34.6997571,
+      "lon": 135.4960062,
+      "tags": {
+        "addr:block_number": "8",
+        "addr:city": "大阪市",
+        "addr:housenumber": "8",
+        "addr:neighbourhood": "梅田一丁目",
+        "addr:postcode": "530-0001",
+        "addr:province": "大阪府",
+        "addr:quarter": "梅田",
+        "addr:suburb": "北区",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "bar": "yes",
+        "cuisine": "coffee_shop;tea;bar;cake;burger;dessert;pastry",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "MYPLACE Cafe & Bar",
+        "name:ja": "マイプレイス　カフェ＆バー",
+        "outdoor_seating": "no",
+        "phone": "+81 6-6347-7111",
+        "smoking": "no",
+        "website": "https://osaka.hiltonjapan.co.jp/restaurants/myplace"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12991871103,
+      "lat": 34.7027747,
+      "lon": 135.5018102,
+      "tags": {
+        "artwork_type": "installation",
+        "material": "metal",
+        "name": "いのちの木",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12993506596,
+      "lat": 34.6992417,
+      "lon": 135.4981451,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-08-24",
+        "level": "-2",
+        "name": "Antico Caffè",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13027624940,
+      "lat": 34.7031489,
+      "lon": 135.4984061,
+      "tags": {
+        "amenity": "place_of_worship",
+        "level": "12",
+        "name": "稲荷大明神",
+        "religion": "shinto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13042664999,
+      "lat": 34.7051726,
+      "lon": 135.4933459,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2025-08-02",
+        "name": "LOHE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13121254201,
+      "lat": 34.7020971,
+      "lon": 135.493764,
+      "tags": {
+        "amenity": "cafe",
+        "name:en": "Sarutahiko Coffee"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13176192951,
+      "lat": 34.6991277,
+      "lon": 135.4991545,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2025-09-28",
+        "level": "-2",
+        "name": "スパニョラ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13190127130,
+      "lat": 34.7074759,
+      "lon": 135.4986274,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2025-10-03",
+        "name": "Patisserie à la campagne",
+        "shop": "pastry"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13273936695,
+      "lat": 34.7036744,
+      "lon": 135.4971797,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "check_date": "2025-11-01",
+        "cuisine": "coffee_shop",
+        "level": "1",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13288470138,
+      "lat": 34.708147,
+      "lon": 135.5037962,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2025-11-08",
+        "name": "Pulse"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13288471717,
+      "lat": 34.7078915,
+      "lon": 135.504654,
+      "tags": {
+        "leisure": "park",
+        "name": "済美公園"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13288719885,
+      "lat": 34.7070775,
+      "lon": 135.5016977,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2025-11-08",
+        "name": "MOON+CAFE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13364044001,
+      "lat": 34.707201,
+      "lon": 135.4974328,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "cake;coffee_shop",
+        "name": "Alice in Fantasy Land"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13385652254,
+      "lat": 34.7008454,
+      "lon": 135.5049843,
+      "tags": {
+        "amenity": "cafe",
+        "indoor": "room",
+        "level": "0",
+        "payment:cash": "yes",
+        "payment:qr_code": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13385652255,
+      "lat": 34.700992,
+      "lon": 135.5035936,
+      "tags": {
+        "historic": "wayside_shrine"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13483829888,
+      "lat": 34.7051104,
+      "lon": 135.4957988,
+      "tags": {
+        "historic": "memorial",
+        "material": "metal",
+        "memorial": "plaque",
+        "wikidata": "Q137945633",
+        "wikipedia": "ja:梅北地下道"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13483829894,
+      "lat": 34.7053069,
+      "lon": 135.4959884,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "北梅田店",
+        "brand": "コメダ珈琲店",
+        "brand:en": "KOMEDA'S Coffee",
+        "brand:ja": "コメダ珈琲店",
+        "brand:wikidata": "Q11302679",
+        "check_date": "2026-10-01",
+        "cuisine": "coffee_shop",
+        "level": "1",
+        "name": "コメダ珈琲店",
+        "name:en": "Komeda's Coffee",
+        "name:ja": "コメダ珈琲店",
+        "opening_hours": "07:00-23:00",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13531564752,
+      "lat": 34.6975699,
+      "lon": 135.4979662,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "橋梁顕彰碑『蜆川』",
+        "operator": "大阪市"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13539340179,
+      "lat": 34.6969773,
+      "lon": 135.491563,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "statue",
+        "name": "住野敏郎"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13605456001,
+      "lat": 34.7040436,
+      "lon": 135.4888292,
+      "tags": {
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13617759915,
+      "lat": 34.7108233,
+      "lon": 135.4924844,
+      "tags": {
+        "amenity": "cafe",
+        "name": "あぼがどや",
+        "shop": "greengrocer"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13617759917,
+      "lat": 34.710346,
+      "lon": 135.4922591,
+      "tags": {
+        "amenity": "cafe",
+        "name": "囲茶菓家 MAR",
+        "name:en": "ISAKAYA MARU"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13648787338,
+      "lat": 34.6976833,
+      "lon": 135.5026558,
+      "tags": {
+        "artist_name": "Junichi Kokedama",
+        "artwork_type": "mural",
+        "start_date": "2018",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13654833909,
+      "lat": 34.6980864,
+      "lon": 135.4955368,
+      "tags": {
+        "level": "-1",
+        "name": "願いの広場",
+        "place": "square"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13654833910,
+      "lat": 34.6960675,
+      "lon": 135.4956038,
+      "tags": {
+        "level": "-1",
+        "name": "天使の広場",
+        "place": "square"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13654833917,
+      "lat": 34.6984613,
+      "lon": 135.4901294,
+      "tags": {
+        "amenity": "community_centre",
+        "community_centre": "meeting_room",
+        "name": "うめだMホール"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13654833922,
+      "lat": 34.6983312,
+      "lon": 135.4908161,
+      "tags": {
+        "amenity": "community_centre",
+        "community_centre": "community_hall",
+        "name": "毎日オーバルホール"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13864647411,
+      "lat": 34.7094533,
+      "lon": 135.4924632,
+      "tags": {
+        "addr:floor": "3",
+        "amenity": "place_of_worship",
+        "check_date": "2026-05-23",
+        "level": "2",
+        "name": "MUSTARDSEEDクリスチャン株会",
+        "religion": "christian"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14006601888,
+      "lat": 34.7084121,
+      "lon": 135.4986884,
+      "tags": {
+        "amenity": "cafe",
+        "level": "-1",
+        "name": "珈琲館"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14022063013,
+      "lat": 34.6979918,
+      "lon": 135.4954254,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-08-18",
+        "cuisine": "coffee_shop",
+        "level": "-1",
+        "name": "KIEFEL COFFEE",
+        "opening_hours": "Mo-Fr 07:30-17:00; Sa 11:30-16:30"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14022063020,
+      "lat": 34.6959897,
+      "lon": 135.4954602,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-07-17",
+        "cuisine": "coffee_shop",
+        "level": "-1",
+        "name": "CAFÉ ONthe",
+        "opening_hours": "Mo-Fr 08:30-21:00; Sa-Su,PH 08:30-19:00",
+        "outdoor_seating": "no",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14026329288,
+      "lat": 34.7017342,
+      "lon": 135.4989821,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-07-19",
+        "level": "-1",
+        "name": "BREAK"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14026329297,
+      "lat": 34.7034882,
+      "lon": 135.4966701,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "check_date": "2026-07-19",
+        "cuisine": "coffee_shop",
+        "level": "1",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14051464388,
+      "lat": 34.7033137,
+      "lon": 135.4944241,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-07-26",
+        "level": "-1",
+        "name": "2417 Cafè apartment"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14091699536,
+      "lat": 34.70446,
+      "lon": 135.4968259,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "貢茶",
+        "brand:en": "Gong Cha",
+        "brand:ja": "貢茶",
+        "brand:wikidata": "Q5581670",
+        "brand:zh": "貢茶",
+        "check_date": "2026-08-13",
+        "cuisine": "bubble_tea",
+        "level": "-1",
+        "name": "貢茶",
+        "name:en": "Gong Cha",
+        "name:ja": "貢茶",
+        "name:zh": "貢茶",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14091699568,
+      "lat": 34.704619,
+      "lon": 135.4961049,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "check_date": "2026-08-13",
+        "cuisine": "coffee_shop",
+        "level": "7",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14091701704,
+      "lat": 34.7045798,
+      "lon": 135.495834,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "貢茶",
+        "brand:en": "Gong Cha",
+        "brand:ja": "貢茶",
+        "brand:wikidata": "Q5581670",
+        "brand:zh": "貢茶",
+        "check_date": "2026-08-13",
+        "cuisine": "bubble_tea",
+        "level": "3",
+        "name": "貢茶",
+        "name:en": "Gong Cha",
+        "name:ja": "貢茶",
+        "name:zh": "貢茶",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14097975142,
+      "lat": 34.6982902,
+      "lon": 135.4900225,
+      "tags": {
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14100779504,
+      "lat": 34.697401,
+      "lon": 135.4972363,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-08-17",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "The Coffee Party"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14107163588,
+      "lat": 34.6987993,
+      "lon": 135.4952929,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "西梅田店",
+        "brand": "コメダ珈琲店",
+        "brand:en": "KOMEDA'S Coffee",
+        "brand:ja": "コメダ珈琲店",
+        "brand:wikidata": "Q11302679",
+        "check_date": "2026-08-20",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "コメダ珈琲店",
+        "name:en": "Komeda's Coffee",
+        "name:ja": "コメダ珈琲店",
+        "outdoor_seating": "no",
+        "payment:american_express": "yes",
+        "payment:au_pay": "yes",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:d_barai": "yes",
+        "payment:debit_cards": "yes",
+        "payment:diners_club": "yes",
+        "payment:discover_card": "yes",
+        "payment:edy": "yes",
+        "payment:icsf": "yes",
+        "payment:id": "yes",
+        "payment:jcb": "yes",
+        "payment:mastercard": "yes",
+        "payment:merpay": "yes",
+        "payment:nanaco": "yes",
+        "payment:paypay": "yes",
+        "payment:quicpay": "yes",
+        "payment:rakuten_pay": "yes",
+        "payment:smart_code": "yes",
+        "payment:visa": "yes",
+        "payment:waon": "yes",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14118804595,
+      "lat": 34.6992382,
+      "lon": 135.49829,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-08-24",
+        "level": "-2",
+        "name": "TEA18",
+        "opening_hours": "11:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14118804597,
+      "lat": 34.699367,
+      "lon": 135.4985368,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "ディアモール大阪店",
+        "check_date": "2026-08-24",
+        "level": "-2",
+        "name": "TO THE HERBS",
+        "outdoor_seating": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14118824016,
+      "lat": 34.6995234,
+      "lon": 135.4984226,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-08-24",
+        "level": "-2",
+        "name": "musi-vege+cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14144667514,
+      "lat": 34.702633,
+      "lon": 135.4965239,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-09-03",
+        "level": "0",
+        "name": "からふね屋CAFE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14144667546,
+      "lat": 34.702568,
+      "lon": 135.4964123,
+      "tags": {
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "bar": "no",
+        "branch": "大阪",
+        "check_date": "2026-09-03",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "デリカフェ・キッチン",
+        "name:en": "Deli Cafe kitchen",
+        "name:ja": "デリカフェ・キッチン",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14162602574,
+      "lat": 34.7021406,
+      "lon": 135.4966733,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-09-08",
+        "level": "0",
+        "name": "cafe de Clever",
+        "opening_hours": "07:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14180459970,
+      "lat": 34.6988151,
+      "lon": 135.4970543,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-09-14",
+        "level": "-2",
+        "name": "喫茶モクバ",
+        "name:ja": "喫茶モクバ",
+        "opening_hours": "Mo-Th 09:00-22:00; Fr-Su,PH,PH -1 day 09:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14234707493,
+      "lat": 34.6989387,
+      "lon": 135.5006357,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "梅田店",
+        "check_date": "2026-09-30",
+        "level": "0",
+        "name": "ACCEA CAFÉ",
+        "name:ja": "アクセア",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14234778614,
+      "lat": 34.6960033,
+      "lon": 135.4997939,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-09-30",
+        "level": "0",
+        "name": "tea room MOMO"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14239362730,
+      "lat": 34.7025298,
+      "lon": 135.4950293,
+      "tags": {
+        "amenity": "cafe",
+        "branch": "エキマルシェ大阪店",
+        "check_date": "2026-10-01",
+        "level": "0",
+        "name": "ACCEA CAFÉ",
+        "name:ja": "アクセア",
+        "opening_hours": "Mo-Fr 08:00-22:00; Sa-Su,PH 10:00-20:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14243076660,
+      "lat": 34.6984708,
+      "lon": 135.5017448,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-10-02",
+        "level": "0",
+        "name": "whitebird"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14252516556,
+      "lat": 34.7009785,
+      "lon": 135.4945578,
+      "tags": {
+        "addr:floor": "2",
+        "amenity": "cafe",
+        "branch": "KITTE大阪店",
+        "brand": "コメダ珈琲店",
+        "brand:en": "KOMEDA'S Coffee",
+        "brand:ja": "コメダ珈琲店",
+        "brand:wikidata": "Q11302679",
+        "check_date": "2026-10-05",
+        "cuisine": "coffee_shop",
+        "level": "1",
+        "name": "コメダ珈琲店",
+        "name:en": "Komeda's Coffee",
+        "name:ja": "コメダ珈琲店",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14288515672,
+      "lat": 34.7010642,
+      "lon": 135.5055748,
+      "tags": {
+        "amenity": "cafe",
+        "contact:instagram": "https://www.instagram.com/grid.osaka",
+        "indoor": "room",
+        "level": "1",
+        "name": "#grid.",
+        "name:ja": "グリッド",
+        "opening_hours": "12:00-21:00",
+        "outdoor_seating": "no",
+        "payment:cash": "yes",
+        "payment:qr_code": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 148650723,
+      "center": {
+        "lat": 34.6928591,
+        "lon": 135.4898227
+      },
+      "tags": {
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "type": "way",
+      "id": 154096307,
+      "center": {
+        "lat": 34.7013179,
+        "lon": 135.5070312
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "野崎公園",
+        "name:en": "Nozaki Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 154410780,
+      "center": {
+        "lat": 34.6944267,
+        "lon": 135.5029247
+      },
+      "tags": {
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "type": "way",
+      "id": 154410783,
+      "center": {
+        "lat": 34.6944323,
+        "lon": 135.4966126
+      },
+      "tags": {
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "type": "way",
+      "id": 161447522,
+      "center": {
+        "lat": 34.7092873,
+        "lon": 135.497492
+      },
+      "tags": {
+        "leisure": "park",
+        "source": "Bing,2008-3"
+      }
+    },
+    {
+      "type": "way",
+      "id": 161939866,
+      "center": {
+        "lat": 34.7115645,
+        "lon": 135.4987824
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "豊崎西公園",
+        "name:en": "Toyosaki West Park",
+        "source": "Bing,2008-3"
+      }
+    },
+    {
+      "type": "way",
+      "id": 162157242,
+      "center": {
+        "lat": 34.7099953,
+        "lon": 135.5013058
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "源光寺",
+        "name:en": "Genkoji Temple",
+        "religion": "buddhist",
+        "source": "Bing,2008-3",
+        "wikidata": "Q11564006",
+        "wikipedia": "ja:源光寺 (大阪市)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 162182235,
+      "center": {
+        "lat": 34.7104276,
+        "lon": 135.4993194
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "豊崎南公園",
+        "name:en": "Toyosaki South Park",
+        "source": "Bing,2008-3"
+      }
+    },
+    {
+      "type": "way",
+      "id": 162183783,
+      "center": {
+        "lat": 34.7067056,
+        "lon": 135.4952742
+      },
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 162186567,
+      "center": {
+        "lat": 34.7059837,
+        "lon": 135.4900574
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "花野・新・里山",
+        "name:ko": "신 우메다시티 하나노",
+        "source": "Bing,2008-3"
+      }
+    },
+    {
+      "type": "way",
+      "id": 162186571,
+      "center": {
+        "lat": 34.7034879,
+        "lon": 135.4879213
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "大淀南公園",
+        "source": "Bing,2008-3"
+      }
+    },
+    {
+      "type": "way",
+      "id": 162187919,
+      "center": {
+        "lat": 34.7049763,
+        "lon": 135.4887121
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "大淀中公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 162189521,
+      "center": {
+        "lat": 34.7081248,
+        "lon": 135.4867152
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "大淀北公園",
+        "source": "Bing,2008-3"
+      }
+    },
+    {
+      "type": "way",
+      "id": 164041060,
+      "center": {
+        "lat": 34.698683,
+        "lon": 135.5028597
+      },
+      "tags": {
+        "alt_name": "かしく寺",
+        "amenity": "place_of_worship",
+        "name": "法清寺",
+        "name:ja-Latn": "Houseiji",
+        "religion": "buddhist",
+        "wikidata": "Q41692666",
+        "wikimedia_commons": "Category:Hoseiji (Kita, Osaka)",
+        "wikipedia": "ja:法清寺 (大阪市)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 174643594,
+      "center": {
+        "lat": 34.7096763,
+        "lon": 135.4981857
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "check_date": "2024-09-03",
+        "height": "17.3",
+        "name": "大阪梅田教会",
+        "name:en": "Catholic Osaka Umeda Church",
+        "religion": "christian",
+        "source": "Survey",
+        "source:height": "MLIT_PLATEAU"
+      }
+    },
+    {
+      "type": "way",
+      "id": 174789716,
+      "center": {
+        "lat": 34.7061506,
+        "lon": 135.4998978
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "height": "17.6",
+        "name": "大阪聖パウロ教会",
+        "operator": "日本聖公会",
+        "religion": "christian",
+        "source": "Survey",
+        "source:height": "MLIT_PLATEAU"
+      }
+    },
+    {
+      "type": "way",
+      "id": 175522537,
+      "center": {
+        "lat": 34.7076635,
+        "lon": 135.5041608
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "house",
+        "building:levels": "2",
+        "name": "正宣寺",
+        "religion": "buddhist",
+        "source": "Bing,2011-4",
+        "wikidata": "Q124482427",
+        "wikipedia": "ja:正宣寺 (大阪市北区)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 175522564,
+      "center": {
+        "lat": 34.7065958,
+        "lon": 135.5043703
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "善徳寺",
+        "religion": "buddhist",
+        "source": "Bing,2011-4",
+        "wikidata": "Q124482415",
+        "wikipedia": "ja:善徳寺 (大阪市)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 178958707,
+      "center": {
+        "lat": 34.7045472,
+        "lon": 135.4901436
+      },
+      "tags": {
+        "landuse": "forest",
+        "leisure": "park",
+        "name": "中自然の森",
+        "name:en": "the Island Garden",
+        "name:ja": "中自然の森",
+        "name:ja-Hira": "ちゅうしぜんのもり",
+        "source": "survey 2014-08"
+      }
+    },
+    {
+      "type": "way",
+      "id": 179071450,
+      "center": {
+        "lat": 34.6994134,
+        "lon": 135.4888227
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "上福島東公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 179111732,
+      "center": {
+        "lat": 34.7007921,
+        "lon": 135.4860133
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "上福島北公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 180184424,
+      "center": {
+        "lat": 34.705232,
+        "lon": 135.5016812
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 180184425,
+      "center": {
+        "lat": 34.7055709,
+        "lon": 135.5021132
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing,2011-4"
+      }
+    },
+    {
+      "type": "way",
+      "id": 180184430,
+      "center": {
+        "lat": 34.7056109,
+        "lon": 135.5016847
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing,2011-4"
+      }
+    },
+    {
+      "type": "way",
+      "id": 180184432,
+      "center": {
+        "lat": 34.7054353,
+        "lon": 135.5018407
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing,2011-4"
+      }
+    },
+    {
+      "type": "way",
+      "id": 180240737,
+      "center": {
+        "lat": 34.7017297,
+        "lon": 135.5061433
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "height": "29.9",
+        "name": "東梅田教会",
+        "religion": "christian",
+        "source": "Bing,2011-4",
+        "source:height": "MLIT_PLATEAU"
+      }
+    },
+    {
+      "type": "way",
+      "id": 180240858,
+      "center": {
+        "lat": 34.7040822,
+        "lon": 135.5036811
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "height": "8.9",
+        "name": "金臺寺",
+        "name:ja-Hira": "こんたいじ",
+        "religion": "buddhist",
+        "source": "Bing,2011-4",
+        "source:height": "MLIT_PLATEAU",
+        "wikidata": "Q124482411"
+      }
+    },
+    {
+      "type": "way",
+      "id": 181036978,
+      "center": {
+        "lat": 34.7018974,
+        "lon": 135.5027265
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "building:levels": "3",
+        "name": "円頓寺",
+        "religion": "buddhist",
+        "source": "Bing,2011-4",
+        "wikidata": "Q124482405",
+        "wikipedia": "ja:圓頓寺 (大阪市)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 181048649,
+      "center": {
+        "lat": 34.701247,
+        "lon": 135.5048193
+      },
+      "tags": {
+        "leisure": "park",
+        "source": "Bing,2011-4"
+      }
+    },
+    {
+      "type": "way",
+      "id": 181049929,
+      "center": {
+        "lat": 34.699236,
+        "lon": 135.5006249
+      },
+      "tags": {
+        "natural": "wood",
+        "source": "Bing,2011-4"
+      }
+    },
+    {
+      "type": "way",
+      "id": 181049930,
+      "center": {
+        "lat": 34.6993601,
+        "lon": 135.500838
+      },
+      "tags": {
+        "natural": "wood",
+        "source": "Bing,2011-4"
+      }
+    },
+    {
+      "type": "way",
+      "id": 181068646,
+      "center": {
+        "lat": 34.7015316,
+        "lon": 135.5056567
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing,2011-4"
+      }
+    },
+    {
+      "type": "way",
+      "id": 181072242,
+      "center": {
+        "lat": 34.6999304,
+        "lon": 135.5044324
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "height": "11.4",
+        "name": "妙香院",
+        "religion": "buddhist",
+        "source": "Survey",
+        "source:height": "MLIT_PLATEAU",
+        "wikidata": "Q124482420",
+        "wikipedia": "ja:妙香院 (大阪市)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 181072243,
+      "center": {
+        "lat": 34.6998792,
+        "lon": 135.50422
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "height": "7.3",
+        "name": "圓通院",
+        "religion": "buddhist",
+        "source": "Survey",
+        "source:height": "MLIT_PLATEAU",
+        "wikidata": "Q41692680",
+        "wikimedia_commons": "Category:Entsū-ji (Osaka)",
+        "wikipedia": "ja:圓通院 (大阪市)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 181072244,
+      "center": {
+        "lat": 34.6998968,
+        "lon": 135.5025411
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "building:levels": "2",
+        "name": "法界寺",
+        "religion": "buddhist",
+        "source": "Survey",
+        "wikidata": "Q124482406",
+        "wikipedia": "ja:法界寺 (大阪市北区)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 181072358,
+      "center": {
+        "lat": 34.7001152,
+        "lon": 135.5025583
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "building:levels": "2",
+        "name": "善覚寺",
+        "religion": "buddhist",
+        "source": "Survey",
+        "wikidata": "Q124482466"
+      }
+    },
+    {
+      "type": "way",
+      "id": 185278121,
+      "center": {
+        "lat": 34.7079256,
+        "lon": 135.4922839
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "height": "9.9",
+        "name": "天龍寺",
+        "religion": "buddhist",
+        "source": "Bing, 2011-4",
+        "source:height": "MLIT_PLATEAU",
+        "wikidata": "Q131274447",
+        "wikipedia": "ja:天龍寺 (大阪市北区)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 185278145,
+      "center": {
+        "lat": 34.7057905,
+        "lon": 135.490096
+      },
+      "tags": {
+        "image": "https://photos.app.goo.gl/MeUwZpukCN1UK79Z9",
+        "natural": "water",
+        "source": "Bing, 2011-4"
+      }
+    },
+    {
+      "type": "way",
+      "id": 220747841,
+      "center": {
+        "lat": 34.700685,
+        "lon": 135.485118
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "temple",
+        "height": "43.2",
+        "name": "清風寺",
+        "religion": "buddhist",
+        "source": "GSI/KIBAN 2500; NARO",
+        "source:height": "MLIT_PLATEAU",
+        "source_ref": "http://wiki.osm.org/wiki/GSI_KIBAN",
+        "wikidata": "Q124482426",
+        "wikipedia": "ja:清風寺"
+      }
+    },
+    {
+      "type": "way",
+      "id": 222719735,
+      "center": {
+        "lat": 34.7103697,
+        "lon": 135.4932932
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "中津中央公園",
+        "name:en": "Nakatsu Central Park",
+        "source": "Bing,2011-4"
+      }
+    },
+    {
+      "type": "way",
+      "id": 224194675,
+      "center": {
+        "lat": 34.7113332,
+        "lon": 135.4941407
+      },
+      "tags": {
+        "amenity": "arts_centre",
+        "building": "yes",
+        "height": "9.5",
+        "name": "LE NUVOLE di NAKATSU",
+        "name:ja": "レ・ヌーヴォレ中津",
+        "source": "GSI/KIBAN 2500; NARO",
+        "source:height": "MLIT_PLATEAU",
+        "source_ref": "http://wiki.osm.org/wiki/GSI_KIBAN"
+      }
+    },
+    {
+      "type": "way",
+      "id": 229240381,
+      "center": {
+        "lat": 34.6995986,
+        "lon": 135.4868937
+      },
+      "tags": {
+        "amenity": "cafe",
+        "building": "yes",
+        "check_date": "2026-07-19",
+        "name": "ピノキオ",
+        "name:en": "PONOKIO",
+        "name:ja": "ピノキオ",
+        "source": "GSI/KIBAN 2500; NARO",
+        "source:name": "survey 2018-11-02",
+        "source_ref": "http://wiki.osm.org/wiki/GSI_KIBAN"
+      }
+    },
+    {
+      "type": "way",
+      "id": 229419378,
+      "center": {
+        "lat": 34.7014253,
+        "lon": 135.4860309
+      },
+      "tags": {
+        "amenity": "theatre",
+        "building": "yes",
+        "height": "37.3",
+        "name": "ザ・シンフォニーホール",
+        "name:en": "The Symphony Hall",
+        "source": "GSI/KIBAN 2500; NARO",
+        "source:height": "MLIT_PLATEAU",
+        "source_ref": "http://wiki.osm.org/wiki/GSI_KIBAN",
+        "wikidata": "Q11306559",
+        "wikimedia_commons": "Category:The Symphony Hall, Osaka",
+        "wikipedia": "ja:ザ・シンフォニーホール"
+      }
+    },
+    {
+      "type": "way",
+      "id": 229735591,
+      "center": {
+        "lat": 34.7015159,
+        "lon": 135.4852325
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "height": "12.4",
+        "name": "圓勝寺",
+        "religion": "buddhist",
+        "source": "GSI/KIBAN 2500; NARO",
+        "source:height": "MLIT_PLATEAU",
+        "source:name": "survey 2018-12-04",
+        "source_ref": "http://wiki.osm.org/wiki/GSI_KIBAN",
+        "wikidata": "Q124482457",
+        "wikipedia": "ja:圓勝寺 (大阪市)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 332292138,
+      "center": {
+        "lat": 34.7068996,
+        "lon": 135.4979057
+      },
+      "tags": {
+        "building": "yes",
+        "man_made": "tower",
+        "tower:type": "ventilation"
+      }
+    },
+    {
+      "type": "way",
+      "id": 332292139,
+      "center": {
+        "lat": 34.703996,
+        "lon": 135.5000942
+      },
+      "tags": {
+        "attraction": "big_wheel",
+        "image": "https://photos.app.goo.gl/WyK6V6x2UuUeXHZC6",
+        "name": "HEP FIVE観覧車",
+        "name:en": "HEP FIVE Ferris Wheel",
+        "name:es": "Noria de Hep Five",
+        "name:zh": "HEP FIVE摩天轮",
+        "opening_hours": "Mo-Su 11:30-22:00",
+        "tourism": "attraction",
+        "url": "https://youtu.be/x6muzEfM9WQ"
+      }
+    },
+    {
+      "type": "way",
+      "id": 332299636,
+      "center": {
+        "lat": 34.7016463,
+        "lon": 135.4990047
+      },
+      "tags": {
+        "building": "yes",
+        "height": "17.9",
+        "man_made": "tower",
+        "source:height": "MLIT_PLATEAU",
+        "tower:type": "ventilation",
+        "wikidata": "Q127868580"
+      }
+    },
+    {
+      "type": "way",
+      "id": 332299638,
+      "center": {
+        "lat": 34.7016155,
+        "lon": 135.4990978
+      },
+      "tags": {
+        "building": "yes",
+        "man_made": "tower",
+        "tower:type": "ventilation",
+        "wikidata": "Q127868580"
+      }
+    },
+    {
+      "type": "way",
+      "id": 332299639,
+      "center": {
+        "lat": 34.7015889,
+        "lon": 135.4990589
+      },
+      "tags": {
+        "building": "yes",
+        "height": "14.3",
+        "man_made": "tower",
+        "source:height": "MLIT_PLATEAU",
+        "tower:type": "ventilation",
+        "wikidata": "Q127868580"
+      }
+    },
+    {
+      "type": "way",
+      "id": 332299640,
+      "center": {
+        "lat": 34.7015457,
+        "lon": 135.499142
+      },
+      "tags": {
+        "building": "yes",
+        "man_made": "tower",
+        "tower:type": "ventilation",
+        "wikidata": "Q127868580"
+      }
+    },
+    {
+      "type": "way",
+      "id": 336421837,
+      "center": {
+        "lat": 34.7041364,
+        "lon": 135.4943636
+      },
+      "tags": {
+        "natural": "water"
+      }
+    },
+    {
+      "type": "way",
+      "id": 336421838,
+      "center": {
+        "lat": 34.7033979,
+        "lon": 135.4941653
+      },
+      "tags": {
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 445480931,
+      "center": {
+        "lat": 34.6970028,
+        "lon": 135.4969577
+      },
+      "tags": {
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 445480957,
+      "center": {
+        "lat": 34.6970956,
+        "lon": 135.496931
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "roof",
+        "building:levels": "0",
+        "denomination": "mahayana",
+        "name": "堂島薬師堂",
+        "religion": "buddhist",
+        "roof:angle": "120",
+        "roof:levels": "1",
+        "roof:material": "mirror",
+        "roof:shape": "dome",
+        "wikidata": "Q11427883",
+        "wikipedia": "ja:堂島薬師堂"
+      }
+    },
+    {
+      "type": "way",
+      "id": 463452876,
+      "center": {
+        "lat": 34.7071293,
+        "lon": 135.4985703
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "網敷天満宮御旅所",
+        "religion": "shinto",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 463452905,
+      "center": {
+        "lat": 34.7071674,
+        "lon": 135.498506
+      },
+      "tags": {
+        "layer": "1",
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 463868946,
+      "center": {
+        "lat": 34.7055281,
+        "lon": 135.5005655
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 463868947,
+      "center": {
+        "lat": 34.7056527,
+        "lon": 135.5004125
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464117222,
+      "center": {
+        "lat": 34.7047429,
+        "lon": 135.5010093
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "contact:website": "https://www.hagamisan.com/",
+        "name": "歯神社",
+        "religion": "shinto"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464137384,
+      "center": {
+        "lat": 34.705233,
+        "lon": 135.5017758
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464229266,
+      "center": {
+        "lat": 34.7035696,
+        "lon": 135.5052503
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464256652,
+      "center": {
+        "lat": 34.7034391,
+        "lon": 135.5050772
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "網敷天神社",
+        "religion": "shinto"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464256659,
+      "center": {
+        "lat": 34.7034457,
+        "lon": 135.5047601
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464256666,
+      "center": {
+        "lat": 34.7035044,
+        "lon": 135.5048683
+      },
+      "tags": {
+        "building": "shrine",
+        "historic": "wayside_shrine",
+        "name": "喜多埜稲荷神社",
+        "religion": "shinto"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464651250,
+      "center": {
+        "lat": 34.7034928,
+        "lon": 135.5049648
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 466005706,
+      "center": {
+        "lat": 34.7032927,
+        "lon": 135.5051837
+      },
+      "tags": {
+        "building": "yes",
+        "historic": "wayside_shrine",
+        "religion": "shinto"
+      }
+    },
+    {
+      "type": "way",
+      "id": 466005707,
+      "center": {
+        "lat": 34.7032771,
+        "lon": 135.5050776
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 466035077,
+      "center": {
+        "lat": 34.7047833,
+        "lon": 135.5001463
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 466035090,
+      "center": {
+        "lat": 34.7046291,
+        "lon": 135.4999409
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 466035092,
+      "center": {
+        "lat": 34.7044907,
+        "lon": 135.4997191
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 466035112,
+      "center": {
+        "lat": 34.7044468,
+        "lon": 135.4995418
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 469374491,
+      "center": {
+        "lat": 34.7082931,
+        "lon": 135.5038856
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 469382884,
+      "center": {
+        "lat": 34.7079793,
+        "lon": 135.5044709
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 469383163,
+      "center": {
+        "lat": 34.7079934,
+        "lon": 135.5044147
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 482761129,
+      "center": {
+        "lat": 34.6991011,
+        "lon": 135.5008279
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "loc_name": "お初天神",
+        "loc_name:en": "Ohatsu Tenjin Shrine",
+        "name": "露 天神社",
+        "name:en": "Tsuyuno Tenjin Shrine",
+        "name:ja": "露 天神社",
+        "name:ja-Hira": "つゆのてんじんしゃ",
+        "name:ja-Latn": "Tsuyu no Tenjinjsha",
+        "religion": "shinto",
+        "website": "https://www.tuyutenjin.com",
+        "wikidata": "Q11660942",
+        "wikimedia_commons": "Category:Tsuyu-tenjinsha",
+        "wikipedia": "ja:露天神社"
+      }
+    },
+    {
+      "type": "way",
+      "id": 484569224,
+      "center": {
+        "lat": 34.6951934,
+        "lon": 135.499212
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "堂島公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 484570654,
+      "center": {
+        "lat": 34.6975469,
+        "lon": 135.4911199
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "西梅田公園",
+        "name:en": "Nishi-Umeda Park",
+        "wikidata": "Q117417589",
+        "wikipedia": "ja:西梅田公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 494642893,
+      "center": {
+        "lat": 34.695169,
+        "lon": 135.5006004
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "堂島公園"
+      }
+    },
+    {
+      "type": "way",
+      "id": 501012850,
+      "center": {
+        "lat": 34.7030764,
+        "lon": 135.4942744
+      },
+      "tags": {
+        "natural": "water",
+        "source": "Bing, 2017",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 502411903,
+      "center": {
+        "lat": 34.7035794,
+        "lon": 135.4952778
+      },
+      "tags": {
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 541582128,
+      "center": {
+        "lat": 34.7060613,
+        "lon": 135.4978432
+      },
+      "tags": {
+        "highway": "corridor",
+        "indoor": "yes",
+        "level": "0",
+        "name": "HANKYU BRICK MUSEUM",
+        "name:en": "HANKYU BRICK MUSEUM",
+        "source": "survey",
+        "tourism": "museum"
+      }
+    },
+    {
+      "type": "way",
+      "id": 554260977,
+      "center": {
+        "lat": 34.6954847,
+        "lon": 135.499359
+      },
+      "tags": {
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 564995042,
+      "center": {
+        "lat": 34.7019592,
+        "lon": 135.5038006
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "白龍大神",
+        "religion": "shinto",
+        "source": "Bing"
+      }
+    },
+    {
+      "type": "way",
+      "id": 565033420,
+      "center": {
+        "lat": 34.7018194,
+        "lon": 135.5038442
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing"
+      }
+    },
+    {
+      "type": "way",
+      "id": 565033422,
+      "center": {
+        "lat": 34.7019069,
+        "lon": 135.5038348
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 565033426,
+      "center": {
+        "lat": 34.7017349,
+        "lon": 135.5038063
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing"
+      }
+    },
+    {
+      "type": "way",
+      "id": 565033432,
+      "center": {
+        "lat": 34.7015744,
+        "lon": 135.5040958
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing"
+      }
+    },
+    {
+      "type": "way",
+      "id": 565033435,
+      "center": {
+        "lat": 34.7016689,
+        "lon": 135.5040873
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing"
+      }
+    },
+    {
+      "type": "way",
+      "id": 568166430,
+      "center": {
+        "lat": 34.7017821,
+        "lon": 135.5042614
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing"
+      }
+    },
+    {
+      "type": "way",
+      "id": 568205050,
+      "center": {
+        "lat": 34.7016018,
+        "lon": 135.5044514
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing"
+      }
+    },
+    {
+      "type": "way",
+      "id": 568205057,
+      "center": {
+        "lat": 34.7017028,
+        "lon": 135.5044559
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing"
+      }
+    },
+    {
+      "type": "way",
+      "id": 568384883,
+      "center": {
+        "lat": 34.7017957,
+        "lon": 135.5040075
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing"
+      }
+    },
+    {
+      "type": "way",
+      "id": 568384884,
+      "center": {
+        "lat": 34.701746,
+        "lon": 135.5040497
+      },
+      "tags": {
+        "leisure": "garden",
+        "source": "Bing"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569366266,
+      "center": {
+        "lat": 34.7037515,
+        "lon": 135.4943716
+      },
+      "tags": {
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 573618324,
+      "center": {
+        "lat": 34.7041673,
+        "lon": 135.494312
+      },
+      "tags": {
+        "natural": "water"
+      }
+    },
+    {
+      "type": "way",
+      "id": 574975652,
+      "center": {
+        "lat": 34.7100843,
+        "lon": 135.4935832
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 611346525,
+      "center": {
+        "lat": 34.7064583,
+        "lon": 135.5023009
+      },
+      "tags": {
+        "access": "yes",
+        "garden:type": "community",
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 611406810,
+      "center": {
+        "lat": 34.701807,
+        "lon": 135.5043213
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "太融寺",
+        "religion": "buddhist",
+        "source": "Bing,2011-3",
+        "wikidata": "Q11444501",
+        "wikimedia_commons": "Category:Taiyuji",
+        "wikipedia": "en:Taiyū-ji"
+      }
+    },
+    {
+      "type": "way",
+      "id": 615519171,
+      "center": {
+        "lat": 34.708591,
+        "lon": 135.4990022
+      },
+      "tags": {
+        "amenity": "theatre",
+        "building:levels": "7",
+        "building:levels:underground": "1",
+        "building:part": "yes",
+        "name": "梅田芸術劇場",
+        "name:en": "Umeda Arts Theater",
+        "source": "Knowledge",
+        "wikidata": "Q7881463",
+        "wikimedia_commons": "Category:Umeda Arts Theater",
+        "wikipedia": "ja:梅田芸術劇場"
+      }
+    },
+    {
+      "type": "way",
+      "id": 695774097,
+      "center": {
+        "lat": 34.7014996,
+        "lon": 135.5055114
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "蓮華寺",
+        "religion": "buddhist",
+        "wikidata": "Q22120876",
+        "wikipedia": "ja:蓮華寺 (大阪市北区)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 695774099,
+      "center": {
+        "lat": 34.7004188,
+        "lon": 135.505647
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "西福寺",
+        "religion": "buddhist",
+        "wikidata": "Q124482407",
+        "wikipedia": "ja:西福寺 (大阪市)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 695774100,
+      "center": {
+        "lat": 34.7000358,
+        "lon": 135.5056531
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "龍渕寺",
+        "religion": "buddhist",
+        "wikidata": "Q124482418",
+        "wikipedia": "ja:龍渕寺 (大阪市北区)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 695774101,
+      "center": {
+        "lat": 34.6998836,
+        "lon": 135.5030493
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "本傳寺",
+        "religion": "buddhist",
+        "wikidata": "Q44393592",
+        "wikipedia": "ja:本傳寺 (大阪市)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 776542348,
+      "center": {
+        "lat": 34.7047957,
+        "lon": 135.49692
+      },
+      "tags": {
+        "addr:floor": "2",
+        "amenity": "cafe",
+        "branch": "LINKS UMEDA 2階店",
+        "brand": "スターバックス",
+        "brand:en": "Starbucks",
+        "brand:ja": "スターバックス",
+        "brand:wikidata": "Q37158",
+        "brand:wikipedia": "ja:スターバックス",
+        "building:levels": "3",
+        "building:min_level": "1",
+        "building:part": "yes",
+        "check_date": "2026-10-05",
+        "contact:phone": "+81 6 4256 7703",
+        "cuisine": "coffee_shop",
+        "internet_access": "wlan",
+        "level": "1;2",
+        "name": "スターバックス",
+        "name:en": "Starbucks",
+        "name:ja": "スターバックス",
+        "official_name": "スターバックスコーヒー",
+        "official_name:en": "Starbucks Coffee",
+        "official_name:ja": "スターバックスコーヒー",
+        "opening_hours": "07:00-23:00",
+        "outdoor_seating": "yes",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "ref": "1809",
+        "takeaway": "yes",
+        "toilets": "yes",
+        "toilets:access": "customers",
+        "toilets:wheelchair": "no",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1147393981,
+      "center": {
+        "lat": 34.7056682,
+        "lon": 135.4927573
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "うめきた公園 ノースパーク"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1147393995,
+      "center": {
+        "lat": 34.7034592,
+        "lon": 135.4924625
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "うめきた公園 サウスパーク",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1208420370,
+      "center": {
+        "lat": 34.7038983,
+        "lon": 135.4996681
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1208420371,
+      "center": {
+        "lat": 34.7037912,
+        "lon": 135.4996615
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1228523293,
+      "center": {
+        "lat": 34.7036456,
+        "lon": 135.5001522
+      },
+      "tags": {
+        "barrier": "retaining_wall",
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1228523294,
+      "center": {
+        "lat": 34.7036531,
+        "lon": 135.5002811
+      },
+      "tags": {
+        "barrier": "retaining_wall",
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1228642035,
+      "center": {
+        "lat": 34.700172,
+        "lon": 135.5013944
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1228862955,
+      "center": {
+        "lat": 34.6990365,
+        "lon": 135.5005135
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1270391575,
+      "center": {
+        "lat": 34.6976733,
+        "lon": 135.500589
+      },
+      "tags": {
+        "name": "御堂筋ギャラリー",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1294726371,
+      "center": {
+        "lat": 34.705895,
+        "lon": 135.5022498
+      },
+      "tags": {
+        "access": "yes",
+        "garden:type": "community",
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1313126567,
+      "center": {
+        "lat": 34.7035877,
+        "lon": 135.4953733
+      },
+      "tags": {
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1313126568,
+      "center": {
+        "lat": 34.703682,
+        "lon": 135.4954268
+      },
+      "tags": {
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1313244349,
+      "center": {
+        "lat": 34.7031702,
+        "lon": 135.4953873
+      },
+      "tags": {
+        "level": "1",
+        "name": "アトリウム広場",
+        "name:en": "Atrium Plaza",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1313244365,
+      "center": {
+        "lat": 34.703658,
+        "lon": 135.4967931
+      },
+      "tags": {
+        "level": "1",
+        "name": "カリヨン広場",
+        "name:en": "Carillon Plaza",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1313639738,
+      "center": {
+        "lat": 34.7004818,
+        "lon": 135.497301
+      },
+      "tags": {
+        "layer": "-1",
+        "level": "-1",
+        "name": "円形広場",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1313936495,
+      "center": {
+        "lat": 34.7037462,
+        "lon": 135.4923596
+      },
+      "tags": {
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1313990485,
+      "center": {
+        "lat": 34.7059274,
+        "lon": 135.4909895
+      },
+      "tags": {
+        "natural": "water",
+        "water": "drain"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1313990486,
+      "center": {
+        "lat": 34.7057617,
+        "lon": 135.4909765
+      },
+      "tags": {
+        "natural": "water",
+        "water": "drain"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1313990487,
+      "center": {
+        "lat": 34.7054736,
+        "lon": 135.4909537
+      },
+      "tags": {
+        "natural": "water",
+        "water": "drain"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1313990488,
+      "center": {
+        "lat": 34.7052538,
+        "lon": 135.4909368
+      },
+      "tags": {
+        "natural": "water",
+        "water": "drain"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1313990489,
+      "center": {
+        "lat": 34.7051,
+        "lon": 135.4909616
+      },
+      "tags": {
+        "natural": "water",
+        "water": "drain"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1313990517,
+      "center": {
+        "lat": 34.7041875,
+        "lon": 135.4900435
+      },
+      "tags": {
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314075162,
+      "center": {
+        "lat": 34.7042937,
+        "lon": 135.4908569
+      },
+      "tags": {
+        "natural": "water",
+        "water": "drain"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314075163,
+      "center": {
+        "lat": 34.7045273,
+        "lon": 135.4909355
+      },
+      "tags": {
+        "natural": "water",
+        "water": "drain"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314075164,
+      "center": {
+        "lat": 34.7047627,
+        "lon": 135.4909626
+      },
+      "tags": {
+        "natural": "water",
+        "water": "drain"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314350590,
+      "center": {
+        "lat": 34.6964513,
+        "lon": 135.4909219
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314660473,
+      "center": {
+        "lat": 34.7061126,
+        "lon": 135.4961163
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "西善寺",
+        "name:en": "Saizenji Temple",
+        "religion": "buddhist",
+        "wikidata": "Q124482408",
+        "wikipedia": "ja:西善寺 (大阪市北区)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314738112,
+      "center": {
+        "lat": 34.7048708,
+        "lon": 135.4901033
+      },
+      "tags": {
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1315222373,
+      "center": {
+        "lat": 34.7052948,
+        "lon": 135.4901359
+      },
+      "tags": {
+        "level": "0",
+        "name": "ワンダースクエア",
+        "name:en": "Wander Square",
+        "name:ja": "ワンダースクエア",
+        "name:ko": "완다 스퀘어",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1315853211,
+      "center": {
+        "lat": 34.7015746,
+        "lon": 135.4965132
+      },
+      "tags": {
+        "level": "0",
+        "name": "南ゲート広場",
+        "name:en": "South Gate Square",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1315853212,
+      "center": {
+        "lat": 34.701653,
+        "lon": 135.4965289
+      },
+      "tags": {
+        "level": "14;15;16",
+        "location": "roof",
+        "name": "太陽の広場",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1315853214,
+      "center": {
+        "lat": 34.7011658,
+        "lon": 135.4985031
+      },
+      "tags": {
+        "level": "10",
+        "location": "roof",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1315853216,
+      "center": {
+        "lat": 34.7030081,
+        "lon": 135.498429
+      },
+      "tags": {
+        "level": "12",
+        "location": "roof",
+        "name": "屋上広場",
+        "name:en": "Rooftop Playground",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1315853222,
+      "center": {
+        "lat": 34.7042827,
+        "lon": 135.4943543
+      },
+      "tags": {
+        "leisure": "garden",
+        "level": "8",
+        "name": "南館テラスガーデン"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1315853223,
+      "center": {
+        "lat": 34.703867,
+        "lon": 135.4949048
+      },
+      "tags": {
+        "leisure": "garden",
+        "level": "8",
+        "name": "南館テラスガーデン",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1316665221,
+      "center": {
+        "lat": 34.6990629,
+        "lon": 135.4916817
+      },
+      "tags": {
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1338274273,
+      "center": {
+        "lat": 34.7023826,
+        "lon": 135.4958965
+      },
+      "tags": {
+        "level": "4",
+        "name": "時空の広場",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1393538393,
+      "center": {
+        "lat": 34.7034818,
+        "lon": 135.4878341
+      },
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1452795144,
+      "center": {
+        "lat": 34.7091925,
+        "lon": 135.492035
+      },
+      "tags": {
+        "leisure": "garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1474969260,
+      "center": {
+        "lat": 34.6976816,
+        "lon": 135.4980224
+      },
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "曽根崎川跡"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1550037708,
+      "center": {
+        "lat": 34.7062678,
+        "lon": 135.4981192
+      },
+      "tags": {
+        "fee": "no",
+        "name": "Hankyu Brick Museum",
+        "tourism": "museum"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 4097600,
+      "center": {
+        "lat": 34.7045622,
+        "lon": 135.4901629
+      },
+      "tags": {
+        "natural": "water",
+        "source": "survey 2014-08",
+        "type": "multipolygon",
+        "water": "reservoir"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 7953889,
+      "center": {
+        "lat": 34.7069367,
+        "lon": 135.4943322
+      },
+      "tags": {
+        "natural": "water",
+        "type": "multipolygon",
+        "water": "pond"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 18487559,
+      "center": {
+        "lat": 34.7025065,
+        "lon": 135.4930329
+      },
+      "tags": {
+        "name": "西口広場",
+        "place": "square",
+        "type": "multipolygon"
+      }
+    }
+  ]
+}
