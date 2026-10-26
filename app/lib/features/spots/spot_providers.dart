@@ -1,21 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../core/database/app_database.dart';
 import '../location/location_providers.dart';
 import 'spot.dart';
 import 'spot_repository.dart';
-import 'survey_area.dart';
+import 'spot_sync.dart';
 
-/// 選択中のエリアに対応するリポジトリ。
-/// エリアを切り替えると再生成され、allSpotsProvider が読み直される。
 final spotRepositoryProvider = Provider<SpotRepository>(
-  (ref) =>
-      AssetSpotRepository(assetPath: ref.watch(selectedAreaProvider).assetPath),
+  (ref) => LocalSpotRepository(ref.watch(appDatabaseProvider)),
 );
 
-/// アセットに入っている全スポット。
-final allSpotsProvider = FutureProvider<List<Spot>>(
-  (ref) => ref.watch(spotRepositoryProvider).fetchAll(),
+/// 起動時にスポットを端末内 DB へ取り込む。完了するまで周辺検索は待つ。
+final spotSyncProvider = FutureProvider<void>(
+  (ref) => AssetSpotSync(ref.watch(spotRepositoryProvider)).sync(),
 );
 
 /// 表示するカテゴリ。初期状態は全部 ON。
@@ -62,18 +60,21 @@ class NearbySpot {
 
 const _distance = Distance();
 
-/// 地図の中心から半径内にあるスポットを、近い順に返す。
+/// 地図の中心から半径内にあるスポットを、近い順に返す。表示フィルタは無視する。
 ///
-/// 本番では PostGIS 側で絞るが、ここでは件数が少ないので端末側で計算している。
-final nearbySpotsProvider = Provider<List<NearbySpot>>((ref) {
-  final spots = ref.watch(allSpotsProvider).value ?? const <Spot>[];
+/// 検索は端末内 DB に対して行うため、電波がなくても動く。
+final spotsInRadiusProvider = FutureProvider<List<NearbySpot>>((ref) async {
   final center = ref.watch(mapCenterProvider);
   final radius = ref.watch(searchRadiusProvider);
-  final visible = ref.watch(visibleCategoriesProvider);
+  await ref.watch(spotSyncProvider.future);
 
+  final candidates = await ref
+      .watch(spotRepositoryProvider)
+      .fetchAround(center, radius);
+
+  // 候補は四角形で絞っただけなので、四隅の半径外を落とす
   final result = <NearbySpot>[];
-  for (final spot in spots) {
-    if (!visible.contains(spot.category)) continue;
+  for (final spot in candidates) {
     final d = _distance.as(LengthUnit.Meter, center, spot.position);
     if (d <= radius) {
       result.add(NearbySpot(spot, d));
@@ -83,20 +84,27 @@ final nearbySpotsProvider = Provider<List<NearbySpot>>((ref) {
   return result;
 });
 
+/// 提案に出すスポット。半径内のうち、表示中のカテゴリだけ。
+///
+/// 半径を動かしている間は直前の結果を出し続け、検索が終わったら差し替わる。
+final nearbySpotsProvider = Provider<List<NearbySpot>>((ref) {
+  final inRadius = ref.watch(spotsInRadiusProvider).value ?? const [];
+  final visible = ref.watch(visibleCategoriesProvider);
+  return [
+    for (final n in inRadius)
+      if (visible.contains(n.spot.category)) n,
+  ];
+});
+
 /// 半径内のカテゴリ別件数。表示フィルタは無視する。
 ///
 /// フィルタで消したカテゴリの件数もチップに出し続けたいため、
-/// nearbySpotsProvider とは別に数えている。
+/// nearbySpotsProvider ではなく絞り込み前の結果から数えている。
 final categoryCountsProvider = Provider<Map<SpotCategory, int>>((ref) {
-  final spots = ref.watch(allSpotsProvider).value ?? const <Spot>[];
-  final center = ref.watch(mapCenterProvider);
-  final radius = ref.watch(searchRadiusProvider);
-
+  final inRadius = ref.watch(spotsInRadiusProvider).value ?? const [];
   final counts = <SpotCategory, int>{};
-  for (final spot in spots) {
-    if (_distance.as(LengthUnit.Meter, center, spot.position) <= radius) {
-      counts.update(spot.category, (v) => v + 1, ifAbsent: () => 1);
-    }
+  for (final n in inRadius) {
+    counts.update(n.spot.category, (v) => v + 1, ifAbsent: () => 1);
   }
   return counts;
 });

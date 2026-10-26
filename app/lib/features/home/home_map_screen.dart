@@ -45,7 +45,7 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
     final locationState = ref.watch(currentLocationProvider);
     final nearby = ref.watch(nearbySpotsProvider);
     final radius = ref.watch(searchRadiusProvider);
-    final spotsAsync = ref.watch(allSpotsProvider);
+    final spotsAsync = ref.watch(spotsInRadiusProvider);
 
     return Scaffold(
       body: Stack(
