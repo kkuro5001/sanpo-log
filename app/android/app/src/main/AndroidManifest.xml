@@ -1,4 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 地図タイルとスポット取得(将来の API 通信) -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- 現在地の取得。COARSE は FINE を拒否されたときのフォールバック -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <application
         android:label="app"
         android:name="${applicationName}"

@@ -47,6 +47,11 @@
 			</array>
 		</dict>
 	</dict>
+	<!-- 現在地から周辺スポットを提案するために使用。
+	     バックグラウンドでの軌跡記録を実装する際は Always の説明文と
+	     UIBackgroundModes の location を追加する。 -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>現在地の周辺にある寄り道スポットを提案するために位置情報を使用します。</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
