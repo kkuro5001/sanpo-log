@@ -316,6 +316,11 @@ class _SuggestionSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final radius = ref.watch(searchRadiusProvider);
+    // 初回の検索が終わるまでは「0 件」と区別して出す。
+    // 半径を動かしたときは直前の結果が残るので、ここには入らない。
+    final searching = ref.watch(
+      spotsInRadiusProvider.select((s) => s.isLoading && !s.hasValue),
+    );
 
     return DraggableScrollableSheet(
       initialChildSize: 0.25,
@@ -333,7 +338,9 @@ class _SuggestionSheet extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        '近くの寄り道 ${nearby.length} 件',
+                        searching
+                            ? '近くの寄り道を探しています…'
+                            : '近くの寄り道 ${nearby.length} 件',
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ),
@@ -354,7 +361,17 @@ class _SuggestionSheet extends ConsumerWidget {
               const _CategoryFilter(),
               const SizedBox(height: 8),
               Expanded(
-                child: nearby.isEmpty
+                child: searching
+                    ? ListView(
+                        controller: scrollController,
+                        children: const [
+                          Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Center(child: CircularProgressIndicator()),
+                          ),
+                        ],
+                      )
+                    : nearby.isEmpty
                     ? ListView(
                         controller: scrollController,
                         children: const [
