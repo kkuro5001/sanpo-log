@@ -21,7 +21,7 @@
 | 1-2 | スポットの詳細表示 | Must | ✅ | カテゴリ・距離・OSM 補助タグ |
 | 1-3 | 提案半径の調整 | Should | ✅ | 100m〜2000m |
 | 1-4 | カテゴリによる絞り込み | Should | ✅ | 調査目的の暫定 UI |
-| 1-5 | サーバーからのスポット取得 | Must | 🟨 | DB と API(`GET /cells/{geohash}/spots`、`backend/internal/handler/spot.go`)は完了。端末の取得元はまだアセット |
+| 1-5 | サーバーからのスポット取得 | Must | ✅ | API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)から `ApiSpotSource`(`app/lib/features/spots/spot_sync.dart`)で取得。`--dart-define=SANPO_API_BASE_URL` を指定しないときは同梱アセットから取り込む |
 | 1-6 | 進行方向の少し先にあるスポットを優先 | Must | ⬜ | [logic.md](logic.md) 参照 |
 | 1-7 | スポットに近づいたら通知 | Should | ⬜ | ポケットに入れたまま使えること |
 | 1-8 | 「定番寄り〜穴場寄り」の調整 | Should | ⬜ | 知名度スコアが前提。[ADR 0007](../adr/0007-spot-category-definition.md) の課題を参照 |
@@ -42,7 +42,7 @@
 
 | # | 機能 | 優先度 | 状態 | 備考 |
 |---|---|---|---|---|
-| 3-1 | 画面は常にローカル DB を読む | Must | 🟨 | [ADR 0003](../adr/0003-offline-first.md)。スポットは drift から読むようになった。取得元はまだアセット |
+| 3-1 | 画面は常にローカル DB を読む | Must | 🟨 | [ADR 0003](../adr/0003-offline-first.md)。スポットは API から受け取って drift に保存し、画面は drift から読む。軌跡などの記録は未実装 |
 | 3-2 | 送信待ちキュー(アウトボックス)と冪等な再送 | Must | ⬜ | |
 | 3-3 | スポットの差分同期 | Should | ⬜ | |
 | 3-4 | 進行方向の先読み | Should | ⬜ | geohash のマス目単位。マス目単位の取り込みは実装済み |

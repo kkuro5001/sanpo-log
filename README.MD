@@ -281,8 +281,11 @@ python data/import_spots.py app/assets/spots/*.json   | docker compose -f backen
 ```bash
 cd app
 flutter pub get
-flutter run
+# API から取得する場合。指定しなければ同梱アセットのスポットを使う
+flutter run --dart-define=SANPO_API_BASE_URL=http://localhost:8080
 ```
+
+Web 版(`flutter run -d chrome --web-port=8787`)で API を呼ぶときは、`backend/.env` の `CORS_ALLOWED_ORIGINS` にそのオリジン(`http://localhost:8787`)を書く。
 
 ※ バックグラウンドでの位置取得や通知の動作確認、HTTP/3 の動作確認には実機が必要です。
 

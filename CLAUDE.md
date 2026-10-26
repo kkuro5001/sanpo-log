@@ -7,12 +7,12 @@ sanpo+(散歩中に寄り道先を提案し、歩いた軌跡を残すアプリ)
 | ディレクトリ | 内容 | 状態 |
 |---|---|---|
 | `app/` | Flutter アプリ(Riverpod / flutter_map / geolocator / drift) | 地図表示・周辺スポット表示、端末内 DB での周辺検索まで実装済み |
-| `backend/` | Go API サーバー + PostgreSQL / PostGIS(Docker) | `GET /cells/{geohash}/spots` を実装済み。アプリからはまだ呼んでいない |
+| `backend/` | Go API サーバー + PostgreSQL / PostGIS(Docker) | `GET /cells/{geohash}/spots` を実装済み。アプリから呼んでいる |
 | `data/` | スポット収集スクリプト(Python、標準ライブラリのみ) | 調査用 |
 | `docs/` | 仕様書・設計判断・実験・開発ログ | 下記のルールで更新する |
 | `.github/workflows/` | CI/CD | 雛形のみ(中身は空) |
 
-アプリのコードは `app/lib/features/<機能名>/` に機能単位で置き、機能をまたぐもの(DB、geohash など)は `app/lib/core/` に置く。スポットは端末内 DB(drift)から読む。DB への取り込み元は現在 `app/assets/spots/*.json`(調査用アセット)で、将来 API に差し替える。
+アプリのコードは `app/lib/features/<機能名>/` に機能単位で置き、機能をまたぐもの(DB、geohash など)は `app/lib/core/` に置く。スポットは端末内 DB(drift)から読む。DB への取り込み元は API(`--dart-define=SANPO_API_BASE_URL` 指定時)か、指定がなければ `app/assets/spots/*.json`(調査用アセット)。
 
 ## よく使うコマンド
 
@@ -23,6 +23,7 @@ cd app && flutter analyze
 cd app && flutter test
 cd app && dart run build_runner build   # drift のテーブル定義を変えたとき
 cd app && flutter run -d chrome          # この PC は Windows 版をビルドできないため Web で確認する
+cd app && flutter run -d chrome --web-port=8787 --dart-define=SANPO_API_BASE_URL=http://localhost:8081   # API から取得
 
 # サーバー(DB)
 cd backend && docker compose up -d
