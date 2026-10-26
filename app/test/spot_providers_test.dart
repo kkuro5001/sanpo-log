@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 
+import 'helpers/fake_spot_source.dart';
+
 /// 豊中駅を基準に、距離とカテゴリの違うスポットを並べたテストデータ。
 const _spots = [
   // 駅のすぐ近く(約 100m 以内)
@@ -44,10 +46,8 @@ ProviderContainer _container({LocationState? location}) {
   final container = ProviderContainer(
     overrides: [
       appDatabaseProvider.overrideWithValue(db),
-      // アセットの代わりにテストデータを取り込む
-      spotSyncProvider.overrideWith(
-        (ref) => ref.read(spotRepositoryProvider).upsertAll(_spots),
-      ),
+      // アセットの代わりにテストデータを配る
+      spotSourceProvider.overrideWithValue(FakeSpotSource(_spots)),
       // geolocator はテスト環境で動かないため、現在地を固定値に差し替える
       currentLocationProvider.overrideWith(
         (ref) async =>

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../core/database/app_database.dart';
+import '../../core/geo/geohash.dart';
 import '../location/location_providers.dart';
 import 'spot.dart';
 import 'spot_repository.dart';
@@ -11,9 +12,14 @@ final spotRepositoryProvider = Provider<SpotRepository>(
   (ref) => LocalSpotRepository(ref.watch(appDatabaseProvider)),
 );
 
-/// 起動時にスポットを端末内 DB へ取り込む。完了するまで周辺検索は待つ。
-final spotSyncProvider = FutureProvider<void>(
-  (ref) => AssetSpotSync(ref.watch(spotRepositoryProvider)).sync(),
+/// マス目単位のスポットの配信元。API ができたらここを差し替える。
+final spotSourceProvider = Provider<SpotSource>((ref) => AssetSpotSource());
+
+final spotSyncProvider = Provider<SpotSync>(
+  (ref) => SpotSync(
+    ref.watch(spotRepositoryProvider),
+    ref.watch(spotSourceProvider),
+  ),
 );
 
 /// 表示するカテゴリ。初期状態は全部 ON。
@@ -62,11 +68,14 @@ const _distance = Distance();
 
 /// 地図の中心から半径内にあるスポットを、近い順に返す。表示フィルタは無視する。
 ///
-/// 検索は端末内 DB に対して行うため、電波がなくても動く。
+/// 半径に掛かるマス目のうち未取得のものを取り込んでから、端末内 DB を検索する。
+/// 一度取り込んだマス目は再取得しないため、電波がなくても動く。
 final spotsInRadiusProvider = FutureProvider<List<NearbySpot>>((ref) async {
   final center = ref.watch(mapCenterProvider);
   final radius = ref.watch(searchRadiusProvider);
-  await ref.watch(spotSyncProvider.future);
+  await ref
+      .watch(spotSyncProvider)
+      .ensureCells(geohashesCovering(center, radius));
 
   final candidates = await ref
       .watch(spotRepositoryProvider)

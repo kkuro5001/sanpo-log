@@ -1,9 +1,8 @@
-import 'dart:math' as math;
-
 import 'package:drift/drift.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../core/database/app_database.dart';
+import '../../core/geo/geohash.dart';
 import 'spot.dart';
 
 /// スポットの取得元。画面側はこのインターフェース越しにしか触らない。
@@ -14,8 +13,13 @@ abstract class SpotRepository {
   /// 正確な距離での判定は呼び出し側で行う。
   Future<List<Spot>> fetchAround(LatLng center, double radiusMeters);
 
-  /// スポットを保存する。同じ ID があれば上書きする。
-  Future<void> upsertAll(List<Spot> spots);
+  /// [cells] のうち、取得済みのマス目。
+  Future<Set<String>> fetchedCells(Set<String> cells);
+
+  /// マス目 [cell] のスポットを [spots] で丸ごと入れ替え、取得済みにする。
+  ///
+  /// サーバー側で消えたスポットを端末からも消すため、追記ではなく入れ替える。
+  Future<void> replaceCell(String cell, List<Spot> spots);
 }
 
 /// 端末内の SQLite(drift)を読む実装。
@@ -27,15 +31,9 @@ class LocalSpotRepository implements SpotRepository {
 
   final AppDatabase _db;
 
-  /// 緯度 1 度あたりの距離(m)。経度方向は緯度に応じて縮む。
-  static const _metersPerDegree = 111320.0;
-
   @override
   Future<List<Spot>> fetchAround(LatLng center, double radiusMeters) async {
-    final dLat = radiusMeters / _metersPerDegree;
-    final dLon =
-        radiusMeters /
-        (_metersPerDegree * math.cos(center.latitude * math.pi / 180));
+    final (lat: dLat, lon: dLon) = radiusInDegrees(center, radiusMeters);
 
     final query = _db.select(_db.spots)
       ..where(
@@ -54,20 +52,37 @@ class LocalSpotRepository implements SpotRepository {
   }
 
   @override
-  Future<void> upsertAll(List<Spot> spots) {
-    return _db.batch((b) {
-      b.insertAllOnConflictUpdate(_db.spots, [
-        for (final s in spots)
-          SpotsCompanion.insert(
-            id: s.id,
-            name: s.name,
-            category: s.category,
-            lat: s.position.latitude,
-            lon: s.position.longitude,
-            isChain: Value(s.isChain),
-            tags: Value(s.tags),
-          ),
-      ]);
+  Future<Set<String>> fetchedCells(Set<String> cells) async {
+    final query = _db.select(_db.spotCells)
+      ..where((c) => c.geohash.isIn(cells));
+    final rows = await query.get();
+    return {for (final r in rows) r.geohash};
+  }
+
+  @override
+  Future<void> replaceCell(String cell, List<Spot> spots) {
+    return _db.transaction(() async {
+      await (_db.delete(
+        _db.spots,
+      )..where((s) => s.geohash.like('$cell%'))).go();
+      await _db.batch((b) {
+        b.insertAllOnConflictUpdate(_db.spots, [
+          for (final s in spots)
+            SpotsCompanion.insert(
+              id: s.id,
+              name: s.name,
+              category: s.category,
+              lat: s.position.latitude,
+              lon: s.position.longitude,
+              geohash: encodeGeohash(s.position),
+              isChain: Value(s.isChain),
+              tags: Value(s.tags),
+            ),
+        ]);
+        b.insertAllOnConflictUpdate(_db.spotCells, [
+          SpotCellsCompanion.insert(geohash: cell, fetchedAt: DateTime.now()),
+        ]);
+      });
     });
   }
 
