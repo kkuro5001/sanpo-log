@@ -22,7 +22,8 @@ CREATE TABLE spots (
 
 -- 半径検索(ST_DWithin)用
 CREATE INDEX spots_location_idx ON spots USING gist (location);
--- マス目単位の配信(geohash LIKE 'xn0m3k%')用
-CREATE INDEX spots_geohash_idx ON spots (geohash text_pattern_ops);
+-- マス目単位の配信(left(geohash, 6) = $1)用。6 文字はアプリの spotCellPrecision と合わせる。
+-- LIKE 'xn0m3k%' の前方一致用インデックスは、プレースホルダで渡すと使われないことがあるため式インデックスにした
+CREATE INDEX spots_cell_idx ON spots (left(geohash, 6));
 -- 差分同期(updated_at > 前回の同期時刻)用
 CREATE INDEX spots_updated_at_idx ON spots (updated_at);
