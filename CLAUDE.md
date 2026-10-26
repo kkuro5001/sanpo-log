@@ -36,8 +36,13 @@ cd data && python overpass_probe.py --lat <緯度> --lon <経度> --radius 1000 
 cd data && python to_asset.py output/<エリア名>_r1000.json ../app/assets/spots/<エリア名>.json
 ```
 
+## 言語
+
+**ユーザーへの返信は必ず日本語で書く。**
+
 ## コーディング方針
 
+- 新しくファイルを作るときは、**ファイルの一番上にそのファイルの仕様を書く**(何のためのファイルか、何をするか、使い方・前提)。書き方は各言語のドキュメントコメントに従う(Dart は `///` または `//`、Go は `// Package ...`、Python は docstring、Markdown は見出し直後の説明文)。例は `data/to_asset.py` の冒頭
 - コメント・ドキュメント・コミットメッセージは日本語で書く
 - 周囲のコードの書き方(命名・コメント量・構成)に合わせる
 - 変更後は `flutter analyze` と `flutter test` を通す
