@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
 import '../../core/database/app_database.dart';
@@ -12,8 +13,25 @@ final spotRepositoryProvider = Provider<SpotRepository>(
   (ref) => LocalSpotRepository(ref.watch(appDatabaseProvider)),
 );
 
-/// マス目単位のスポットの配信元。API ができたらここを差し替える。
-final spotSourceProvider = Provider<SpotSource>((ref) => AssetSpotSource());
+/// API の接続先。起動時に指定する。
+///   flutter run --dart-define=SANPO_API_BASE_URL=http://localhost:8081
+/// 指定がなければ API を使わず、同梱アセットから取り込む。
+const _apiBaseUrl = String.fromEnvironment('SANPO_API_BASE_URL');
+
+final httpClientProvider = Provider<http.Client>((ref) {
+  final client = http.Client();
+  ref.onDispose(client.close);
+  return client;
+});
+
+/// マス目単位のスポットの配信元。
+final spotSourceProvider = Provider<SpotSource>((ref) {
+  if (_apiBaseUrl.isEmpty) return AssetSpotSource();
+  return ApiSpotSource(
+    baseUrl: Uri.parse(_apiBaseUrl),
+    client: ref.watch(httpClientProvider),
+  );
+});
 
 final spotSyncProvider = Provider<SpotSync>(
   (ref) => SpotSync(

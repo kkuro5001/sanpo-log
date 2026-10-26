@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+import 'package:http/http.dart' as http;
 
 import '../../core/geo/geohash.dart';
 import 'spot.dart';
@@ -13,7 +14,37 @@ abstract class SpotSource {
   Future<List<Spot>> fetchCell(String cell);
 }
 
-/// API ができるまでの代わり:同梱した調査用アセットをマス目ごとに切り出して返す。
+/// サーバーの API(`GET /cells/{geohash}/spots`)から取得する。
+///
+/// 通信の失敗・タイムアウト・200 以外の応答は例外にする。SpotSync が例外を
+/// 受けてそのマス目を飛ばし、端末内のデータで検索を続ける。
+class ApiSpotSource implements SpotSource {
+  ApiSpotSource({required this.baseUrl, required this.client});
+
+  /// 例 `http://localhost:8081`。末尾の `/` はなくてよい。
+  final Uri baseUrl;
+  final http.Client client;
+
+  /// 歩いている間に待たせ続けないための上限。超えたら次の機会に取り直す。
+  static const _timeout = Duration(seconds: 10);
+
+  @override
+  Future<List<Spot>> fetchCell(String cell) async {
+    final url = baseUrl.resolve('/cells/$cell/spots');
+    final res = await client.get(url).timeout(_timeout);
+    if (res.statusCode != 200) {
+      throw http.ClientException('マス目 $cell の取得に失敗(${res.statusCode})', url);
+    }
+    // 日本語を含むため、Content-Type に頼らず UTF-8 として読む
+    final json = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+    return (json['spots'] as List<dynamic>)
+        .cast<Map<String, dynamic>>()
+        .map(Spot.fromJson)
+        .toList(growable: false);
+  }
+}
+
+/// API を使わないときの代わり:同梱した調査用アセットをマス目ごとに切り出して返す。
 class AssetSpotSource implements SpotSource {
   AssetSpotSource({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
 

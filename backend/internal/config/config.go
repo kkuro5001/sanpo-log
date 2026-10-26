@@ -15,6 +15,8 @@ type Config struct {
 	Addr string
 	// DatabaseURL は PostgreSQL の接続先。
 	DatabaseURL string
+	// AllowedOrigins はブラウザからの呼び出しを許可するオリジン(開発中の Web 版用)。
+	AllowedOrigins []string
 }
 
 // Load は環境変数から設定を読む。
@@ -32,6 +34,11 @@ func Load() Config {
 			Path:   os.Getenv("POSTGRES_DB"),
 		}
 		cfg.DatabaseURL = u.String()
+	}
+	for _, o := range strings.Split(os.Getenv("CORS_ALLOWED_ORIGINS"), ",") {
+		if o = strings.TrimSpace(o); o != "" {
+			cfg.AllowedOrigins = append(cfg.AllowedOrigins, o)
+		}
 	}
 	return cfg
 }
