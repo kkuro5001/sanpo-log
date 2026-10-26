@@ -46,19 +46,34 @@ OSM の type + id をそのまま使う。全世界で一意であり、独自�
 
 ---
 
-## 2. サーバー側 DB(未設計・検討メモ)
+## 2. サーバー側 DB(一部実装済み)
 
-PostgreSQL + PostGIS を前提とする。
+PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 0009](../adr/0009-self-host-postgresql-instead-of-supabase.md))。ローカル開発では `backend/compose.yaml` で起動し、スキーマは `backend/db/init/001_schema.sql`。
 
-### spots
+### spots(実装済み)
 
-スポットのマスタ。バッチで投入する。
+スポットの正本。`data/import_spots.py` で投入する(同じ ID は上書き、中身が変わらなければ `updated_at` を進めない)。
 
-想定カラム: `id`(ソース種別 + ソース内 ID)、`name`、`category`、`location`(geography(Point,4326))、`popularity_score`、`source`、`tags`(jsonb)、`updated_at`
+| 列 | 型 | 内容 |
+|---|---|---|
+| `id` | text 主キー | OSM の type + id |
+| `name` | text | 名称 |
+| `category` | text | データ収集スクリプトが付ける日本語ラベル。CHECK 制約で 9 種に限定 |
+| `location` | geography(Point, 4326) | 座標 |
+| `geohash` | text(生成列) | `location` から自動計算(9 文字)。アプリ側の計算結果と一致することを確認済み |
+| `is_chain` | boolean | チェーン店か |
+| `tags` | jsonb | 補助タグ |
+| `source` | text | 取得元(現在は `osm` のみ) |
+| `updated_at` | timestamptz | 最終更新。差分同期に使う |
 
-- 周辺検索は `ST_DWithin` + GiST インデックス
-- 差分同期のため `updated_at` にインデックスが要る
+インデックス: `location`(GiST、半径検索)、`geohash`(前方一致、マス目単位の配信)、`updated_at`(差分同期)
+
+未実装・未決:
+
+- `popularity_score`(知名度スコア。下記の通り方式未決)
 - 複数ソース(OSM / Foursquare / Wikipedia / 自治体)を統合するため、**重複排除の方式が未決**。座標の近さと名称の類似で寄せる想定だが未検証
+- カテゴリの表現が端末側(enum の name)とサーバー側(日本語ラベル)で異なる。API の型を OpenAPI で定める際にどちらかに寄せる
+- スキーマ変更の仕組み。現在は初回起動時の初期化 SQL のみで、2 回目以降の変更にはマイグレーションツールが要る
 
 ### 知名度スコア
 
@@ -68,7 +83,7 @@ PostgreSQL + PostGIS を前提とする。
 
 ## 3. 端末側 DB(一部実装済み)
 
-drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。定義は `app/lib/core/database/app_database.dart`。現在のスキーマバージョンは 2。
+drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。スポットはマス目単位で取得し、周辺検索は端末内で行う([ADR 0008](../adr/0008-search-spots-on-device-by-geohash-cells.md))。定義は `app/lib/core/database/app_database.dart`。現在のスキーマバージョンは 2。
 
 | テーブル | 役割 | 状態 |
 |---|---|---|

@@ -78,12 +78,11 @@ flowchart LR
 
   subgraph HOME["自宅サーバー (Docker)"]
     CFD["cloudflared"] --> API["Go API"]
+    API --> PG[("PostgreSQL + PostGIS")]
   end
 
   CF <-->|"Cloudflare Tunnel<br/>(HTTP/2 or 1.1)"| CFD
   API --> REDIS[("Redis<br/>Upstash")]
-  API --> PG[("PostgreSQL + PostGIS<br/>Supabase")]
-  APP -->|"認証"| AUTH["Supabase Auth"]
   BATCH["スポット収集バッチ"] --> PG
   ADMIN["管理者の端末"] -.->|"Tailscale<br/>(SSH・監視)"| HOME
 ```
@@ -102,7 +101,7 @@ flowchart LR
 | 通信 | cronet_http(Android)/ cupertino_http(iOS)による HTTP/3(Cloudflare エッジで終端) |
 | API | Go / net/http / pgx / sqlc |
 | API 仕様 | OpenAPI(oapi-codegen で Go、OpenAPI Generator で Dart を生成) |
-| DB・認証 | Supabase(PostgreSQL + PostGIS、Auth) |
+| DB | PostgreSQL + PostGIS(自宅サーバーの Docker) |
 | キャッシュ | Upstash Redis |
 | インフラ | Docker / 自宅サーバー / Cloudflare Tunnel / Tailscale / GitHub Actions |
 | データ収集 | Python / Overpass API / DuckDB |
@@ -221,7 +220,7 @@ docs/
 ├── spec/                  # 仕様書(何を作るか)
 │   ├── features.md        # 機能一覧と優先度
 │   ├── screens.md         # 画面設計・画面遷移
-│   ├── data-model.md      # DB設計(Supabaseとスマホ側)
+│   ├── data-model.md      # DB設計(サーバーとスマホ側)
 │   ├── logic.md           # 提案・ノイズ除去・滞在判定などの考え方
 │   └── non-functional.md  # 応答時間・電池消費などの目標値
 ├── adr/                   # 設計判断の記録(なぜそうしたか)
@@ -248,7 +247,6 @@ docs/
 - Flutter
 - Go
 - Docker
-- Supabase CLI
 
 自宅サーバーで公開運用する場合は、次も必要です。
 
@@ -260,24 +258,23 @@ docs/
 ### 1. 環境変数の設定
 ```bash
 cp backend/.env.example backend/.env
-cp app/.env.example app/.env
-# Supabase の URL・キー、Redis の接続先などを記入
+# DB の接続情報などを記入(ローカル開発ならそのままで動く)
+# 別の PostgreSQL が 5432 番を使っている場合は POSTGRES_PORT を変える
 ```
 
 ### 2. バックエンドの起動(ローカル開発)
 ```bash
-supabase start                 # ローカルの Supabase を起動
 cd backend
-make migrate                   # マイグレーションの実行
-make run                       # API サーバーの起動
+docker compose up -d           # PostgreSQL + PostGIS を起動(初回はスキーマも作成される)
+go run .                       # API サーバーの起動
 ```
 
 ローカル開発では Tunnel を使わず、HTTP/1.1 で接続します。
 
 ### 3. スポットデータの投入
 ```bash
-cd data
-make import AREA=<対象エリア>
+# リポジトリのルートで実行。同じスポットは上書きされるので何度流してもよい
+python data/import_spots.py app/assets/spots/*.json   | docker compose -f backend/compose.yaml exec -T db psql -U sanpo -d sanpo
 ```
 
 ### 4. アプリの起動

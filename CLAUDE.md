@@ -6,13 +6,13 @@ sanpo+(散歩中に寄り道先を提案し、歩いた軌跡を残すアプリ)
 
 | ディレクトリ | 内容 | 状態 |
 |---|---|---|
-| `app/` | Flutter アプリ(Riverpod / flutter_map / geolocator) | 地図表示・周辺スポット表示まで実装済み |
-| `backend/` | Go API サーバー | 雛形のみ |
+| `app/` | Flutter アプリ(Riverpod / flutter_map / geolocator / drift) | 地図表示・周辺スポット表示、端末内 DB での周辺検索まで実装済み |
+| `backend/` | Go API サーバー + PostgreSQL / PostGIS(Docker) | DB とスキーマのみ。API は雛形 |
 | `data/` | スポット収集スクリプト(Python、標準ライブラリのみ) | 調査用 |
 | `docs/` | 仕様書・設計判断・実験・開発ログ | 下記のルールで更新する |
 | `.github/workflows/` | CI/CD | 雛形のみ(中身は空) |
 
-アプリのコードは `app/lib/features/<機能名>/` に機能単位で置く。スポットデータは現在 `app/assets/spots/*.json`(調査用アセット)から読んでおり、将来 API に差し替える。
+アプリのコードは `app/lib/features/<機能名>/` に機能単位で置き、機能をまたぐもの(DB、geohash など)は `app/lib/core/` に置く。スポットは端末内 DB(drift)から読む。DB への取り込み元は現在 `app/assets/spots/*.json`(調査用アセット)で、将来 API に差し替える。
 
 ## よく使うコマンド
 
@@ -21,6 +21,12 @@ sanpo+(散歩中に寄り道先を提案し、歩いた軌跡を残すアプリ)
 cd app && flutter pub get
 cd app && flutter analyze
 cd app && flutter test
+cd app && dart run build_runner build   # drift のテーブル定義を変えたとき
+cd app && flutter run -d chrome          # この PC は Windows 版をビルドできないため Web で確認する
+
+# サーバー(DB)
+cd backend && docker compose up -d
+python data/import_spots.py app/assets/spots/*.json | docker compose -f backend/compose.yaml exec -T db psql -U sanpo -d sanpo
 
 # スポットデータの取得とアセット化
 cd data && python overpass_probe.py --lat <緯度> --lon <経度> --radius 1000 --name <エリア名>
@@ -122,3 +128,14 @@ spec から参照されているのに存在しない ADR(例: `0007-spot-catego
 4. README のチェックリスト・ロードマップに反映すべき変更がないか
 
 ユーザーに報告するときは、更新した docs のファイルも一緒に伝える。
+
+---
+
+## 作業報告
+
+依頼を終えるたびに、**行ったことを毎回報告する。** 小さな作業でも省略しない。
+
+- 作成・変更・削除したファイル(パスつき)と、それぞれ何をしたか
+- 実行したコマンドとその結果(テスト・解析が失敗した場合はそのまま伝える)
+- コミット・push をしたか、していないか
+- 推測で決めたこと、やらなかったこと、確認してほしい点
