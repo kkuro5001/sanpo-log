@@ -266,7 +266,7 @@ cp backend/.env.example backend/.env
 ```bash
 cd backend
 docker compose up -d           # PostgreSQL + PostGIS を起動(初回はスキーマも作成される)
-go run .                       # API サーバーの起動
+go run ./cmd/server            # API サーバーの起動(既定は :8080。.env の ADDR で変更)
 ```
 
 ローカル開発では Tunnel を使わず、HTTP/1.1 で接続します。

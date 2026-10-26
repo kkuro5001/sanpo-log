@@ -36,3 +36,22 @@
 - Go で `GET /cells/{geohash}/spots` を作り、アプリの取得元(`AssetSpotSource`)を API に差し替える
 - スキーマ変更のためのマイグレーションツールを決める
 - カテゴリの表現(端末は enum の name、サーバーは日本語ラベル)を API の型でそろえる
+
+## 2026-10-26(夕方)
+
+### やったこと
+- Go で `GET /cells/{geohash}/spots` を実装した(`backend/cmd/server`、`internal/handler`、`internal/repository`、`internal/config`)。レスポンスはアセットの JSON と同じ形にし、アプリの `Spot.fromJson` でそのまま読める
+- マス目の検索用インデックスを、前方一致(`text_pattern_ops`)から式インデックス `left(geohash, 6)` に変えた。開発用 DB は作り直してスポットを再投入した
+- ハンドラのテスト(偽のリポジトリ)と、実 DB に対するリポジトリのテスト(`TEST_DATABASE_URL` 指定時のみ、ロールバックで後片付け)を書いた
+- README のセットアップ手順から Supabase を外し、Docker の PostgreSQL の手順に書き換えた
+
+### わかったこと・ハマったこと
+- `LIKE 'xn0m7m%'` の前方一致インデックスは、マス目をプレースホルダ(`$1`)で渡すと汎用プランで使われない場合がある。`left(geohash, 6) = $1` の式インデックスなら汎用プランでも使われることを `EXPLAIN` で確認した
+- この PC では 8080 番を別の Docker コンテナ(PHP / Apache)が使っていた。API は `.env` の `ADDR=:8081` で起動している
+- 最初は `ListenAndServe` の前に「起動しました」とログを出していて、ポートが使えなくても起動したように見えた。`net.Listen` で確保してからログを出すようにした
+- Go は 1.22.3 のため、pgx は対応する v5.7.1 を固定した(`GOTOOLCHAIN=local` で自動更新を防いだ)
+
+### 次にやること
+- アプリに API から取得する `SpotSource` を追加し、`AssetSpotSource` と差し替える
+- API の型を OpenAPI(`api/`)で定め、カテゴリの表現をそろえる
+- スキーマ変更のためのマイグレーションツールを決める

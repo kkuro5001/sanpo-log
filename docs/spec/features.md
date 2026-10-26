@@ -21,7 +21,7 @@
 | 1-2 | スポットの詳細表示 | Must | ✅ | カテゴリ・距離・OSM 補助タグ |
 | 1-3 | 提案半径の調整 | Should | ✅ | 100m〜2000m |
 | 1-4 | カテゴリによる絞り込み | Should | ✅ | 調査目的の暫定 UI |
-| 1-5 | サーバーからのスポット取得 | Must | 🟨 | DB(`backend/compose.yaml`)とスポット投入まで完了。API は未実装。端末の取得元はまだアセット |
+| 1-5 | サーバーからのスポット取得 | Must | 🟨 | DB と API(`GET /cells/{geohash}/spots`、`backend/internal/handler/spot.go`)は完了。端末の取得元はまだアセット |
 | 1-6 | 進行方向の少し先にあるスポットを優先 | Must | ⬜ | [logic.md](logic.md) 参照 |
 | 1-7 | スポットに近づいたら通知 | Should | ⬜ | ポケットに入れたまま使えること |
 | 1-8 | 「定番寄り〜穴場寄り」の調整 | Should | ⬜ | 知名度スコアが前提。[ADR 0007](../adr/0007-spot-category-definition.md) の課題を参照 |

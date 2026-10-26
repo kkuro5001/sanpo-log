@@ -54,6 +54,8 @@ PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 000
 
 スポットの正本。`data/import_spots.py` で投入する(同じ ID は上書き、中身が変わらなければ `updated_at` を進めない)。
 
+API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)がマス目単位でアプリに配る。マス目は 6 文字に固定し、それ以外は 400 を返す(短い geohash で広い範囲を一度に読ませないため)。レスポンスはアセットの JSON と同じ形 `{"spots": [{id, name, category, lat, lon, isChain?, tags?}]}`。
+
 | 列 | 型 | 内容 |
 |---|---|---|
 | `id` | text 主キー | OSM の type + id |
@@ -66,7 +68,7 @@ PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 000
 | `source` | text | 取得元(現在は `osm` のみ) |
 | `updated_at` | timestamptz | 最終更新。差分同期に使う |
 
-インデックス: `location`(GiST、半径検索)、`geohash`(前方一致、マス目単位の配信)、`updated_at`(差分同期)
+インデックス: `location`(GiST、半径検索)、`left(geohash, 6)`(マス目単位の配信)、`updated_at`(差分同期)
 
 未実装・未決:
 

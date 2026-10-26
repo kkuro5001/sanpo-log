@@ -7,7 +7,7 @@ sanpo+(散歩中に寄り道先を提案し、歩いた軌跡を残すアプリ)
 | ディレクトリ | 内容 | 状態 |
 |---|---|---|
 | `app/` | Flutter アプリ(Riverpod / flutter_map / geolocator / drift) | 地図表示・周辺スポット表示、端末内 DB での周辺検索まで実装済み |
-| `backend/` | Go API サーバー + PostgreSQL / PostGIS(Docker) | DB とスキーマのみ。API は雛形 |
+| `backend/` | Go API サーバー + PostgreSQL / PostGIS(Docker) | `GET /cells/{geohash}/spots` を実装済み。アプリからはまだ呼んでいない |
 | `data/` | スポット収集スクリプト(Python、標準ライブラリのみ) | 調査用 |
 | `docs/` | 仕様書・設計判断・実験・開発ログ | 下記のルールで更新する |
 | `.github/workflows/` | CI/CD | 雛形のみ(中身は空) |
@@ -26,6 +26,8 @@ cd app && flutter run -d chrome          # この PC は Windows 版をビルド
 
 # サーバー(DB)
 cd backend && docker compose up -d
+cd backend && go run ./cmd/server        # この PC は 8080 が他で使われているため .env で ADDR=:8081
+cd backend && go test ./...              # DB を使うテストは TEST_DATABASE_URL を設定したときだけ動く
 python data/import_spots.py app/assets/spots/*.json | docker compose -f backend/compose.yaml exec -T db psql -U sanpo -d sanpo
 
 # スポットデータの取得とアセット化
