@@ -1,6 +1,6 @@
 # データモデル
 
-最終更新: 2026-10-26
+最終更新: 2026-11-05
 
 現時点で**確定しているのはアプリ内のスポットモデルだけ**。サーバー側の DB は未設計で、以下は検討メモを含む。
 
@@ -48,7 +48,7 @@ OSM の type + id をそのまま使う。全世界で一意であり、独自�
 
 ## 2. サーバー側 DB(一部実装済み)
 
-PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 0009](../adr/0009-self-host-postgresql-instead-of-supabase.md))。ローカル開発では `backend/compose.yaml` で起動し、スキーマは `backend/db/init/001_schema.sql`。
+PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 0009](../adr/0009-self-host-postgresql-instead-of-supabase.md))。**セルフホストした Supabase の PostgreSQL に移す予定**([ADR 0011](../adr/0011-self-host-supabase.md)、未実装)。軌跡・滞在の表もサーバーに置き、利用者本人の行だけを読み書きできるようにする([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))。ローカル開発では `backend/compose.yaml` で起動し、スキーマは `backend/db/init/001_schema.sql`。
 
 ### spots(実装済み)
 
@@ -91,8 +91,8 @@ drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。�
 |---|---|---|
 | `spots` | サーバーから取得したスポットのキャッシュ | ✅ |
 | `spot_cells` | 取得済みの geohash マス目と取得日時 | ✅ |
-| `tracks` / `track_points` | 軌跡。生の測位点と、ノイズ除去後の点を分けて持つか要検討 | ⬜ |
-| `visits` | 滞在として検出した区間 | ⬜ |
+| `tracks` / `track_points` | 軌跡。入手元(`google_timeline` / `app_gps`)を持つ。生の測位点と、ノイズ除去後の点を分けて持つか要検討([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md)) | ⬜ |
+| `visits` | 滞在した区間。Google タイムラインの滞在と、アプリで検出した滞在を同じ表に入れる | ⬜ |
 | `outbox` | 送信待ちキュー。冪等キーを持つ | ⬜ |
 
 ### spots(実装済み)

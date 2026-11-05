@@ -20,3 +20,20 @@
 - 軌跡の記録(features.md 2-1)を作り、振り返り画面に一日の軌跡を出す
 - 低い画面で提案一覧シートが崩れる問題を直す
 - 設定画面をどこから開くか決める
+
+## 2026-11-05(軌跡の計画)
+
+### やったこと
+- 軌跡の入手元と保存先を決めた。過去の分は Google マップのタイムラインから取り込み、端末(drift)を正として保存し、セルフホストした Supabase に同期する([ADR 0011](../adr/0011-self-host-supabase.md)、[ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))
+- ADR 0009(素の PostgreSQL)を廃止にし、0011 で置き換えた
+- features.md に 2-7(タイムラインの取り込み)と 3-8(軌跡の同期)を追加した
+- ログインは Supabase Auth のメールアドレス + パスワードにした([ADR 0013](../adr/0013-email-password-login-with-supabase-auth.md))。求めるのは同期を使うときだけで、ログインしなくても端末だけで使える(features 4-1・4-5)
+
+### わかったこと・ハマったこと
+- Google マップのタイムラインには公式の API がない。2024 年からデータは端末に保存されるようになり、手に入るのは利用者が端末から書き出す JSON だけ
+- 書き出しの形式は公式に説明されておらず、これまでにも変わってきた(`Records.json` → 月ごとの Semantic Location History → `semanticSegments`)。形式ごとの変換処理を挟み、Google の形式を DB に持ち込まないことにした
+- ADR 0009 で Supabase を見送った理由のうち、「停止する」「費用がかかる」はクラウド版の事情で、セルフホストなら当てはまらない。「認証を使わない」は、軌跡をサーバーに置くことにしたので当てはまらなくなった
+
+### 次にやること
+- Android でタイムラインを書き出し、形式を調べて docs/experiments/ に記録する
+- 端末側の表(tracks / track_points / visits)と取り込み処理、振り返り画面を作る
