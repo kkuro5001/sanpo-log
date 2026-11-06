@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Google マップのタイムラインなど、個人の位置情報(コミットしない)
+data/private/
