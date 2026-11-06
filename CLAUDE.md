@@ -24,6 +24,7 @@ cd app && flutter test
 cd app && dart run build_runner build   # drift のテーブル定義を変えたとき
 cd app && flutter run -d chrome          # この PC は Windows 版をビルドできないため Web で確認する
 cd app && flutter run -d chrome --web-port=8787 --dart-define=SANPO_API_BASE_URL=http://localhost:8081   # API から取得
+cd app && flutter run -d <Android 端末の ID>   # バックグラウンドでの測位は Web で確かめられないため Android 実機で確認する(flutter devices で ID を調べる)
 
 # サーバー(DB)
 cd backend && docker compose up -d

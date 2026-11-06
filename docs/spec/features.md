@@ -31,13 +31,13 @@
 
 | # | 機能 | 優先度 | 状態 | 備考 |
 |---|---|---|---|---|
-| 2-1 | バックグラウンドでの軌跡記録 | Must | ⬜ | iOS は `UIBackgroundModes` の追加が必要 |
+| 2-1 | バックグラウンドでの軌跡記録 | Must | ⬜ | 軌跡の本筋([ADR 0014](../adr/0014-record-walks-with-in-app-gps.md))。散歩中だけ記録する。Android はフォアグラウンドサービス、iOS は `UIBackgroundModes` の追加が必要。Android の実機で確かめる |
 | 2-2 | GPS ノイズの除去 | Must | ⬜ | 精度・速度による除外 + Douglas-Peucker |
 | 2-3 | 滞在の自動検出 | Should | ⬜ | 一定範囲に一定時間 |
 | 2-4 | 一日の軌跡を時間グラデーションで表示 | Should | ⬜ | |
 | 2-5 | 立ち寄った場所を番号と時刻つきで表示 | Should | ⬜ | |
 | 2-6 | 歩いたエリアの「制覇率」 | Could | ⬜ | |
-| 2-7 | Google マップのタイムラインの取り込み | Should | 🟨 | Android で書き出した JSON を読み込む。元のファイルは残さず、変換して保存する([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))。形式の調査は済み([experiments/google-timeline-format.md](../experiments/google-timeline-format.md))。取り込み処理は未実装 |
+| 2-7 | Google マップのタイムラインの取り込み | Could | 🟨 | Android で書き出した JSON を読み込む。元のファイルは残さず、変換して保存する([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))。形式の調査は済み([experiments/google-timeline-format.md](../experiments/google-timeline-format.md))。点が粗く道筋は描けないため、寄った場所と移動の出発・到着に絞り、後回しにする([ADR 0014](../adr/0014-record-walks-with-in-app-gps.md))。取り込み処理は未実装 |
 
 ## 3. 通信
 
