@@ -1,6 +1,6 @@
 # 機能一覧と優先度
 
-最終更新: 2026-11-05
+最終更新: 2026-11-06
 
 優先度は MoSCoW で表す。
 
@@ -37,7 +37,7 @@
 | 2-4 | 一日の軌跡を時間グラデーションで表示 | Should | ⬜ | |
 | 2-5 | 立ち寄った場所を番号と時刻つきで表示 | Should | ⬜ | |
 | 2-6 | 歩いたエリアの「制覇率」 | Could | ⬜ | |
-| 2-7 | Google マップのタイムラインの取り込み | Should | ⬜ | Android で書き出した JSON を読み込む。元のファイルは残さず、変換して保存する([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md)) |
+| 2-7 | Google マップのタイムラインの取り込み | Should | 🟨 | Android で書き出した JSON を読み込む。元のファイルは残さず、変換して保存する([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))。形式の調査は済み([experiments/google-timeline-format.md](../experiments/google-timeline-format.md))。取り込み処理は未実装 |
 
 ## 3. 通信
 
