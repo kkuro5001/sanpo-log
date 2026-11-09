@@ -41,6 +41,7 @@ dependencies:
   drift: ^2.35.3
   drift_flutter: ^0.3.1
   http: ^1.6.0
+  flutter_foreground_task: ^11.0.3
 dev_dependencies:
   flutter_test:
     sdk: flutter

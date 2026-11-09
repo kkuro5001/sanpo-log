@@ -180,4 +180,30 @@ void main() {
       isEmpty,
     );
   });
+
+  test('終えた軌跡をもう一度終えても、最初の終了日時を残す', () async {
+    final id = await repository.startTrack(
+      source: TrackSource.appGps,
+      startedAt: _t0,
+    );
+    await repository.finishTrack(id, _t0.add(const Duration(minutes: 10)));
+    await repository.finishTrack(id, _t0.add(const Duration(minutes: 11)));
+
+    final track = await repository.fetchTrack(id);
+    expect(track!.endedAt, _t0.add(const Duration(minutes: 10)));
+  });
+
+  test('軌跡を 1 件読み、点の数を数える', () async {
+    final id = await repository.startTrack(
+      source: TrackSource.appGps,
+      startedAt: _t0,
+    );
+    await repository.addPoint(id, _point(0, 34.1));
+    await repository.addPoint(id, _point(5, 34.2));
+
+    expect((await repository.fetchTrack(id))!.startedAt, _t0);
+    expect(await repository.fetchTrack('ない'), isNull);
+    expect(await repository.countPoints(id), 2);
+    expect(await repository.countPoints('ない'), 0);
+  });
 }
