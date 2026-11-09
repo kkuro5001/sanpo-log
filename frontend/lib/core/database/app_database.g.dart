@@ -1569,6 +1569,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'track_points_track_time',
     'CREATE INDEX track_points_track_time ON track_points (track_id, recorded_at)',
   );
+  late final Index trackPointsTime = Index(
+    'track_points_time',
+    'CREATE INDEX track_points_time ON track_points (recorded_at)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1581,6 +1585,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     spotsLatLon,
     spotsGeohash,
     trackPointsTrackTime,
+    trackPointsTime,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([

@@ -1,15 +1,22 @@
-/// 振り返り画面。歩いた軌跡を見返すための画面。
+/// 振り返り画面。歩いた軌跡を、日付と時間の範囲を選んで地図で見返す(features.md 2-4・2-8)。
 ///
-/// 端末内 DB に保存した散歩の記録(features.md 2-1)を、新しい順に一覧で出す(features.md 2-8)。
-/// 1 件ごとに、日付・開始〜終了の時刻・歩いた時間・距離・点の数を出す。記録中のものは「記録中」と出す。
-/// 一覧から選んで軌跡を地図に描く処理(2-4)はまだない。
+/// 上から、日付の切り替え(前の日・次の日・カレンダー)、時間の範囲のスライダー、軌跡の地図、
+/// 範囲内のまとめ(距離・時間・点の数)、その日の散歩の一覧を並べる。一覧の散歩をタップすると、
+/// 時間の範囲がその散歩の開始〜終了に合わせて切り替わる。
 ///
-/// 画面下のタブ(AppShell)から開く。データは history_providers.dart の trackSummariesProvider。
+/// 軌跡は散歩 1 回(軌跡の ID)ではなく時刻の範囲で引く(ADR 0017)。将来、一日単位で
+/// 自動で記録するようになっても、この画面はそのまま使える。
+/// 点は測位したまま線でつないでいる。ノイズ除去(2-2)と時間のグラデーション(2-4 の残り)はまだない。
+///
+/// 画面下のタブ(AppShell)から開く。データは history_providers.dart。
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
 
+import '../spots/survey_area.dart';
 import '../tracks/track.dart';
 import 'history_providers.dart';
 
@@ -24,13 +31,15 @@ class HistoryScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('振り返り')),
       body: switch (summaries) {
         AsyncValue(:final value?) when value.isEmpty => const _Empty(),
-        AsyncValue(:final value?) => RefreshIndicator(
-          onRefresh: () => ref.refresh(trackSummariesProvider.future),
-          child: ListView.separated(
-            itemCount: value.length,
-            separatorBuilder: (_, _) => const Divider(height: 1),
-            itemBuilder: (_, i) => _TrackTile(summary: value[i]),
-          ),
+        AsyncValue(hasValue: true) => const Column(
+          children: [
+            _DayBar(),
+            _RangeBar(),
+            Expanded(flex: 3, child: _TrackMap()),
+            _RangeSummary(),
+            Divider(height: 1),
+            Expanded(flex: 2, child: _DayTrackList()),
+          ],
         ),
         AsyncError(:final error) => Center(
           child: Padding(
@@ -44,11 +53,300 @@ class HistoryScreen extends ConsumerWidget {
   }
 }
 
+/// 日付の切り替え。「‹ 11月9日(月) ›」。日付をタップするとカレンダーで選べる。
+class _DayBar extends ConsumerWidget {
+  const _DayBar();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final day = ref.watch(displayedDayProvider);
+    final today = dayOf(DateTime.now());
+    final notifier = ref.read(selectedDayProvider.notifier);
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: '前の日',
+            icon: const Icon(Icons.chevron_left),
+            onPressed: () =>
+                notifier.select(DateTime(day.year, day.month, day.day - 1)),
+          ),
+          Expanded(
+            child: TextButton.icon(
+              icon: const Icon(Icons.calendar_today, size: 18),
+              label: Text(
+                formatDate(day),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              onPressed: () async {
+                final picked = await showDatePicker(
+                  context: context,
+                  initialDate: day,
+                  firstDate: DateTime(2020),
+                  lastDate: today,
+                );
+                if (picked != null) notifier.select(picked);
+              },
+            ),
+          ),
+          IconButton(
+            tooltip: '次の日',
+            icon: const Icon(Icons.chevron_right),
+            onPressed: day.isBefore(today)
+                ? () => notifier.select(
+                    DateTime(day.year, day.month, day.day + 1),
+                  )
+                : null,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 時間の範囲。ドラッグ中は表示だけを変え、指を離したときに軌跡を読み直す
+/// (動かすたびに DB を読むと重いため)。
+class _RangeBar extends ConsumerStatefulWidget {
+  const _RangeBar();
+
+  @override
+  ConsumerState<_RangeBar> createState() => _RangeBarState();
+}
+
+class _RangeBarState extends ConsumerState<_RangeBar> {
+  /// ドラッグ中の値。ドラッグしていないときは null。
+  RangeValues? _dragging;
+
+  @override
+  Widget build(BuildContext context) {
+    final range = ref.watch(selectedTimeRangeProvider);
+    final values =
+        _dragging ??
+        RangeValues(range.startMinute.toDouble(), range.endMinute.toDouble());
+    final isWholeDay = range == wholeDay && _dragging == null;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Text(
+                '${formatMinute(values.start.round())}〜'
+                '${formatMinute(values.end.round())}',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const Spacer(),
+              if (!isWholeDay)
+                TextButton(
+                  onPressed: () => ref
+                      .read(selectedTimeRangeProvider.notifier)
+                      .select(wholeDay),
+                  child: const Text('一日全体'),
+                ),
+            ],
+          ),
+          RangeSlider(
+            values: values,
+            min: 0,
+            max: minutesPerDay.toDouble(),
+            // 15 分刻み
+            divisions: minutesPerDay ~/ 15,
+            onChanged: (v) {
+              if (v.end - v.start >= 15) setState(() => _dragging = v);
+            },
+            onChangeEnd: (v) {
+              setState(() => _dragging = null);
+              ref.read(selectedTimeRangeProvider.notifier).select((
+                startMinute: v.start.round(),
+                endMinute: v.end.round(),
+              ));
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 選んだ範囲の軌跡の地図。散歩ごとに線を分け、範囲の最初の点に「始」、最後の点に「終」を出す。
+/// 選び直すたびに、軌跡が収まるように地図を動かす。
+class _TrackMap extends ConsumerWidget {
+  const _TrackMap();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final segments = ref.watch(rangePointsProvider).value ?? const [];
+    final day = ref.watch(displayedDayProvider);
+    final range = ref.watch(selectedTimeRangeProvider);
+    final lines = [
+      for (final s in segments) [for (final p in s) p.position],
+    ];
+    final all = lines.expand((l) => l).toList();
+    final color = Theme.of(context).colorScheme.primary;
+
+    return Stack(
+      children: [
+        FlutterMap(
+          // 選び直したら地図を作り直し、initialCameraFit で軌跡に合わせる
+          key: ValueKey((day, range, all.length)),
+          options: MapOptions(
+            initialCenter: ref.watch(selectedAreaProvider).center,
+            initialZoom: 14,
+            initialCameraFit: all.isEmpty
+                ? null
+                : CameraFit.coordinates(
+                    coordinates: all,
+                    padding: const EdgeInsets.all(40),
+                    maxZoom: 17,
+                  ),
+            minZoom: 5,
+            maxZoom: 18,
+          ),
+          children: [
+            TileLayer(
+              urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+              // OSM のタイル利用規約で識別可能な UA が必須
+              userAgentPackageName: 'dev.sanpoplus.app',
+            ),
+            PolylineLayer(
+              polylines: [
+                for (final l in lines)
+                  if (l.length >= 2)
+                    Polyline(
+                      points: l,
+                      strokeWidth: 5,
+                      color: color,
+                      borderStrokeWidth: 2,
+                      borderColor: Colors.white,
+                    ),
+              ],
+            ),
+            MarkerLayer(
+              markers: [
+                if (all.isNotEmpty) _endpoint(all.first, '始', Colors.green),
+                if (all.length >= 2) _endpoint(all.last, '終', Colors.red),
+              ],
+            ),
+            const RichAttributionWidget(
+              attributions: [
+                TextSourceAttribution('OpenStreetMap contributors'),
+              ],
+            ),
+          ],
+        ),
+        if (all.isEmpty)
+          Center(
+            child: Material(
+              elevation: 2,
+              borderRadius: BorderRadius.circular(8),
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                child: Text('この時間の記録はありません'),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  static Marker _endpoint(LatLng point, String label, Color color) => Marker(
+    point: point,
+    width: 28,
+    height: 28,
+    child: Container(
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: color,
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.white, width: 2),
+        boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3)],
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 12,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ),
+  );
+}
+
+/// 選んだ範囲のまとめ。距離は散歩ごとに点をつないだ長さの合計、時間は散歩ごとの
+/// 最初の点から最後の点までの合計(散歩と散歩の間の時間は含めない)。
+class _RangeSummary extends ConsumerWidget {
+  const _RangeSummary();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final segments = ref.watch(rangePointsProvider).value ?? const [];
+    final points = segments.fold(0, (n, s) => n + s.length);
+    final distance = segments.fold(
+      0.0,
+      (d, s) => d + pathLengthMeters([for (final p in s) p.position]),
+    );
+    final duration = segments.fold(
+      Duration.zero,
+      (d, s) =>
+          s.isEmpty ? d : d + s.last.recordedAt.difference(s.first.recordedAt),
+    );
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      child: Row(
+        children: [
+          const Icon(Icons.directions_walk, size: 20),
+          const SizedBox(width: 8),
+          Text(
+            points == 0
+                ? 'この範囲 0 点'
+                : 'この範囲 ${formatDistance(distance)} ・ '
+                      '${formatDuration(duration)} ・ $points 点',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 表示する日の散歩の一覧。タップすると時間の範囲をその散歩に合わせる。
+class _DayTrackList extends ConsumerWidget {
+  const _DayTrackList();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tracks = ref.watch(dayTracksProvider);
+    final day = ref.watch(displayedDayProvider);
+
+    if (tracks.isEmpty) {
+      return const Center(child: Text('この日の記録はありません'));
+    }
+    return RefreshIndicator(
+      onRefresh: () => ref.refresh(trackSummariesProvider.future),
+      child: ListView.separated(
+        itemCount: tracks.length,
+        separatorBuilder: (_, _) => const Divider(height: 1),
+        itemBuilder: (_, i) => _TrackTile(
+          summary: tracks[i],
+          onTap: () => ref
+              .read(selectedTimeRangeProvider.notifier)
+              .selectTrack(tracks[i].track, day),
+        ),
+      ),
+    );
+  }
+}
+
 /// 散歩 1 回分の行。
 class _TrackTile extends StatelessWidget {
-  const _TrackTile({required this.summary});
+  const _TrackTile({required this.summary, required this.onTap});
 
   final TrackSummary summary;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -62,6 +360,7 @@ class _TrackTile extends StatelessWidget {
         : '${formatTime(track.startedAt)}〜${formatTime(track.endedAt!)}';
 
     return ListTile(
+      onTap: onTap,
       leading: CircleAvatar(
         backgroundColor: recording
             ? theme.colorScheme.errorContainer
@@ -73,7 +372,7 @@ class _TrackTile extends StatelessWidget {
               : theme.colorScheme.onPrimaryContainer,
         ),
       ),
-      title: Text('${formatDate(track.startedAt)} $time'),
+      title: Text(time),
       subtitle: Text(
         [
           if (recording) '記録中' else formatDuration(duration),
@@ -81,6 +380,7 @@ class _TrackTile extends StatelessWidget {
           '${summary.pointCount} 点',
         ].join(' ・ '),
       ),
+      trailing: const Icon(Icons.map_outlined),
     );
   }
 }
@@ -107,7 +407,7 @@ class _Empty extends StatelessWidget {
             Text('まだ記録がありません', style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
             Text(
-              '地図の画面の「記録を始める」で散歩を記録すると、\nここに一覧で出ます。',
+              '地図の画面の「記録を始める」で散歩を記録すると、\nここで日付と時間を選んで見返せます。',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
@@ -133,6 +433,10 @@ String formatTime(DateTime t) {
   final l = t.toLocal();
   return '${l.hour}:${l.minute.toString().padLeft(2, '0')}';
 }
+
+/// 0 時からの分を「9:05」の形にする。1440 は「24:00」。
+String formatMinute(int minute) =>
+    '${minute ~/ 60}:${(minute % 60).toString().padLeft(2, '0')}';
 
 /// 「42分」「1時間5分」の形。1 分未満は「1分未満」。
 String formatDuration(Duration d) {

@@ -87,6 +87,8 @@ class Tracks extends Table {
 /// 軌跡の点。測位したままの値を持つ(ノイズ除去は読むときに行う)。
 @DataClassName('TrackPointRow')
 @TableIndex(name: 'track_points_track_time', columns: {#trackId, #recordedAt})
+// 振り返りで、日付と時間の範囲から点を探すため(軌跡をまたいで時刻だけで引く)
+@TableIndex(name: 'track_points_time', columns: {#recordedAt})
 class TrackPoints extends Table {
   IntColumn get id => integer().autoIncrement()();
 
@@ -125,7 +127,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -148,6 +150,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(tracks);
         await m.createTable(trackPoints);
         await m.createIndex(trackPointsTrackTime);
+      }
+      if (from < 4) {
+        // v4: 時刻だけで点を探す索引を追加。v3 から上げるときだけ作る
+        // (v2 以前から上げるときは、上の createTable で表と一緒に作られている)。
+        if (from == 3) await m.createIndex(trackPointsTime);
       }
     },
   );

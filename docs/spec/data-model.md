@@ -85,7 +85,7 @@ API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)がマス目
 
 ## 3. 端末側 DB(一部実装済み)
 
-drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。スポットはマス目単位で取得し、周辺検索は端末内で行う([ADR 0008](../adr/0008-search-spots-on-device-by-geohash-cells.md))。定義は `frontend/lib/core/database/app_database.dart`。現在のスキーマバージョンは 3。外部キー制約は接続ごとに `PRAGMA foreign_keys = ON` で有効にしている。
+drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。スポットはマス目単位で取得し、周辺検索は端末内で行う([ADR 0008](../adr/0008-search-spots-on-device-by-geohash-cells.md))。定義は `frontend/lib/core/database/app_database.dart`。現在のスキーマバージョンは 4。外部キー制約は接続ごとに `PRAGMA foreign_keys = ON` で有効にしている。
 
 | テーブル | 役割 | 状態 |
 |---|---|---|
@@ -145,7 +145,7 @@ drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。�
 | `altitude` | REAL NULL | 高度(m)。端末が精度を返さないときは NULL |
 | `speed` | REAL NULL | 速度(m/s)。端末が精度を返さないときは NULL |
 
-インデックス: `(track_id, recorded_at)`(軌跡ごとに時刻順で読む)
+インデックス: `(track_id, recorded_at)`(軌跡ごとに時刻順で読む)、`recorded_at`(振り返りで、日付と時間の範囲から軌跡をまたいで点を探す。v4 で追加、[ADR 0017](../adr/0017-select-history-by-day-and-time-range.md))
 
 ### スポットキャッシュの鮮度と容量(未対応)
 
