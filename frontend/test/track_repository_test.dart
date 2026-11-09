@@ -148,4 +148,36 @@ void main() {
     expect(current.distanceMeters, 0);
     expect(current.duration, isNull);
   });
+
+  test('時刻の範囲で点を取り出し、軌跡ごとに分ける', () async {
+    final a = await repository.startTrack(
+      source: TrackSource.appGps,
+      startedAt: _t0,
+    );
+    await repository.addPoint(a, _point(0, 34.10)); // 10:00:00
+    await repository.addPoint(a, _point(600, 34.11)); // 10:10:00
+    final b = await repository.startTrack(
+      source: TrackSource.appGps,
+      startedAt: _t0.add(const Duration(minutes: 30)),
+    );
+    await repository.addPoint(b, _point(1800, 34.20)); // 10:30:00
+    await repository.addPoint(b, _point(3600, 34.21)); // 11:00:00
+
+    // 10:05 以上 11:00 未満
+    final got = await repository.fetchPointsBetween(
+      _t0.add(const Duration(minutes: 5)),
+      _t0.add(const Duration(hours: 1)),
+    );
+    expect(got.keys, [a, b]);
+    expect([for (final p in got[a]!) p.position.latitude], [34.11]);
+    expect([for (final p in got[b]!) p.position.latitude], [34.20]);
+
+    expect(
+      await repository.fetchPointsBetween(
+        _t0.add(const Duration(hours: 2)),
+        _t0.add(const Duration(hours: 3)),
+      ),
+      isEmpty,
+    );
+  });
 }

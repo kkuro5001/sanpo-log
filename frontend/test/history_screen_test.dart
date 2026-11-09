@@ -1,8 +1,10 @@
-// 振り返り画面(HistoryScreen)の一覧のテスト。
+// 振り返り画面(HistoryScreen)のテスト。
 //
-// 記録がないときの案内と、記録した散歩が日付・時刻・時間・距離・点の数つきで新しい順に並ぶこと、
-// 記録中のものが「記録中」と出ることを確かめる。一覧のデータ(trackSummariesProvider)は
-// 差し替えるため、DB は使わない。
+// 記録がないときの案内、最後に記録した日を最初に出すこと、日付の切り替えでその日の散歩だけが
+// 並ぶこと、散歩をタップすると時間の範囲がその散歩に合うこと、選んだ範囲の軌跡が線と
+// 「始」「終」の印で描かれることを確かめる。散歩のまとめ(trackSummariesProvider)と範囲の点
+// (rangePointsProvider)は差し替えるため、DB は使わない。地図タイルは読み込みに失敗するが、
+// 判定には影響しない。
 //
 //   flutter test test/history_screen_test.dart
 
@@ -10,13 +12,56 @@ import 'package:app/features/history/history_providers.dart';
 import 'package:app/features/history/history_screen.dart';
 import 'package:app/features/tracks/track.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
 
-Widget _app(List<TrackSummary> summaries) => ProviderScope(
-  overrides: [trackSummariesProvider.overrideWith((ref) async => summaries)],
+/// 11月8日(日) 9:05〜10:10 の散歩。
+final _sunday = TrackSummary(
+  track: Track(
+    id: 'a',
+    source: TrackSource.appGps,
+    startedAt: DateTime(2026, 11, 8, 9, 5),
+    endedAt: DateTime(2026, 11, 8, 10, 10, 20),
+  ),
+  pointCount: 412,
+  distanceMeters: 4321,
+);
+
+/// 11月9日(月) 18:30〜 記録中の散歩。
+final _mondayRecording = TrackSummary(
+  track: Track(
+    id: 'b',
+    source: TrackSource.appGps,
+    startedAt: DateTime(2026, 11, 9, 18, 30),
+  ),
+  pointCount: 12,
+  distanceMeters: 340,
+);
+
+TrackPoint _point(int minute, double lat) => TrackPoint(
+  recordedAt: DateTime(2026, 11, 9, 18, minute),
+  position: LatLng(lat, 135.4694),
+  accuracy: 8,
+);
+
+Widget _app(
+  List<TrackSummary> summaries, {
+  List<List<TrackPoint>> segments = const [],
+}) => ProviderScope(
+  overrides: [
+    trackSummariesProvider.overrideWith((ref) async => summaries),
+    rangePointsProvider.overrideWith((ref) async => segments),
+  ],
   child: const MaterialApp(home: HistoryScreen()),
 );
+
+void _phoneSize(WidgetTester tester) {
+  tester.view.physicalSize = const Size(420, 1000);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
 
 void main() {
   testWidgets('記録がないときは案内を出す', (tester) async {
@@ -26,46 +71,86 @@ void main() {
     expect(find.text('まだ記録がありません'), findsOneWidget);
   });
 
-  testWidgets('記録した散歩を、時刻・時間・距離・点の数つきで並べる', (tester) async {
-    await tester.pumpWidget(
-      _app([
-        TrackSummary(
-          track: Track(
-            id: 'b',
-            source: TrackSource.appGps,
-            startedAt: DateTime(2026, 11, 9, 18, 30),
-          ),
-          pointCount: 12,
-          distanceMeters: 340,
-        ),
-        TrackSummary(
-          track: Track(
-            id: 'a',
-            source: TrackSource.appGps,
-            startedAt: DateTime(2026, 11, 8, 9, 5),
-            endedAt: DateTime(2026, 11, 8, 10, 10),
-          ),
-          pointCount: 412,
-          distanceMeters: 4321,
-        ),
-      ]),
-    );
+  testWidgets('最後に記録した日を出し、日付を切り替えるとその日の散歩だけを並べる', (tester) async {
+    _phoneSize(tester);
+    // 新しい順(fetchSummaries と同じ)
+    await tester.pumpWidget(_app([_mondayRecording, _sunday]));
     await tester.pump();
 
-    expect(find.text('まだ記録がありません'), findsNothing);
-    // 記録中(終えていない)もの
-    expect(find.text('11月9日(月) 18:30〜'), findsOneWidget);
+    expect(find.text('11月9日(月)'), findsOneWidget);
+    expect(find.text('18:30〜'), findsOneWidget);
     expect(find.text('記録中 ・ 340m ・ 12 点'), findsOneWidget);
-    // 終えたもの
-    expect(find.text('11月8日(日) 9:05〜10:10'), findsOneWidget);
+    expect(find.text('9:05〜10:10'), findsNothing);
+
+    await tester.tap(find.byTooltip('前の日'));
+    await tester.pump();
+
+    expect(find.text('11月8日(日)'), findsOneWidget);
+    expect(find.text('9:05〜10:10'), findsOneWidget);
     expect(find.text('1時間5分 ・ 4.3km ・ 412 点'), findsOneWidget);
+    expect(find.text('18:30〜'), findsNothing);
   });
 
-  test('時間・距離の表示の形', () {
+  testWidgets('散歩をタップすると、時間の範囲をその散歩の開始〜終了にする', (tester) async {
+    _phoneSize(tester);
+    await tester.pumpWidget(_app([_sunday]));
+    await tester.pump();
+
+    // 最初は一日全体
+    expect(find.text('0:00〜24:00'), findsOneWidget);
+
+    await tester.tap(find.text('9:05〜10:10'));
+    await tester.pump();
+
+    // 終了は分を切り上げる(10:10:20 → 10:11)
+    expect(find.text('9:05〜10:11'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(TextButton, '一日全体'));
+    await tester.pump();
+    expect(find.text('0:00〜24:00'), findsOneWidget);
+  });
+
+  testWidgets('選んだ範囲の軌跡を線で描き、始点と終点に印を付ける', (tester) async {
+    _phoneSize(tester);
+    await tester.pumpWidget(
+      _app(
+        [_mondayRecording],
+        segments: [
+          [_point(30, 34.7810), _point(35, 34.7820), _point(40, 34.7830)],
+        ],
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    final polylines = tester
+        .widgetList<PolylineLayer>(find.byType(PolylineLayer))
+        .expand((l) => l.polylines);
+    expect(polylines, hasLength(1));
+    expect(polylines.single.points, hasLength(3));
+    expect(find.text('始'), findsOneWidget);
+    expect(find.text('終'), findsOneWidget);
+    expect(find.text('この範囲 222m ・ 10分 ・ 3 点'), findsOneWidget);
+    expect(find.text('この時間の記録はありません'), findsNothing);
+  });
+
+  testWidgets('範囲に点がなければ、その旨を出す', (tester) async {
+    _phoneSize(tester);
+    await tester.pumpWidget(_app([_mondayRecording]));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('この時間の記録はありません'), findsOneWidget);
+  });
+
+  test('時間・距離・時刻の表示の形', () {
     expect(formatDuration(const Duration(seconds: 30)), '1分未満');
     expect(formatDuration(const Duration(minutes: 42)), '42分');
     expect(formatDuration(const Duration(hours: 2)), '2時間0分');
     expect(formatDistance(999.4), '999m');
     expect(formatDistance(1250), '1.3km');
+    expect(formatMinute(0), '0:00');
+    expect(formatMinute(545), '9:05');
+    expect(formatMinute(1440), '24:00');
   });
 }

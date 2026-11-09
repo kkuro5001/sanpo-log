@@ -41,6 +41,15 @@ abstract class TrackRepository {
 
   /// 軌跡ごとのまとめ(点の数・距離)。新しい順。振り返りの一覧に使う。
   Future<List<TrackSummary>> fetchSummaries();
+
+  /// [from] 以上 [to] 未満に測位した点を、軌跡ごとに分けて返す。軌跡は古い順、点は測位した順。
+  ///
+  /// 振り返りで、日付と時間の範囲から軌跡を描くために使う。散歩 1 回(軌跡の ID)ではなく
+  /// 時刻で引くので、記録の始め方(ボタンか一日単位の自動か)が変わってもそのまま使える。
+  Future<Map<String, List<TrackPoint>>> fetchPointsBetween(
+    DateTime from,
+    DateTime to,
+  );
 }
 
 class LocalTrackRepository implements TrackRepository {
@@ -135,17 +144,41 @@ class LocalTrackRepository implements TrackRepository {
                 (p) => OrderingTerm.asc(p.id),
               ]))
             .get();
-    return [
-      for (final r in rows)
-        TrackPoint(
-          recordedAt: r.recordedAt,
-          position: LatLng(r.lat, r.lon),
-          accuracy: r.accuracy,
-          altitude: r.altitude,
-          speed: r.speed,
-        ),
-    ];
+    return rows.map(_toPoint).toList(growable: false);
   }
+
+  @override
+  Future<Map<String, List<TrackPoint>>> fetchPointsBetween(
+    DateTime from,
+    DateTime to,
+  ) async {
+    final rows =
+        await (_db.select(_db.trackPoints)
+              ..where(
+                (p) =>
+                    p.recordedAt.isBiggerOrEqualValue(from) &
+                    p.recordedAt.isSmallerThanValue(to),
+              )
+              ..orderBy([
+                (p) => OrderingTerm.asc(p.recordedAt),
+                (p) => OrderingTerm.asc(p.id),
+              ]))
+            .get();
+    // 時刻順に読んでいるので、Map の順番(最初の点が早い軌跡から)も古い順になる
+    final byTrack = <String, List<TrackPoint>>{};
+    for (final r in rows) {
+      (byTrack[r.trackId] ??= []).add(_toPoint(r));
+    }
+    return byTrack;
+  }
+
+  static TrackPoint _toPoint(TrackPointRow r) => TrackPoint(
+    recordedAt: r.recordedAt,
+    position: LatLng(r.lat, r.lon),
+    accuracy: r.accuracy,
+    altitude: r.altitude,
+    speed: r.speed,
+  );
 
   @override
   Future<List<TrackSummary>> fetchSummaries() async {
