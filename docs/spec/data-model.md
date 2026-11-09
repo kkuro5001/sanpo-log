@@ -1,6 +1,6 @@
 # データモデル
 
-最終更新: 2026-11-05
+最終更新: 2026-11-09
 
 現時点で**確定しているのはアプリ内のスポットモデルだけ**。サーバー側の DB は未設計で、以下は検討メモを含む。
 
@@ -8,7 +8,7 @@
 
 ## 1. スポット(確定・実装済み)
 
-調査で実際に取得できたデータをもとに決めた。アプリ内の表現は `app/lib/features/spots/spot.dart`。
+調査で実際に取得できたデータをもとに決めた。アプリ内の表現は `frontend/lib/features/spots/spot.dart`。
 
 | 項目 | 型 | 必須 | 内容 |
 |---|---|---|---|
@@ -48,7 +48,7 @@ OSM の type + id をそのまま使う。全世界で一意であり、独自�
 
 ## 2. サーバー側 DB(一部実装済み)
 
-PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 0009](../adr/0009-self-host-postgresql-instead-of-supabase.md))。**セルフホストした Supabase の PostgreSQL に移す予定**([ADR 0011](../adr/0011-self-host-supabase.md)、未実装)。軌跡・滞在の表もサーバーに置き、利用者本人の行だけを読み書きできるようにする([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))。ローカル開発では `backend/compose.yaml` で起動し、スキーマは `backend/db/init/001_schema.sql`。
+PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 0009](../adr/0009-self-host-postgresql-instead-of-supabase.md))。**セルフホストした Supabase の PostgreSQL に移す予定**([ADR 0011](../adr/0011-self-host-supabase.md)、未実装)。軌跡・滞在の表もサーバーに置き、利用者本人の行だけを読み書きできるようにする([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))。ローカル開発ではリポジトリ直下の `compose.yaml` で API・Web 版と一緒に起動し([ADR 0016](../adr/0016-run-dev-stack-with-docker-compose.md))、スキーマは `backend/db/init/001_schema.sql`。
 
 ### spots(実装済み)
 
@@ -85,13 +85,13 @@ API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)がマス目
 
 ## 3. 端末側 DB(一部実装済み)
 
-drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。スポットはマス目単位で取得し、周辺検索は端末内で行う([ADR 0008](../adr/0008-search-spots-on-device-by-geohash-cells.md))。定義は `app/lib/core/database/app_database.dart`。現在のスキーマバージョンは 2。
+drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。スポットはマス目単位で取得し、周辺検索は端末内で行う([ADR 0008](../adr/0008-search-spots-on-device-by-geohash-cells.md))。定義は `frontend/lib/core/database/app_database.dart`。現在のスキーマバージョンは 3。外部キー制約は接続ごとに `PRAGMA foreign_keys = ON` で有効にしている。
 
 | テーブル | 役割 | 状態 |
 |---|---|---|
 | `spots` | サーバーから取得したスポットのキャッシュ | ✅ |
 | `spot_cells` | 取得済みの geohash マス目と取得日時 | ✅ |
-| `tracks` / `track_points` | 軌跡。入手元(`google_timeline` / `app_gps`)を持つ。生の測位点と、ノイズ除去後の点を分けて持つか要検討([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md)) | ⬜ |
+| `tracks` / `track_points` | 軌跡。入手元(`googleTimeline` / `appGps`)を持つ。点は測位したままを保存し、ノイズ除去は読むときに行う([ADR 0015](../adr/0015-save-raw-gps-points-on-manual-start.md)) | ✅(アプリの GPS 記録のみ) |
 | `visits` | 滞在した区間。Google タイムラインの滞在と、アプリで検出した滞在を同じ表に入れる | ⬜ |
 | `outbox` | 送信待ちキュー。冪等キーを持つ | ⬜ |
 
@@ -119,6 +119,33 @@ drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。�
 | `fetched_at` | DATETIME | 取得日時 |
 
 ここにあるマス目はサーバーに問い合わせない。取得に失敗したマス目は記録しないため、次の機会に取り直される。
+
+### tracks(実装済み)
+
+散歩 1 回分の記録。モデルは `frontend/lib/features/tracks/track.dart`、読み書きは `frontend/lib/features/tracks/track_repository.dart`。**端末にしかない記録なので、スキーマを変えるときも作り直さず中身を残す。**
+
+| 列 | 型 | 内容 |
+|---|---|---|
+| `id` | TEXT 主キー | 端末で作る 128 ビットの乱数(16 進数 32 文字)。サーバーへ同期するときの冪等キーにする |
+| `source` | TEXT | 入手元。enum の name(`appGps` / `googleTimeline`) |
+| `started_at` | DATETIME | 記録を始めた日時 |
+| `ended_at` | DATETIME NULL | 記録を終えた日時。記録中は NULL。記録中にアプリが落ちたものは、次に記録を始めるときに最後の点の時刻(点がなければ開始日時)で埋める |
+
+### track_points(実装済み)
+
+軌跡の点。測位したままの値で、保存後に書き換えない。
+
+| 列 | 型 | 内容 |
+|---|---|---|
+| `id` | INTEGER 主キー | 自動採番 |
+| `track_id` | TEXT | `tracks.id`。軌跡を消すと点も消える(`ON DELETE CASCADE`) |
+| `recorded_at` | DATETIME | 端末が測位した日時 |
+| `lat` / `lon` | REAL | 座標 |
+| `accuracy` | REAL | 水平方向の精度(m) |
+| `altitude` | REAL NULL | 高度(m)。端末が精度を返さないときは NULL |
+| `speed` | REAL NULL | 速度(m/s)。端末が精度を返さないときは NULL |
+
+インデックス: `(track_id, recorded_at)`(軌跡ごとに時刻順で読む)
 
 ### スポットキャッシュの鮮度と容量(未対応)
 

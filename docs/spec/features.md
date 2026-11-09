@@ -1,6 +1,6 @@
 # 機能一覧と優先度
 
-最終更新: 2026-11-06
+最終更新: 2026-11-09
 
 優先度は MoSCoW で表す。
 
@@ -21,7 +21,7 @@
 | 1-2 | スポットの詳細表示 | Must | ✅ | カテゴリ・距離・OSM 補助タグ |
 | 1-3 | 提案半径の調整 | Should | ✅ | 100m〜2000m |
 | 1-4 | カテゴリによる絞り込み | Should | ✅ | 調査目的の暫定 UI |
-| 1-5 | サーバーからのスポット取得 | Must | ✅ | API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)から `ApiSpotSource`(`app/lib/features/spots/spot_sync.dart`)で取得。`--dart-define=SANPO_API_BASE_URL` を指定しないときは同梱アセットから取り込む |
+| 1-5 | サーバーからのスポット取得 | Must | ✅ | API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)から `ApiSpotSource`(`frontend/lib/features/spots/spot_sync.dart`)で取得。`--dart-define=SANPO_API_BASE_URL` を指定しないときは同梱アセットから取り込む |
 | 1-6 | 進行方向の少し先にあるスポットを優先 | Must | ⬜ | [logic.md](logic.md) 参照 |
 | 1-7 | スポットに近づいたら通知 | Should | ⬜ | ポケットに入れたまま使えること |
 | 1-8 | 「定番寄り〜穴場寄り」の調整 | Should | ⬜ | 知名度スコアが前提。[ADR 0007](../adr/0007-spot-category-definition.md) の課題を参照 |
@@ -31,7 +31,7 @@
 
 | # | 機能 | 優先度 | 状態 | 備考 |
 |---|---|---|---|---|
-| 2-1 | バックグラウンドでの軌跡記録 | Must | ⬜ | 軌跡の本筋([ADR 0014](../adr/0014-record-walks-with-in-app-gps.md))。散歩中だけ記録する。Android はフォアグラウンドサービス、iOS は `UIBackgroundModes` の追加が必要。Android の実機で確かめる |
+| 2-1 | バックグラウンドでの軌跡記録 | Must | 🟨 | 軌跡の本筋([ADR 0014](../adr/0014-record-walks-with-in-app-gps.md))。地図画面のボタンで始め・終え、測位した点をそのまま端末内 DB に保存する([ADR 0015](../adr/0015-save-raw-gps-points-on-manual-start.md)、`frontend/lib/features/tracks/`)。Android はフォアグラウンドサービス、iOS は `UIBackgroundModes` を設定済み。**Android 実機での確認が未了**。保存した軌跡を地図に描く処理は 2-4 |
 | 2-2 | GPS ノイズの除去 | Must | ⬜ | 精度・速度による除外 + Douglas-Peucker |
 | 2-3 | 滞在の自動検出 | Should | ⬜ | 一定範囲に一定時間 |
 | 2-4 | 一日の軌跡を時間グラデーションで表示 | Should | ⬜ | |

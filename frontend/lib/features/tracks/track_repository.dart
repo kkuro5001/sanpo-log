@@ -1,0 +1,153 @@
+/// 軌跡の保存先。端末内 DB(drift)の `tracks` / `track_points` を読み書きする。
+///
+/// 記録の流れは [TrackRepository.startTrack] → [TrackRepository.addPoint](測位のたび)
+/// → [TrackRepository.finishTrack]。点は 1 件ずつすぐに書き込むので、途中でアプリが
+/// 落ちても、それまでの点は残る。終えられなかった記録は [TrackRepository.closeUnfinished] で閉じる。
+///
+/// 画面・記録処理(track_recorder.dart)からはインターフェース越しに使う。
+library;
+
+import 'dart:math';
+
+import 'package:drift/drift.dart';
+import 'package:latlong2/latlong.dart';
+
+import '../../core/database/app_database.dart';
+import 'track.dart';
+
+abstract class TrackRepository {
+  /// 新しい軌跡を作り、その ID を返す。
+  Future<String> startTrack({
+    required TrackSource source,
+    required DateTime startedAt,
+  });
+
+  /// 軌跡 [trackId] に点を 1 件足す。
+  Future<void> addPoint(String trackId, TrackPoint point);
+
+  /// 軌跡 [trackId] を [endedAt] で終える。
+  Future<void> finishTrack(String trackId, DateTime endedAt);
+
+  /// 終えられていない軌跡(アプリが記録中に落ちたもの)を閉じ、閉じた件数を返す。
+  ///
+  /// 終了日時は最後の点の測位日時にする。点が 1 件もなければ開始日時にする。
+  Future<int> closeUnfinished();
+
+  /// 軌跡の一覧。新しい順。
+  Future<List<Track>> fetchTracks();
+
+  /// 軌跡 [trackId] の点。測位した順。
+  Future<List<TrackPoint>> fetchPoints(String trackId);
+}
+
+class LocalTrackRepository implements TrackRepository {
+  LocalTrackRepository(this._db, {Random? random})
+    : _random = random ?? Random.secure();
+
+  final AppDatabase _db;
+  final Random _random;
+
+  @override
+  Future<String> startTrack({
+    required TrackSource source,
+    required DateTime startedAt,
+  }) async {
+    final id = _newId();
+    await _db
+        .into(_db.tracks)
+        .insert(
+          TracksCompanion.insert(id: id, source: source, startedAt: startedAt),
+        );
+    return id;
+  }
+
+  @override
+  Future<void> addPoint(String trackId, TrackPoint point) async {
+    await _db
+        .into(_db.trackPoints)
+        .insert(
+          TrackPointsCompanion.insert(
+            trackId: trackId,
+            recordedAt: point.recordedAt,
+            lat: point.position.latitude,
+            lon: point.position.longitude,
+            accuracy: point.accuracy,
+            altitude: Value(point.altitude),
+            speed: Value(point.speed),
+          ),
+        );
+  }
+
+  @override
+  Future<void> finishTrack(String trackId, DateTime endedAt) async {
+    await (_db.update(_db.tracks)..where((t) => t.id.equals(trackId))).write(
+      TracksCompanion(endedAt: Value(endedAt)),
+    );
+  }
+
+  @override
+  Future<int> closeUnfinished() {
+    return _db.transaction(() async {
+      final open = await (_db.select(
+        _db.tracks,
+      )..where((t) => t.endedAt.isNull())).get();
+
+      for (final track in open) {
+        final lastAt = _db.trackPoints.recordedAt.max();
+        final last =
+            await (_db.selectOnly(_db.trackPoints)
+                  ..addColumns([lastAt])
+                  ..where(_db.trackPoints.trackId.equals(track.id)))
+                .map((row) => row.read(lastAt))
+                .getSingle();
+        await finishTrack(track.id, last ?? track.startedAt);
+      }
+      return open.length;
+    });
+  }
+
+  @override
+  Future<List<Track>> fetchTracks() async {
+    final rows = await (_db.select(
+      _db.tracks,
+    )..orderBy([(t) => OrderingTerm.desc(t.startedAt)])).get();
+    return [
+      for (final r in rows)
+        Track(
+          id: r.id,
+          source: r.source,
+          startedAt: r.startedAt,
+          endedAt: r.endedAt,
+        ),
+    ];
+  }
+
+  @override
+  Future<List<TrackPoint>> fetchPoints(String trackId) async {
+    final rows =
+        await (_db.select(_db.trackPoints)
+              ..where((p) => p.trackId.equals(trackId))
+              ..orderBy([
+                (p) => OrderingTerm.asc(p.recordedAt),
+                (p) => OrderingTerm.asc(p.id),
+              ]))
+            .get();
+    return [
+      for (final r in rows)
+        TrackPoint(
+          recordedAt: r.recordedAt,
+          position: LatLng(r.lat, r.lon),
+          accuracy: r.accuracy,
+          altitude: r.altitude,
+          speed: r.speed,
+        ),
+    ];
+  }
+
+  /// 128 ビットの乱数を 16 進数にした ID。
+  /// 端末をまたいでも重ならないことだけが要件なので、UUID の形式にはしていない。
+  String _newId() => [
+    for (var i = 0; i < 16; i++)
+      _random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+  ].join();
+}

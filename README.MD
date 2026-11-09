@@ -200,7 +200,7 @@ Raspberry Pi をアクセスポイントにし、tc netem で遅延・パケッ�
 
 ```
 sanpo-plus/
-├── app/          # Flutter アプリ
+├── frontend/     # Flutter アプリ(Web 版の Dockerfile を含む)
 ├── backend/      # Go API サーバー
 │   ├── cmd/server/
 │   └── internal/
@@ -208,7 +208,8 @@ sanpo-plus/
 │       ├── service/
 │       ├── repository/
 │       └── cache/
-├── data/         # スポット収集スクリプト
+├── data/         # スポット収集・DB 投入のスクリプト(Python。アプリの実行時には使わない)
+├── compose.yaml  # ローカル開発用(DB・API・Web 版をまとめて起動)
 ├── api/          # OpenAPI 仕様書
 ├── deploy/       # 自宅サーバー用の Docker Compose・cloudflared の設定
 ├── experiments/  # 回線劣化実験の設定と計測スクリプト
@@ -255,41 +256,41 @@ docs/
 
 ローカルでの開発には、cloudflared と Tailscale は不要です。
 
-### 1. 環境変数の設定
+### 1. まとめて起動する(Docker)
+DB・API サーバー・Web 版を Docker Compose でまとめて起動します。PC に Flutter や Go がなくても動きます。
+
 ```bash
-cp backend/.env.example backend/.env
-# DB の接続情報などを記入(ローカル開発ならそのままで動く)
-# 別の PostgreSQL が 5432 番を使っている場合は POSTGRES_PORT を変える
+cp .env.example .env                         # 初回だけ。ポートが既に使われていれば変える
+docker compose up -d --build                 # DB・API・Web 版を起動(コードを変えたあとも同じ)
+docker compose --profile seed run --rm seed  # スポットを DB に投入(初回・アセット更新時。何度流してもよい)
 ```
 
-### 2. バックエンドの起動(ローカル開発)
-```bash
-cd backend
-docker compose up -d           # PostgreSQL + PostGIS を起動(初回はスキーマも作成される)
-go run ./cmd/server            # API サーバーの起動(既定は :8080。.env の ADDR で変更)
-```
+- Web 版: http://localhost:8787(`.env` の `WEB_PORT`)
+- API: http://localhost:8081(`.env` の `API_PORT`)。`GET /healthz` で DB との接続を確かめられる
+- 停止は `docker compose down`。DB の中身はボリュームに残る
+
+Web 版はビルドしたものを nginx で配るため、ホットリロードはできません。コードを変えたら `docker compose up -d --build web` でビルドし直します。
 
 ローカル開発では Tunnel を使わず、HTTP/1.1 で接続します。
 
-### 3. スポットデータの投入
+### 2. PC で直接動かす(ホットリロード・テスト・実機)
 ```bash
-# リポジトリのルートで実行。同じスポットは上書きされるので何度流してもよい
-python data/import_spots.py app/assets/spots/*.json   | docker compose -f backend/compose.yaml exec -T db psql -U sanpo -d sanpo
-```
+docker compose up -d db                      # DB だけ Docker で起動
 
-### 4. アプリの起動
-```bash
-cd app
+cp backend/.env.example backend/.env         # 初回だけ。POSTGRES_* はリポジトリ直下の .env と揃える
+cd backend && go run ./cmd/server            # API(.env の ADDR。Docker の api と同時に動かすならポートを変える)
+
+cd frontend
 flutter pub get
 # API から取得する場合。指定しなければ同梱アセットのスポットを使う
-flutter run --dart-define=SANPO_API_BASE_URL=http://localhost:8080
+flutter run --dart-define=SANPO_API_BASE_URL=http://localhost:8081
 ```
 
-Web 版(`flutter run -d chrome --web-port=8787`)で API を呼ぶときは、`backend/.env` の `CORS_ALLOWED_ORIGINS` にそのオリジン(`http://localhost:8787`)を書く。
+Web 版(`flutter run -d chrome --web-port=8788`)で PC の API を呼ぶときは、`backend/.env` の `CORS_ALLOWED_ORIGINS` にそのオリジン(`http://localhost:8788`)を書く。
 
 ※ バックグラウンドでの位置取得や通知の動作確認、HTTP/3 の動作確認には実機が必要です。
 
-### 5. 自宅サーバーでの公開運用
+### 3. 自宅サーバーでの公開運用
 ```bash
 cd deploy
 # cloudflared のトークンなどを .env に記入

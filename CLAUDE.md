@@ -6,35 +6,41 @@ sanpo+(散歩中に寄り道先を提案し、歩いた軌跡を残すアプリ)
 
 | ディレクトリ | 内容 | 状態 |
 |---|---|---|
-| `app/` | Flutter アプリ(Riverpod / flutter_map / geolocator / drift) | 地図表示・周辺スポット表示、端末内 DB での周辺検索まで実装済み |
+| `frontend/` | Flutter アプリ(Riverpod / flutter_map / geolocator / drift)。`Dockerfile` で Web 版をビルドして nginx で配る | 地図表示・周辺スポット表示、端末内 DB での周辺検索、散歩の軌跡の保存まで実装済み |
 | `backend/` | Go API サーバー + PostgreSQL / PostGIS(Docker) | `GET /cells/{geohash}/spots` を実装済み。アプリから呼んでいる |
-| `data/` | スポット収集スクリプト(Python、標準ライブラリのみ) | 調査用 |
+| `data/` | スポット収集・DB 投入・タイムライン調査のスクリプト(Python、標準ライブラリのみ)。アプリやサーバーの実行時には使わない | 調査用。`import_spots.py` は Docker の seed からも使う |
+| `compose.yaml` | DB・API・Web 版をまとめて起動する Docker Compose([ADR 0016](docs/adr/0016-run-dev-stack-with-docker-compose.md))。設定は直下の `.env`(`.env.example` を写す) | |
 | `docs/` | 仕様書・設計判断・実験・開発ログ | 下記のルールで更新する |
 | `.github/workflows/` | CI/CD | 雛形のみ(中身は空) |
 
-アプリのコードは `app/lib/features/<機能名>/` に機能単位で置き、機能をまたぐもの(DB、geohash など)は `app/lib/core/` に置く。スポットは端末内 DB(drift)から読む。DB への取り込み元は API(`--dart-define=SANPO_API_BASE_URL` 指定時)か、指定がなければ `app/assets/spots/*.json`(調査用アセット)。
+アプリのコードは `frontend/lib/features/<機能名>/` に機能単位で置き、機能をまたぐもの(DB、geohash など)は `frontend/lib/core/` に置く。スポットは端末内 DB(drift)から読む。DB への取り込み元は API(`--dart-define=SANPO_API_BASE_URL` 指定時)か、指定がなければ `frontend/assets/spots/*.json`(調査用アセット)。
 
 ## よく使うコマンド
 
 ```bash
-# アプリ
-cd app && flutter pub get
-cd app && flutter analyze
-cd app && flutter test
-cd app && dart run build_runner build   # drift のテーブル定義を変えたとき
-cd app && flutter run -d chrome          # この PC は Windows 版をビルドできないため Web で確認する
-cd app && flutter run -d chrome --web-port=8787 --dart-define=SANPO_API_BASE_URL=http://localhost:8081   # API から取得
-cd app && flutter run -d <Android 端末の ID>   # バックグラウンドでの測位は Web で確かめられないため Android 実機で確認する(flutter devices で ID を調べる)
+# まとめて起動(Docker)。Web 版 http://localhost:8787 / API http://localhost:8081
+docker compose up -d --build                     # コードを変えたあとも同じコマンドでビルドし直す
+docker compose --profile seed run --rm seed      # スポットを DB に投入(初回・アセットを更新したとき)
+docker compose ps                                # 状態の確認
+docker compose logs -f api                       # ログ
+docker compose down                              # 停止(DB の中身は残る)
 
-# サーバー(DB)
-cd backend && docker compose up -d
-cd backend && go run ./cmd/server        # この PC は 8080 が他で使われているため .env で ADDR=:8081
+# アプリ(PC の Flutter で直接動かす。ホットリロードしたいとき・テスト・Android 実機)
+cd frontend && flutter pub get
+cd frontend && flutter analyze
+cd frontend && flutter test
+cd frontend && dart run build_runner build   # drift のテーブル定義を変えたとき
+cd frontend && flutter run -d chrome          # この PC は Windows 版をビルドできないため Web で確認する
+cd frontend && flutter run -d chrome --web-port=8788 --dart-define=SANPO_API_BASE_URL=http://localhost:8081   # API から取得(8787 は Docker の Web 版が使う)
+cd frontend && flutter run -d <Android 端末の ID>   # バックグラウンドでの測位は Web で確かめられないため Android 実機で確認する(flutter devices で ID を調べる)
+
+# サーバー(PC の Go で直接動かすとき。DB は docker compose up -d db で起動)
+cd backend && go run ./cmd/server        # backend/.env を読む。Docker の api と同時に動かすなら ADDR を 8081 以外にする
 cd backend && go test ./...              # DB を使うテストは TEST_DATABASE_URL を設定したときだけ動く
-python data/import_spots.py app/assets/spots/*.json | docker compose -f backend/compose.yaml exec -T db psql -U sanpo -d sanpo
 
 # スポットデータの取得とアセット化
 cd data && python overpass_probe.py --lat <緯度> --lon <経度> --radius 1000 --name <エリア名>
-cd data && python to_asset.py output/<エリア名>_r1000.json ../app/assets/spots/<エリア名>.json
+cd data && python to_asset.py output/<エリア名>_r1000.json ../frontend/assets/spots/<エリア名>.json
 
 # Google マップのタイムライン(書き出した JSON は data/private/ に置く。.gitignore で除外済み)
 cd data && python inspect_timeline.py private/Timeline.json   # 形式(キーの構造)を調べる。値は出さない
@@ -82,7 +88,7 @@ cd data && python -I timeline_stats.py private/Timeline.json  # 点の間隔・�
 
 - 冒頭の `最終更新: YYYY-MM-DD` を更新日に書き換える
 - 実装済み / 未実装を明記する(「確定」「検討メモ」を混ぜない)
-- 実装ファイルがあればパスを書く(例 `app/lib/features/spots/spot.dart`)
+- 実装ファイルがあればパスを書く(例 `frontend/lib/features/spots/spot.dart`)
 
 ### docs/adr/ の書き方
 
