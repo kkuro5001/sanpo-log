@@ -118,4 +118,34 @@ void main() {
 
     expect(await db.select(db.trackPoints).get(), isEmpty);
   });
+
+  test('軌跡ごとに点の数と、点をつないだ距離をまとめる', () async {
+    final walked = await repository.startTrack(
+      source: TrackSource.appGps,
+      startedAt: _t0,
+    );
+    // 緯度 0.001 度はおよそ 111m。3 点で約 222m
+    await repository.addPoint(walked, _point(0, 34.7810));
+    await repository.addPoint(walked, _point(60, 34.7820));
+    await repository.addPoint(walked, _point(120, 34.7830));
+    await repository.finishTrack(walked, _t0.add(const Duration(minutes: 2)));
+
+    final recording = await repository.startTrack(
+      source: TrackSource.appGps,
+      startedAt: _t0.add(const Duration(hours: 1)),
+    );
+
+    final summaries = await repository.fetchSummaries();
+    expect([for (final s in summaries) s.track.id], [recording, walked]);
+
+    final first = summaries.last;
+    expect(first.pointCount, 3);
+    expect(first.distanceMeters, closeTo(222, 2));
+    expect(first.duration, const Duration(minutes: 2));
+
+    final current = summaries.first;
+    expect(current.pointCount, 0);
+    expect(current.distanceMeters, 0);
+    expect(current.duration, isNull);
+  });
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,26 +25,69 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
   /// 測位を待ってから描画すると、室内では十数秒間なにも出ない画面になるため。
   static const _initialZoom = 15.0;
 
+  /// 設定画面から戻ってきたときに、権限・位置情報サービスを確かめ直す。
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _recheckAfterSettings);
+  }
+
   @override
   void dispose() {
+    _lifecycle.dispose();
     _mapController.dispose();
     super.dispose();
   }
 
+  /// 設定で直すしかない状態(設定で拒否・位置情報サービスがオフ)のときだけ確かめ直す。
+  /// 許可ダイアログで拒否されたときは対象にしない。Android では許可ダイアログを閉じたときにも
+  /// onResume が呼ばれるため、確かめ直すとダイアログが出続けてしまう。
+  void _recheckAfterSettings() {
+    final state = ref.read(currentLocationProvider).value;
+    if (state case LocationUnavailable(
+      problem: LocationProblem.deniedForever || LocationProblem.serviceDisabled,
+    )) {
+      ref.invalidate(currentLocationProvider);
+    }
+  }
+
+  /// 地図を [position] に動かす。
+  /// move() をビルド中に呼ぶとタイルレイヤーの更新が走らず地図が白いままになるため、
+  /// フレーム描画後に実行する。
+  void _moveTo(LatLng position) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _mapController.move(position, _initialZoom);
+    });
+  }
+
+  /// 「現在地へ」ボタン。現在地がわかっていればそこへ動かし、わからなければ
+  /// 権限の確認からやり直す(拒否されていれば、もう一度許可ダイアログが出る)。
+  void _goToCurrentLocation() {
+    final live = ref.read(livePositionProvider).value;
+    if (live != null) {
+      _moveTo(live);
+    } else {
+      ref.invalidate(currentLocationProvider);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    // 現在地の確定・エリアの切り替えに合わせて地図を動かす。
-    // どちらも mapCenterProvider に集約されているので、その変化だけを見ればよい。
-    // move() をビルド中に呼ぶとタイルレイヤーの更新が走らず地図が白いままになる。
-    // フレーム描画後に実行する。
-    ref.listen(mapCenterProvider, (_, next) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _mapController.move(next, _initialZoom);
-      });
+    // 現在地が取れたら、その場所に地図を動かす(調査エリアの外でも実際の現在地を出す)。
+    ref.listen(currentLocationProvider, (_, next) {
+      if (next.value case LocationAvailable(:final position)) _moveTo(position);
     });
+    // エリアを切り替えたら、スポットを探す中心(エリアの中心か、範囲内なら現在地)に動かす。
+    ref.listen(
+      selectedAreaProvider,
+      (_, _) => _moveTo(ref.read(mapCenterProvider)),
+    );
 
     final center = ref.watch(mapCenterProvider);
     final locationState = ref.watch(currentLocationProvider);
+    final livePosition = ref.watch(livePositionProvider).value;
     final nearby = ref.watch(nearbySpotsProvider);
     final radius = ref.watch(searchRadiusProvider);
     final spotsAsync = ref.watch(spotsInRadiusProvider);
@@ -91,7 +135,8 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
                         onTap: () => _showSpotDetail(n),
                       ),
                     ),
-                  _currentLocationMarker(center, locationState.value),
+                  if (livePosition != null)
+                    _currentLocationMarker(livePosition),
                 ],
               ),
               RichAttributionWidget(
@@ -106,11 +151,11 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const _AreaSelector(),
-                if (locationState.value case LocationUnavailable(:final reason))
-                  _TopBanner(message: reason),
+                if (locationState.value case final LocationUnavailable u)
+                  _LocationBanner(state: u),
                 if (ref.watch(isOutsideSurveyAreaProvider))
                   const _TopBanner(
-                    message: '現在地はこのエリアの調査範囲外です。エリアの中心を表示しています。',
+                    message: '現在地はこのエリアの調査範囲外です。スポットはエリアの中心の周りから探しています。',
                   ),
                 if (spotsAsync case AsyncError(:final error))
                   _TopBanner(message: 'スポットを読み込めませんでした: $error'),
@@ -126,7 +171,7 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
         children: [
           FloatingActionButton.small(
             heroTag: 'my_location',
-            onPressed: () => ref.invalidate(currentLocationProvider),
+            onPressed: _goToCurrentLocation,
             tooltip: '現在地へ',
             child: const Icon(Icons.my_location),
           ),
@@ -137,17 +182,17 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
     );
   }
 
-  Marker _currentLocationMarker(LatLng center, LocationState? state) {
-    final available = state is LocationAvailable;
+  /// 現在地のマーカー。歩くと livePositionProvider に合わせて動く。
+  /// 現在地がわからないときは出さない(使えない理由は上部の案内に出す)。
+  Marker _currentLocationMarker(LatLng position) {
     return Marker(
-      point: center,
+      point: position,
       width: 24,
       height: 24,
       child: DecoratedBox(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          // 現在地が未確定のときはフォールバック座標なので色で区別する
-          color: available ? Colors.blue : Colors.grey,
+          color: Colors.blue,
           border: Border.all(color: Colors.white, width: 3),
           boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4)],
         ),
@@ -524,10 +569,48 @@ class _SpotDetail extends StatelessWidget {
   }
 }
 
+/// 現在地を使えないときの案内。原因に合わせて、直すためのボタンを付ける。
+class _LocationBanner extends ConsumerWidget {
+  const _LocationBanner({required this.state});
+
+  final LocationUnavailable state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    void retry() => ref.invalidate(currentLocationProvider);
+
+    final (label, onPressed) = switch (state.problem) {
+      // もう一度、OS の許可ダイアログを出す
+      LocationProblem.denied => ('許可する', retry),
+      LocationProblem.failed => ('もう一度', retry),
+      // 許可ダイアログは出せないので、設定画面を開く(戻ってきたら確かめ直す)。
+      // ブラウザでは設定画面を開けないので、アドレスバーから許可してもらう。
+      LocationProblem.deniedForever || LocationProblem.serviceDisabled =>
+        kIsWeb
+            ? (null, null)
+            : ('設定を開く', () => openLocationSettingsFor(state.problem)),
+    };
+
+    final message = kIsWeb && state.problem == LocationProblem.deniedForever
+        ? '${state.reason}。アドレスバーの左のアイコンから位置情報を許可してください'
+        : state.reason;
+
+    return _TopBanner(
+      message: message,
+      actionLabel: label,
+      onAction: onPressed,
+    );
+  }
+}
+
 class _TopBanner extends StatelessWidget {
-  const _TopBanner({required this.message});
+  const _TopBanner({required this.message, this.actionLabel, this.onAction});
 
   final String message;
+
+  /// 案内の右に出すボタン。null なら出さない。
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -539,11 +622,19 @@ class _TopBanner extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Text(
-              message,
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onErrorContainer,
-              ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    message,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onErrorContainer,
+                    ),
+                  ),
+                ),
+                if (actionLabel case final label?)
+                  TextButton(onPressed: onAction, child: Text(label)),
+              ],
             ),
           ),
         ),
