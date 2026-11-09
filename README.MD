@@ -40,6 +40,17 @@ sanpo+ は、こうした課題を次の 3 つのアプローチで解決しま�
 
 ## 主な機能
 
+チェックは、実機で動作を確かめて完成としたものに付けます。機能ごとの細かい状態(未着手・着手中・完了)は [docs/spec/features.md](docs/spec/features.md) にあります。
+
+**現在の実装状況(2026-11-09)**
+
+| 機能 | 状況 |
+|---|---|
+| 周辺スポットの地図表示・詳細・半径調整・カテゴリ絞り込み | 実装済み(調査用の 3 エリアのデータで動作) |
+| サーバーからのスポット取得 | 実装済み(`GET /cells/{geohash}/spots`。スマホ内の DB に保存して表示) |
+| 散歩の軌跡の記録 | 着手中。ボタンで記録を始め・終え、測位した点をスマホ内に保存するところまで。Android 実機での確認と、振り返り画面への表示はこれから |
+| 進行方向の優先・近づいたら通知・ノイズ除去・振り返り表示・HTTP/3・プライバシー機能 | 未着手 |
+
 ### スポット提案
 - [ ] 現在地と進行方向から、徒歩圏内のスポットを提案
 - [ ] スポットに近づいたら通知(スマホはポケットに入れたままで OK)
@@ -165,6 +176,8 @@ OpenStreetMap、Foursquare Open Source Places、Wikipedia、自治体のオー�
 ### 回線劣化環境での比較
 Raspberry Pi をアクセスポイントにし、tc netem で遅延・パケットロスを再現した環境で計測しました。手順とスクリプトは [experiments/](experiments/) にあります。
 
+> 計測はまだ行っていません(`experiments/` も未作成)。以下は計測の計画と、結果を書き込む表です。
+
 計測の前提は次のとおりです。
 
 - 計測対象の区間は、スマホ〜Cloudflare エッジ間(tc netem で劣化させる区間)
@@ -198,22 +211,39 @@ Raspberry Pi をアクセスポイントにし、tc netem で遅延・パケッ�
 
 ## ディレクトリ構成
 
+「(未作成)」は、構想としては決まっているが、まだリポジトリにないものです。
+
 ```
 sanpo-plus/
-├── frontend/     # Flutter アプリ(Web 版の Dockerfile を含む)
-├── backend/      # Go API サーバー
-│   ├── cmd/server/
-│   └── internal/
-│       ├── handler/
-│       ├── service/
-│       ├── repository/
-│       └── cache/
-├── data/         # スポット収集・DB 投入のスクリプト(Python。アプリの実行時には使わない)
-├── compose.yaml  # ローカル開発用(DB・API・Web 版をまとめて起動)
-├── api/          # OpenAPI 仕様書
-├── deploy/       # 自宅サーバー用の Docker Compose・cloudflared の設定
-├── experiments/  # 回線劣化実験の設定と計測スクリプト
-└── docs/         # 仕様書・設計判断の記録(ADR)
+├── frontend/          # Flutter アプリ
+│   ├── lib/
+│   │   ├── core/      # 機能をまたぐもの(database: スマホ内 DB の定義、geo: geohash)
+│   │   └── features/  # 機能ごとのコード(home: 地図と提案、spots: スポット、tracks: 軌跡の記録、
+│   │                  #   history: 振り返り、location: 現在地、shell: 下部タブ)
+│   ├── assets/spots/  # 調査用のスポットデータ(梅田・豊中・千里中央)
+│   ├── test/
+│   ├── Dockerfile     # Web 版をビルドして nginx で配る
+│   └── nginx.conf
+├── backend/           # Go API サーバー
+│   ├── cmd/server/    # 起動処理
+│   ├── internal/
+│   │   ├── config/    # 環境変数の読み込み
+│   │   ├── handler/   # HTTP の受け口(スポット取得、CORS、ログ)
+│   │   ├── repository/# DB の読み書き
+│   │   ├── service/   # (未作成)
+│   │   └── cache/     # (未作成)Redis キャッシュ
+│   ├── db/init/       # DB の初期スキーマ(初回起動時に実行)
+│   ├── Dockerfile
+│   └── .env.example   # PC の Go で直接動かすときの設定
+├── data/              # スポット収集・アセット化・DB 投入・タイムライン調査のスクリプト
+│                      #   (Python。アプリやサーバーの実行時には使わない。Dockerfile は投入用)
+├── compose.yaml       # ローカル開発用(DB・API・Web 版をまとめて起動、スポットの投入)
+├── .env.example       # compose.yaml の設定(ポート・DB の接続情報)
+├── api/               # (未作成)OpenAPI 仕様書
+├── deploy/            # (未作成)自宅サーバー用の Docker Compose・cloudflared の設定
+├── experiments/       # (未作成)回線劣化実験の設定と計測スクリプト
+├── .github/workflows/ # CI/CD(雛形のみ。中身は空)
+└── docs/              # 仕様書・設計判断の記録(ADR)・実験・開発ログ
 ```
 
 ```
@@ -225,19 +255,22 @@ docs/
 │   ├── logic.md           # 提案・ノイズ除去・滞在判定などの考え方
 │   └── non-functional.md  # 応答時間・電池消費などの目標値
 ├── adr/                   # 設計判断の記録(なぜそうしたか)
-│   ├── 0001-use-flutter.md
-│   ├── 0002-use-go-for-backend.md
+│   ├── 0001-use-flutter.md                        # (未作成)
+│   ├── 0002-use-go-for-backend.md                 # (未作成)
 │   ├── 0003-offline-first.md
-│   ├── 0004-self-hosting-with-cloudflare-tunnel.md
+│   ├── 0004-self-hosting-with-cloudflare-tunnel.md  # (未作成)
 │   ├── 0005-terminate-http3-at-cloudflare.md
-│   └── ...
+│   ├── ...                                        # 0006〜0016(スポットの取得元・カテゴリ、端末内検索、
+│   │                                              #   サーバーの DB、下部タブ、軌跡の保存と同期、ログイン、
+│   │                                              #   GPS 記録、Docker での起動 など)
 ├── experiments/           # 実験レポート(どう確かめたか)
-│   └── network-degradation.md
+│   ├── google-timeline-format.md   # Google マップのタイムラインの形式の調査
+│   └── network-degradation.md      # (未作成)回線劣化環境での比較
 ├── user-test/             # ユーザーテストの記録
-│   └── round1.md
+│   └── round1.md          # (未作成)
 ├── dev-log/               # 週ごとの開発メモ
-│   └── week01.md
-└── privacy-policy.md      # プライバシーポリシー
+│   └── week04.md〜        # week04 から記録している
+└── privacy-policy.md      # (未作成)プライバシーポリシー
 ```
 
 ---
@@ -305,9 +338,11 @@ docker compose up -d
 
 | 期間 | 内容 | 状態 |
 |---|---|---|
-| 1 ヶ月目 | 環境構築、スポット収集、周辺検索 API、提案表示(MVP) | ⬜ |
-| 2 ヶ月目 | 軌跡記録、ノイズ除去、振り返り画面、オフラインファースト化 | ⬜ |
+| 1 ヶ月目 | 環境構築、スポット収集、周辺検索 API、提案表示(MVP) | 🟨 環境構築(Docker でまとめて起動)・スポット収集(調査用 3 エリア)・マス目単位の取得 API・提案表示まで。進行方向の優先は未着手 |
+| 2 ヶ月目 | 軌跡記録、ノイズ除去、振り返り画面、オフラインファースト化 | 🟨 軌跡を保存するところまで。スポットはスマホ内の DB から表示している |
 | 3 ヶ月目 | 先読み、Redis キャッシュ、HTTP/3、計測実験、仕上げ | ⬜ |
+
+状態は ⬜ 未着手 / 🟨 着手中 / ✅ 完了。週ごとの作業は [docs/dev-log/](docs/dev-log/) にあります。
 
 ---
 
