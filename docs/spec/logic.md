@@ -81,13 +81,25 @@ README の想定:
 
 ## 5-2. 軌跡の記録(実装済み、実機は未確認)
 
-[ADR 0015](../adr/0015-save-raw-gps-points-on-manual-start.md)。実装は `frontend/lib/features/tracks/track_recorder.dart`(記録の開始・終了)と `position_source.dart`(測位の設定)。
+[ADR 0015](../adr/0015-save-raw-gps-points-on-manual-start.md)・[ADR 0018](../adr/0018-keep-recording-after-app-closed-on-android.md)。実装は `frontend/lib/features/tracks/` の次のファイル。
+
+| ファイル | 役割 |
+|---|---|
+| `track_recorder.dart` | 記録の開始・終了と、画面に出す状態(記録中・点の数) |
+| `recording_service.dart` | 記録をどこで動かすかの切り替え。Android は裏の処理、iOS・Web はアプリの中(`InProcessRecordingService`) |
+| `background_recording.dart` | Android の記録用のフォアグラウンドサービスと、その中で動く裏の処理(`RecordingTaskHandler`) |
+| `recording_session.dart` | 測位を購読し、届いた点を順番どおりに保存する(どこで記録しても共通) |
+| `position_source.dart` | 測位の設定 |
 
 1. 地図画面の「記録を始める」で、位置情報の権限を確かめる。使えなければ理由を出して止める
-2. 前回終えられなかった軌跡を閉じてから、新しい軌跡を作る
-3. 測位のストリームを購読し、届いた点を順番どおりに 1 件ずつ DB に書く
-4. 「記録を終える」で購読をやめ、書き込みが終わってから終了日時を付ける
-5. 測位のエラーや書き込みの失敗があれば、それまでの点を残して記録を終え、理由を出す
+2. 裏で記録が続いていなければ、前回終えられなかった軌跡を閉じる。新しい軌跡を作る
+3. 記録を始める。Android は記録用のフォアグラウンドサービスを起動し(通知の権限も求める)、その中の裏の処理が測位と保存を行う。iOS・Web はアプリの中で行う
+4. 届いた点を順番どおりに 1 件ずつ DB に書き、点の数を画面(と Android の通知)に知らせる
+5. 「記録を終える」(アプリの画面か、Android の通知のボタン)で測位をやめ、書き込みが終わってから終了日時を付ける
+6. 測位のエラーや書き込みの失敗があれば、それまでの点を残して記録を終え、理由を出す
+7. アプリを開き直したとき、裏で記録が続いていれば「記録中」の表示に戻す。OS に裏の処理を作り直されたときは、続きから記録する
+
+Android では、アプリを閉じても(最近使ったアプリから消しても)・OS にアプリを終了させられても、5 まで記録が続く。iOS はアプリを閉じると止まる。
 
 | 設定 | 値(暫定) | 理由 |
 |---|---|---|

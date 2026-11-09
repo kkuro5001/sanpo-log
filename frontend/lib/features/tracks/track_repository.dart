@@ -25,8 +25,15 @@ abstract class TrackRepository {
   /// 軌跡 [trackId] に点を 1 件足す。
   Future<void> addPoint(String trackId, TrackPoint point);
 
-  /// 軌跡 [trackId] を [endedAt] で終える。
+  /// 軌跡 [trackId] を [endedAt] で終える。すでに終えていれば何もしない
+  /// (画面と記録用の裏の処理の両方から呼ばれても、最初の終了日時を残す)。
   Future<void> finishTrack(String trackId, DateTime endedAt);
+
+  /// 軌跡 [trackId]。なければ null。
+  Future<Track?> fetchTrack(String trackId);
+
+  /// 軌跡 [trackId] の点の数。
+  Future<int> countPoints(String trackId);
 
   /// 終えられていない軌跡(アプリが記録中に落ちたもの)を閉じ、閉じた件数を返す。
   ///
@@ -92,9 +99,9 @@ class LocalTrackRepository implements TrackRepository {
 
   @override
   Future<void> finishTrack(String trackId, DateTime endedAt) async {
-    await (_db.update(_db.tracks)..where((t) => t.id.equals(trackId))).write(
-      TracksCompanion(endedAt: Value(endedAt)),
-    );
+    await (_db.update(_db.tracks)
+          ..where((t) => t.id.equals(trackId) & t.endedAt.isNull()))
+        .write(TracksCompanion(endedAt: Value(endedAt)));
   }
 
   @override
@@ -116,6 +123,30 @@ class LocalTrackRepository implements TrackRepository {
       }
       return open.length;
     });
+  }
+
+  @override
+  Future<Track?> fetchTrack(String trackId) async {
+    final r = await (_db.select(
+      _db.tracks,
+    )..where((t) => t.id.equals(trackId))).getSingleOrNull();
+    if (r == null) return null;
+    return Track(
+      id: r.id,
+      source: r.source,
+      startedAt: r.startedAt,
+      endedAt: r.endedAt,
+    );
+  }
+
+  @override
+  Future<int> countPoints(String trackId) async {
+    final count = _db.trackPoints.id.count();
+    return (_db.selectOnly(_db.trackPoints)
+          ..addColumns([count])
+          ..where(_db.trackPoints.trackId.equals(trackId)))
+        .map((row) => row.read(count) ?? 0)
+        .getSingle();
   }
 
   @override

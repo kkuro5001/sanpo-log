@@ -153,3 +153,27 @@
 
 ### 次にやること
 - Linux・Windows・macOS の表示名(ウィンドウのタイトルなど)は `app` のまま。デスクトップ版を作るときに揃える
+
+## 2026-11-09(アプリを閉じても記録を続ける:段階 1)
+
+### やったこと
+- 「アプリが起動していないときも記録したい」という要望を、2 段階に分けた。段階 1 は「ボタンで始めた記録を、アプリを閉じても終えるまで続ける」、段階 2 は「一日中自動で記録」
+- 段階 1 を作った([ADR 0018](../adr/0018-keep-recording-after-app-closed-on-android.md))
+  - Android は flutter_foreground_task(11.0.3)のフォアグラウンドサービスの中の裏の処理で、測位と点の保存を行う(`frontend/lib/features/tracks/background_recording.dart`)
+  - 点を保存する処理を `recording_session.dart` に、どこで記録するかの切り替えを `recording_service.dart` に分けた。iOS・Web はこれまでどおりアプリの中で記録する
+  - アプリを開き直したら、裏で記録が続いていれば「記録中」の表示に戻す。通知に「記録を終える」ボタンを付けた
+  - DB を WAL モードにし、`busy_timeout` を設定した。`finishTrack` は終えていない軌跡だけを閉じるようにした
+  - マニフェストに記録用のサービス(`foregroundServiceType="location"`)を宣言し、`main()` で裏の処理との通信の口を開くようにした
+- テストを追加した(`test/recording_session_test.dart` 4 件、`test/track_recorder_background_test.dart` 6 件、`test/track_repository_test.dart` に 2 件)。全 59 件が通る
+- `flutter build web` と `flutter build apk --debug` が通ることを確かめた
+
+### わかったこと・ハマったこと
+- 今の作り(geolocator のフォアグラウンドサービス)でも、画面を消すだけなら記録は続く。止まるのは、アプリを閉じたとき・OS に終了させられたとき。点を保存する処理が画面の Flutter エンジンの中にあり、画面ごと消えるため
+- flutter_foreground_task の iOS 版は、強制終了で止まり、15 分ごとに約 30 秒しか動かない。位置の記録には使えないので、iOS はアプリの中の記録のままにした
+- drift の `shareAcrossIsolates` は、別の Flutter エンジン(裏の処理)の間では効かない。画面と裏の処理がそれぞれ DB に接続するので、WAL と `busy_timeout` で同時の書き込みに備えた
+- 記録処理を作った時点で DB に接続すると、地図の画面のウィジェットテストで「タイマーが残っている」エラーになった。アプリの中で記録する場合は、保存先を関数で受け取り、記録を始めたときに初めて作るようにした
+- パッケージを追加した直後の `flutter test` は、初回のコンパイルで 15 分かかった。2 回目は約 2 分
+
+### 次にやること
+- Android 実機で確かめる: 記録中にアプリを閉じても点が増え続けるか、通知の点の数と「記録を終える」ボタン、開き直したときの表示
+- 段階 2(一日中自動で記録)の方針を ADR で決める(「常に許可」、再起動後の自動開始、電池を抑える工夫、Google Play の申告)

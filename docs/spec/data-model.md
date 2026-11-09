@@ -85,7 +85,7 @@ API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)がマス目
 
 ## 3. 端末側 DB(一部実装済み)
 
-drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。スポットはマス目単位で取得し、周辺検索は端末内で行う([ADR 0008](../adr/0008-search-spots-on-device-by-geohash-cells.md))。定義は `frontend/lib/core/database/app_database.dart`。現在のスキーマバージョンは 4。外部キー制約は接続ごとに `PRAGMA foreign_keys = ON` で有効にしている。
+drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。スポットはマス目単位で取得し、周辺検索は端末内で行う([ADR 0008](../adr/0008-search-spots-on-device-by-geohash-cells.md))。定義は `frontend/lib/core/database/app_database.dart`。現在のスキーマバージョンは 4。外部キー制約は接続ごとに `PRAGMA foreign_keys = ON` で有効にしている。Android では画面と記録用の裏の処理が別々に接続して同時に書き込むため、WAL モード(`journal_mode = WAL`)にし、書き込みが重なったときは最大 5 秒待つ(`busy_timeout = 5000`)([ADR 0018](../adr/0018-keep-recording-after-app-closed-on-android.md))。
 
 | テーブル | 役割 | 状態 |
 |---|---|---|
@@ -129,7 +129,7 @@ drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。�
 | `id` | TEXT 主キー | 端末で作る 128 ビットの乱数(16 進数 32 文字)。サーバーへ同期するときの冪等キーにする |
 | `source` | TEXT | 入手元。enum の name(`appGps` / `googleTimeline`) |
 | `started_at` | DATETIME | 記録を始めた日時 |
-| `ended_at` | DATETIME NULL | 記録を終えた日時。記録中は NULL。記録中にアプリが落ちたものは、次に記録を始めるときに最後の点の時刻(点がなければ開始日時)で埋める |
+| `ended_at` | DATETIME NULL | 記録を終えた日時。記録中は NULL。一度付けたら書き換えない(画面と裏の処理の両方が終えようとしても、最初の日時を残す)。終えられなかったもの(裏の処理ごと止まったなど)は、次に記録を始めるときに最後の点の時刻(点がなければ開始日時)で埋める |
 
 ### track_points(実装済み)
 

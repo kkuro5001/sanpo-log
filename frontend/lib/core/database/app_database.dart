@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/spots/spot.dart';
@@ -131,9 +132,16 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-    // SQLite は既定で外部キー制約を見ないため、接続ごとに有効にする。
     beforeOpen: (details) async {
+      // SQLite は既定で外部キー制約を見ないため、接続ごとに有効にする。
       await customStatement('PRAGMA foreign_keys = ON');
+      if (!kIsWeb) {
+        // Android では、画面と記録用の裏の処理(background_recording.dart)が別々に
+        // この DB に接続して同時に書き込む。読み書きが互いを待たない WAL にし、
+        // 書き込みが重なったときはエラーにせず最大 5 秒待つ。
+        await customStatement('PRAGMA journal_mode = WAL');
+        await customStatement('PRAGMA busy_timeout = 5000');
+      }
     },
     onUpgrade: (m, from, to) async {
       if (from < 2) {

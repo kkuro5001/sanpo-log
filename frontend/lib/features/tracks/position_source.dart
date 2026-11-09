@@ -4,9 +4,9 @@
 /// テストでは偽物に差し替え、端末の GPS を使わずに記録の流れを確かめる。
 ///
 /// [GeolocatorPositionSource] が実機用の実装。画面を消してポケットに入れたままでも
-/// 測位を続けるため、Android はフォアグラウンドサービス(通知を出す)、iOS は
-/// バックグラウンドでの位置情報の更新を使う(ADR 0014)。測位の間隔・精度の決め方は
-/// ADR 0015。
+/// 測位を続けるため、iOS はバックグラウンドでの位置情報の更新を使う(ADR 0014)。
+/// Android は記録用のフォアグラウンドサービスの裏の処理で使う(background_recording.dart、
+/// ADR 0018)。測位の間隔・精度の決め方は ADR 0015。
 library;
 
 import 'package:flutter/foundation.dart';
@@ -26,7 +26,12 @@ abstract class PositionSource {
 }
 
 class GeolocatorPositionSource implements PositionSource {
-  const GeolocatorPositionSource();
+  const GeolocatorPositionSource({this.inForegroundService = false});
+
+  /// すでにフォアグラウンドサービスの中で動いているか(Android の記録用の裏の処理)。
+  /// そうでなければ、Android では geolocator 自身のフォアグラウンドサービス(通知つき)で
+  /// 画面を消しても測位を続ける。
+  final bool inForegroundService;
 
   /// これより動かないと次の点を出さない(m)。
   /// 立ち止まっている間に同じ場所の点が積み上がるのを抑える。
@@ -46,7 +51,7 @@ class GeolocatorPositionSource implements PositionSource {
     ).map(_toPoint);
   }
 
-  static LocationSettings _settings() {
+  LocationSettings _settings() {
     if (kIsWeb) {
       // Web はタブを開いている間しか測位できない。動作確認用。
       return const LocationSettings(
@@ -62,14 +67,17 @@ class GeolocatorPositionSource implements PositionSource {
           intervalDuration: androidInterval,
           // 通知を出してフォアグラウンドサービスにすると、画面を消しても測位が続く。
           // 記録を始めるのは画面を開いているときなので、「常に許可」の権限は要らない。
-          foregroundNotificationConfig: const ForegroundNotificationConfig(
-            notificationTitle: 'sanpo+ で散歩を記録しています',
-            notificationText: 'アプリを開いて「記録を終える」で止められます',
-            notificationChannelName: '散歩の記録',
-            // 画面を消している間に端末が眠り、点がまとめて届くのを防ぐ。
-            enableWakeLock: true,
-            setOngoing: true,
-          ),
+          // 記録用のサービスの中ではそちらが通知を出しているので、二重に出さない。
+          foregroundNotificationConfig: inForegroundService
+              ? null
+              : const ForegroundNotificationConfig(
+                  notificationTitle: 'sanpo+ で散歩を記録しています',
+                  notificationText: 'アプリを開いて「記録を終える」で止められます',
+                  notificationChannelName: '散歩の記録',
+                  // 画面を消している間に端末が眠り、点がまとめて届くのを防ぐ。
+                  enableWakeLock: true,
+                  setOngoing: true,
+                ),
         );
       case TargetPlatform.iOS:
         return AppleSettings(
