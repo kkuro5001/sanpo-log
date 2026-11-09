@@ -1,0 +1,8 @@
+# API サーバーのイメージに入れないもの。
+# .env はローカル開発用のパスワードを含むため、イメージに焼き込まない。
+.env
+.env.*
+!.env.example
+db/
+Dockerfile
+.dockerignore

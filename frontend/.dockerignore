@@ -1,0 +1,16 @@
+# Web 版のイメージのビルドに渡さないもの。
+# ビルドの成果物やキャッシュは PC の環境(Windows のパス)を含むため、コンテナ内で作り直す。
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+*.iml
+android/
+ios/
+linux/
+macos/
+windows/
+test/
+Dockerfile
+.dockerignore

@@ -5,7 +5,7 @@ Overpass の生データは 1 要素あたり数十個のタグを持ち、提�
 アプリが必要とする項目だけに絞り、採用基準(名前あり)を満たすものだけを出力する。
 
 使い方:
-    python to_asset.py output/toyonaka_r1000.json ../app/assets/spots/toyonaka.json
+    python to_asset.py output/toyonaka_r1000.json ../frontend/assets/spots/toyonaka.json
 """
 
 from __future__ import annotations

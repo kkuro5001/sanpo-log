@@ -4,9 +4,12 @@
 同じ ID のスポットは上書きする(何度流しても重複しない)。
 SQL を標準出力に出すだけなので、Python 側に DB ドライバは要らない。
 
-使い方(backend/ で DB を起動した状態で):
-    python data/import_spots.py app/assets/spots/*.json \\
-        | docker compose -f backend/compose.yaml exec -T db psql -U sanpo -d sanpo -v ON_ERROR_STOP=1
+使い方(リポジトリ直下で):
+    docker compose --profile seed run --rm seed   # Docker の中で実行する(compose.yaml の seed)
+
+    # PC の Python から流す場合(docker compose up -d db で DB を起動した状態で)
+    python data/import_spots.py frontend/assets/spots/*.json \\
+        | docker compose exec -T db psql -U sanpo -d sanpo -v ON_ERROR_STOP=1
 """
 
 from __future__ import annotations
