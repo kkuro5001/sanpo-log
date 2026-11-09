@@ -139,3 +139,17 @@
 - 実機で記録した点を見て、ノイズ除去(2-2)の閾値を決める
 - 線の色を時刻でグラデーションにする(2-4 の残り)
 - 一日中記録したときの点の多さへの対策(表示の間引き)
+
+## 2026-11-09(アプリの表示名)
+
+### やったこと
+- アプリの表示名を雛形の `app` から `sanpo+` にした
+  - Android: `frontend/android/app/src/main/AndroidManifest.xml` の `android:label`
+  - iOS: `frontend/ios/Runner/Info.plist` の `CFBundleDisplayName`(ホーム画面に出る名前)。`CFBundleName` は記号を避けて `sanpo`
+  - Web: `frontend/web/manifest.json` の `name` / `short_name`、`frontend/web/index.html` の `<title>` と `apple-mobile-web-app-title`
+
+### わかったこと・ハマったこと
+- 表示名はアプリ ID(`dev.sanpoplus.app`)とは別で、変えても端末の保存領域や記録には影響しない
+
+### 次にやること
+- Linux・Windows・macOS の表示名(ウィンドウのタイトルなど)は `app` のまま。デスクトップ版を作るときに揃える
