@@ -36,7 +36,8 @@ class GeolocatorPositionSource implements PositionSource {
   static const androidInterval = Duration(seconds: 5);
 
   @override
-  Future<String?> ensureAvailable() => checkLocationPermission();
+  Future<String?> ensureAvailable() async =>
+      (await checkLocationAccess())?.reason;
 
   @override
   Stream<TrackPoint> watch() {

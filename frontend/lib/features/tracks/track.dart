@@ -60,3 +60,37 @@ class TrackPoint {
   /// 速度(m/s)。取れない端末・ブラウザでは null。ノイズ除去で使う。
   final double? speed;
 }
+
+/// 振り返りの一覧に出す、散歩 1 回分のまとめ。
+class TrackSummary {
+  const TrackSummary({
+    required this.track,
+    required this.pointCount,
+    required this.distanceMeters,
+  });
+
+  final Track track;
+
+  /// 保存した点の数。
+  final int pointCount;
+
+  /// 点を順につないだ長さ(m)。ノイズ除去をしていないので、GPS のぶれの分だけ長めに出る。
+  final double distanceMeters;
+
+  /// 歩いた時間。記録中(まだ終えていない)ときは null。
+  Duration? get duration => switch (track.endedAt) {
+    final endedAt? => endedAt.difference(track.startedAt),
+    null => null,
+  };
+}
+
+const _distance = Distance();
+
+/// [points] を順につないだ長さ(m)。点が 2 つ未満なら 0。
+double pathLengthMeters(List<LatLng> points) {
+  var total = 0.0;
+  for (var i = 1; i < points.length; i++) {
+    total += _distance.as(LengthUnit.Meter, points[i - 1], points[i]);
+  }
+  return total;
+}

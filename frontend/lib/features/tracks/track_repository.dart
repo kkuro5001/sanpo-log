@@ -38,6 +38,9 @@ abstract class TrackRepository {
 
   /// 軌跡 [trackId] の点。測位した順。
   Future<List<TrackPoint>> fetchPoints(String trackId);
+
+  /// 軌跡ごとのまとめ(点の数・距離)。新しい順。振り返りの一覧に使う。
+  Future<List<TrackSummary>> fetchSummaries();
 }
 
 class LocalTrackRepository implements TrackRepository {
@@ -143,6 +146,23 @@ class LocalTrackRepository implements TrackRepository {
         ),
     ];
   }
+
+  @override
+  Future<List<TrackSummary>> fetchSummaries() async {
+    // 距離を出すには点が要るので、軌跡ごとに点を読む。散歩 1 回は数百点ほどで、
+    // 記録が増えて遅くなったら、終えたときに距離を tracks に保存する形に変える。
+    return [
+      for (final track in await fetchTracks())
+        _summarize(track, await fetchPoints(track.id)),
+    ];
+  }
+
+  static TrackSummary _summarize(Track track, List<TrackPoint> points) =>
+      TrackSummary(
+        track: track,
+        pointCount: points.length,
+        distanceMeters: pathLengthMeters([for (final p in points) p.position]),
+      );
 
   /// 128 ビットの乱数を 16 進数にした ID。
   /// 端末をまたいでも重ならないことだけが要件なので、UUID の形式にはしていない。

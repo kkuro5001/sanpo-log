@@ -1,10 +1,11 @@
 // アプリの外枠(AppShell)のタブ切り替えのテスト。
 //
 // 起動直後に地図タブが出ること、「振り返り」タブで振り返り画面に切り替わり、
-// 「地図」タブで戻れることを確かめる。検索結果と現在地は差し替えるため、DB や API・位置情報は使わない。
+// 「地図」タブで戻れることを確かめる。検索結果・現在地・記録の一覧は差し替えるため、DB や API・位置情報は使わない。
 //
 //   flutter test test/app_shell_test.dart
 
+import 'package:app/features/history/history_providers.dart';
 import 'package:app/features/location/location_providers.dart';
 import 'package:app/features/shell/app_shell.dart';
 import 'package:app/features/spots/spot_providers.dart';
@@ -26,6 +27,7 @@ void main() {
             (ref) async => const LocationAvailable(LatLng(34.7817, 135.4694)),
           ),
           spotsInRadiusProvider.overrideWith((ref) async => const []),
+          trackSummariesProvider.overrideWith((ref) async => const []),
         ],
         child: const MaterialApp(home: AppShell()),
       ),
