@@ -1,6 +1,6 @@
 # 機能一覧と優先度
 
-最終更新: 2026-11-09
+最終更新: 2026-11-10
 
 優先度は MoSCoW で表す。
 
@@ -31,7 +31,7 @@
 
 | # | 機能 | 優先度 | 状態 | 備考 |
 |---|---|---|---|---|
-| 2-1 | バックグラウンドでの軌跡記録 | Must | 🟨 | 軌跡の本筋([ADR 0014](../adr/0014-record-walks-with-in-app-gps.md))。地図画面のボタンで始め・終え、測位した点をそのまま端末内 DB に保存する([ADR 0015](../adr/0015-save-raw-gps-points-on-manual-start.md)、`frontend/lib/features/tracks/`)。Android は記録をフォアグラウンドサービスの裏の処理で動かすので、アプリを閉じても終えるまで続く。通知のボタンでも終えられる([ADR 0018](../adr/0018-keep-recording-after-app-closed-on-android.md))。iOS はアプリを閉じると止まる。**アプリを閉じたあとの記録は Android 実機で未確認**。一日中自動で記録する段階は未着手 |
+| 2-1 | バックグラウンドでの軌跡記録 | Must | 🟨 | 軌跡の本筋([ADR 0014](../adr/0014-record-walks-with-in-app-gps.md))。地図画面のボタンで始め・終え、測位した点をそのまま端末内 DB に保存する([ADR 0015](../adr/0015-save-raw-gps-points-on-manual-start.md)、`frontend/lib/features/tracks/`)。Android は記録をフォアグラウンドサービスの裏の処理で動かすので、アプリを閉じても終えるまで続く。通知のボタンでも終えられる([ADR 0018](../adr/0018-keep-recording-after-app-closed-on-android.md))。iOS はアプリを閉じると止まる。Android 実機で、アプリを閉じたあとも軌跡が保存されることを確かめた(2026-11-10)。一日中自動で記録する段階は未着手 |
 | 2-2 | GPS ノイズの除去 | Must | ⬜ | 精度・速度による除外 + Douglas-Peucker |
 | 2-3 | 滞在の自動検出 | Should | ⬜ | 一定範囲に一定時間 |
 | 2-4 | 一日の軌跡を時間グラデーションで表示 | Should | 🟨 | 日付と時間の範囲を選んで、その範囲の軌跡を地図に線で描くところまで実装([ADR 0017](../adr/0017-select-history-by-day-and-time-range.md)、`frontend/lib/features/history/`)。時間のグラデーションとノイズ除去はまだ |
