@@ -3,6 +3,7 @@
 /// 記録の流れは [TrackRepository.startTrack] → [TrackRepository.addPoint](測位のたび)
 /// → [TrackRepository.finishTrack]。点は 1 件ずつすぐに書き込むので、途中でアプリが
 /// 落ちても、それまでの点は残る。終えられなかった記録は [TrackRepository.closeUnfinished] で閉じる。
+/// 履歴の削除(features.md 4-3)は [TrackRepository.deleteTrack]。
 ///
 /// 画面・記録処理(track_recorder.dart)からはインターフェース越しに使う。
 library;
@@ -58,6 +59,13 @@ abstract class TrackRepository {
     DateTime from,
     DateTime to,
   );
+
+  /// 終えた軌跡 [trackId] を、点ごと消す。消したら true。
+  ///
+  /// 記録中(終了日時がない)の軌跡は消さずに false を返す。裏の記録処理が点を書き込み続けて
+  /// いるので、消すと書き込みが外部キー制約で失敗するため。DB の条件で判定するので、
+  /// 画面と裏の処理が同時に動いても記録中のものは消えない。
+  Future<bool> deleteTrack(String trackId);
 }
 
 class LocalTrackRepository implements TrackRepository {
@@ -103,6 +111,15 @@ class LocalTrackRepository implements TrackRepository {
     await (_db.update(_db.tracks)
           ..where((t) => t.id.equals(trackId) & t.endedAt.isNull()))
         .write(TracksCompanion(endedAt: Value(endedAt)));
+  }
+
+  @override
+  Future<bool> deleteTrack(String trackId) async {
+    // 点は外部キー(ON DELETE CASCADE)で一緒に消える
+    final deleted = await (_db.delete(
+      _db.tracks,
+    )..where((t) => t.id.equals(trackId) & t.endedAt.isNotNull())).go();
+    return deleted > 0;
   }
 
   @override

@@ -9,6 +9,7 @@
 /// 線はノイズを除いた点でつなぎ(2-2、track_cleaner.dart)、測位した時刻で色を変える
 /// (青 → 紫 → 橙、time_gradient.dart)。点の数は保存した点のまま数える。
 /// 滞在(一定の範囲に一定の時間とどまった場所、2-3、stay_detector.dart)を地図に番号で出す。
+/// 一覧の散歩は、右のメニューから確認のうえ削除できる(4-3)。記録中の散歩は削除できない。
 ///
 /// 画面下のタブ(AppShell)から開く。データは history_providers.dart。
 library;
@@ -420,18 +421,66 @@ class _DayTrackList extends ConsumerWidget {
           onTap: () => ref
               .read(selectedTimeRangeProvider.notifier)
               .selectTrack(tracks[i].track, day),
+          onDelete: tracks[i].track.isFinished
+              ? () => _confirmDelete(context, ref, tracks[i])
+              : null,
         ),
       ),
+    );
+  }
+
+  /// 確かめてから散歩を消す。端末にしかない記録なので、元に戻せないことを伝える。
+  static Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    TrackSummary summary,
+  ) async {
+    final track = summary.track;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('この散歩を削除しますか?'),
+        content: Text(
+          '${formatTime(track.startedAt)}〜${formatTime(track.endedAt!)} の記録'
+          '(${summary.pointCount} 点)をこの端末から消します。元に戻せません。',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('キャンセル'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.error,
+            ),
+            child: const Text('削除'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    final deleted = await ref.read(trackDeletionProvider)(track.id);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(deleted ? '散歩を削除しました' : '記録中の散歩は削除できません')),
     );
   }
 }
 
 /// 散歩 1 回分の行。
 class _TrackTile extends StatelessWidget {
-  const _TrackTile({required this.summary, required this.onTap});
+  const _TrackTile({
+    required this.summary,
+    required this.onTap,
+    required this.onDelete,
+  });
 
   final TrackSummary summary;
   final VoidCallback onTap;
+
+  /// 削除を選んだとき。記録中など削除できないときは null で、メニューを出さない。
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -465,7 +514,25 @@ class _TrackTile extends StatelessWidget {
           '${summary.pointCount} 点',
         ].join(' ・ '),
       ),
-      trailing: const Icon(Icons.map_outlined),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.map_outlined),
+          if (onDelete case final onDelete?)
+            PopupMenuButton<void>(
+              tooltip: 'メニュー',
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  onTap: onDelete,
+                  child: const ListTile(
+                    leading: Icon(Icons.delete_outline),
+                    title: Text('この散歩を削除'),
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
     );
   }
 }
