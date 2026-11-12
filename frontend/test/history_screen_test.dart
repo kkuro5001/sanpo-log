@@ -10,6 +10,7 @@
 
 import 'package:app/features/history/history_providers.dart';
 import 'package:app/features/history/history_screen.dart';
+import 'package:app/features/history/time_gradient.dart';
 import 'package:app/features/tracks/track.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -133,11 +134,19 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    final polylines = tester
+    final layers = tester
         .widgetList<PolylineLayer>(find.byType(PolylineLayer))
-        .expand((l) => l.polylines);
-    expect(polylines, hasLength(1));
-    expect(polylines.single.points, hasLength(3));
+        .toList();
+    // 下に白い縁取りの線を 1 本、その上に時刻で色を変えた線を重ねる
+    expect(layers, hasLength(2));
+    expect(layers.first.polylines.single.points, hasLength(3));
+    final colored = layers.last.polylines;
+    expect(colored, hasLength(2));
+    // 18:30〜18:40 を 24 段階に分ける。区間の中間は 2.5 分(6 段階目)と 7.5 分(18 段階目)
+    expect(colored.first.color, timeGradientColorAt(6.5 / timeGradientSteps));
+    expect(colored.last.color, timeGradientColorAt(18.5 / timeGradientSteps));
+    expect(find.text('18:30'), findsOneWidget); // 凡例
+    expect(find.text('18:40'), findsOneWidget);
     expect(find.text('始'), findsOneWidget);
     expect(find.text('終'), findsOneWidget);
     expect(find.text('この範囲 20m ・ 10分 ・ 3 点'), findsOneWidget);
@@ -162,10 +171,11 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    final polylines = tester
+    final outline = tester
         .widgetList<PolylineLayer>(find.byType(PolylineLayer))
-        .expand((l) => l.polylines);
-    expect(polylines.single.points, hasLength(3));
+        .first
+        .polylines;
+    expect(outline.single.points, hasLength(3));
     expect(find.text('この範囲 20m ・ 10分 ・ 4 点'), findsOneWidget);
   });
 

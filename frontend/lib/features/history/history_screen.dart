@@ -6,8 +6,8 @@
 ///
 /// 軌跡は散歩 1 回(軌跡の ID)ではなく時刻の範囲で引く(ADR 0017)。将来、一日単位で
 /// 自動で記録するようになっても、この画面はそのまま使える。
-/// 線はノイズを除いた点でつなぐ(2-2、track_cleaner.dart)。点の数は保存した点のまま数える。
-/// 時間のグラデーション(2-4 の残り)はまだない。
+/// 線はノイズを除いた点でつなぎ(2-2、track_cleaner.dart)、測位した時刻で色を変える
+/// (青 → 紫 → 橙、time_gradient.dart)。点の数は保存した点のまま数える。
 ///
 /// 画面下のタブ(AppShell)から開く。データは history_providers.dart。
 library;
@@ -21,6 +21,7 @@ import '../spots/survey_area.dart';
 import '../tracks/track.dart';
 import '../tracks/track_cleaner.dart';
 import 'history_providers.dart';
+import 'time_gradient.dart';
 
 class HistoryScreen extends ConsumerWidget {
   const HistoryScreen({super.key});
@@ -174,7 +175,8 @@ class _RangeBarState extends ConsumerState<_RangeBar> {
 }
 
 /// 選んだ範囲の軌跡の地図。ノイズを除いた線を、散歩ごと・記録が途切れたところで分けて描き、
-/// 範囲の最初の点に「始」、最後の点に「終」を出す。選び直すたびに、軌跡が収まるように地図を動かす。
+/// 範囲の最初の点に「始」、最後の点に「終」を出す。線は時刻で色を変え、左下に色の凡例を出す。
+/// 選び直すたびに、軌跡が収まるように地図を動かす。
 class _TrackMap extends ConsumerWidget {
   const _TrackMap();
 
@@ -187,7 +189,7 @@ class _TrackMap extends ConsumerWidget {
       for (final s in segments) [for (final p in s) p.position],
     ];
     final all = lines.expand((l) => l).toList();
-    final color = Theme.of(context).colorScheme.primary;
+    final span = timeSpanOf(segments);
 
     return Stack(
       children: [
@@ -213,17 +215,19 @@ class _TrackMap extends ConsumerWidget {
               // OSM のタイル利用規約で識別可能な UA が必須
               userAgentPackageName: 'dev.sanpoplus.app',
             ),
+            // 白い縁取り。色ごとの線に縁を付けると、つなぎ目で次の線の縁が前の線に重なるので、
+            // 散歩ごとの線を 1 本ずつ下に敷く
             PolylineLayer(
               polylines: [
                 for (final l in lines)
                   if (l.length >= 2)
-                    Polyline(
-                      points: l,
-                      strokeWidth: 5,
-                      color: color,
-                      borderStrokeWidth: 2,
-                      borderColor: Colors.white,
-                    ),
+                    Polyline(points: l, strokeWidth: 9, color: Colors.white),
+              ],
+            ),
+            PolylineLayer(
+              polylines: [
+                for (final l in timeGradientLines(segments))
+                  Polyline(points: l.points, strokeWidth: 5, color: l.color),
               ],
             ),
             MarkerLayer(
@@ -239,6 +243,15 @@ class _TrackMap extends ConsumerWidget {
             ),
           ],
         ),
+        if (span != null && all.length >= 2)
+          Positioned(
+            left: 8,
+            bottom: 8,
+            child: _TimeLegend(
+              start: formatMinute(minuteOfDay(span.start, day)),
+              end: formatMinute(minuteOfDay(span.end, day)),
+            ),
+          ),
         if (all.isEmpty)
           Center(
             child: Material(
@@ -276,6 +289,43 @@ class _TrackMap extends ConsumerWidget {
       ),
     ),
   );
+}
+
+/// 線の色の凡例。範囲の最初と最後の点の時刻と、その間の色を並べる。
+class _TimeLegend extends StatelessWidget {
+  const _TimeLegend({required this.start, required this.end});
+
+  final String start;
+  final String end;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.labelSmall;
+    return Material(
+      elevation: 2,
+      borderRadius: BorderRadius.circular(6),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(start, style: style),
+            const SizedBox(width: 6),
+            Container(
+              width: 64,
+              height: 6,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(3),
+                gradient: const LinearGradient(colors: timeGradientColors),
+              ),
+            ),
+            const SizedBox(width: 6),
+            Text(end, style: style),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// 選んだ範囲のまとめ。距離はノイズを除いた線の長さの合計(途切れた区間は含めない)、
