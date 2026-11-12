@@ -1,0 +1,106 @@
+# Android 実機で記録した軌跡のデータ
+
+Android 実機のアプリで散歩を 1 回記録し、端末内 DB に保存された軌跡(`tracks` / `track_points`)の型と数値の傾向を調べた記録。実機で記録した初めてのデータで、GPS ノイズの除去(logic.md 6)の閾値と、測位の設定(logic.md 5)を見直す材料にする。
+
+**場所を特定できる値は載せない。** 座標・高度・geohash・記録した日時と時間帯・軌跡の ID・周辺のスポットの名前と件数は、調べるときにも出していない。
+
+## 目的
+
+- 保存された値の型が、定義(`frontend/lib/core/database/app_database.dart`、スキーマ v4)と [data-model.md](../spec/data-model.md) のとおりか確かめる
+- 測位の間隔・精度・速度が、設定(`LocationAccuracy.high`、`distanceFilter` 5m、Android の測位間隔 5 秒)に対してどんな値になるか確かめる
+- 高度・速度が null で保存される(端末が精度を返さない)ことがどれくらいあるか確かめる
+
+## 条件
+
+| 項目 | 内容 |
+|---|---|
+| 調べた日 | 2026-11-12 |
+| 端末 | Pixel 9a(Android)。デバッグビルドのアプリ(`dev.sanpoplus.app` 1.0.0) |
+| 記録 | アプリの「記録を始める」で散歩を 1 回(徒歩、約 17 分)。ほかに、開始してすぐ止めた記録が 1 件ある |
+| 測位の設定 | `LocationAccuracy.high`、`distanceFilter` 5m、Android の測位間隔 5 秒(`frontend/lib/features/tracks/position_source.dart`) |
+| ファイル | 端末の `app_flutter/sanpo.sqlite` と `-wal` / `-shm`。`data/private/android/` に置いた(コミットしない) |
+| ツール | `data/inspect_tracks_db.py`。Python 3.13.3、標準ライブラリのみ |
+
+## 手順
+
+```bash
+# 端末から DB を取り出す(デバッグビルドのアプリだけ run-as で読める)
+cd data && mkdir -p private/android
+for f in sanpo.sqlite sanpo.sqlite-wal sanpo.sqlite-shm; do
+  adb exec-out run-as dev.sanpoplus.app cat app_flutter/$f > private/android/$f
+done
+
+# 型と数値の傾向を出す(座標・高度・日時・ID は出さない)
+python -I inspect_tracks_db.py private/android/sanpo.sqlite
+```
+
+DB は WAL モードなので、`-wal` も一緒に取り出す。今回は記録のほとんどがまだ WAL 側にあり(本体 53KB、WAL 3.9MB)、本体だけでは記録が読めなかった。スクリプトは元のファイルを書き換えないよう、一時フォルダにコピーしてから開く。
+
+## 結果
+
+### DB 全体
+
+| 項目 | 値 |
+|---|---|
+| `journal_mode` | `wal` |
+| `user_version`(スキーマバージョン) | 4 |
+| `integrity_check` | `ok` |
+| 索引 | `spots_geohash`、`spots_lat_lon`、`track_points_time`、`track_points_track_time`(4 つともある) |
+
+### 列の型
+
+SQLite に実際に入っている型(`typeof()`)。軌跡のテーブルは、すべての行で宣言どおりの型だった。
+
+| テーブル | 列 | 宣言 | 実際の型 | 備考 |
+|---|---|---|---|---|
+| `tracks`(2 行) | `id` | TEXT | text | |
+| | `source` | TEXT | text | 2 件とも `appGps` |
+| | `started_at` | INTEGER | integer | UNIX 秒(10 桁) |
+| | `ended_at` | INTEGER | integer | null 可。今回は null なし |
+| `track_points`(204 行) | `id` | INTEGER | integer | 自動採番。最大値 204 で、消えた点はない |
+| | `track_id` | TEXT | text | |
+| | `recorded_at` | INTEGER | integer | UNIX 秒(10 桁) |
+| | `lat` / `lon` | REAL | real | 範囲外の値なし |
+| | `accuracy` | REAL | real | |
+| | `altitude` | REAL | real | null 可。今回は null なし |
+| | `speed` | REAL | real | null 可。今回は null なし |
+
+- **日時は INTEGER の UNIX 秒**で入っている。drift の `DateTimeColumn` の既定の保存形式で、ミリ秒ではない。data-model.md では型を `DATETIME` と書いているが、SQLite の列としては INTEGER になる
+- bool(`spots.is_chain`)は INTEGER の 0/1、enum(`source`、`spots.category`)は名前の文字列で入っている
+
+### 軌跡ごと
+
+| 軌跡 | 点 | 長さ | 距離 |
+|---|---|---|---|
+| #1 | 1 | 0.2 分 | 0 m |
+| #2 | 203 | 17.3 分 | 1,303 m |
+
+#1 は記録を始めてすぐ止めたもので、散歩の記録は #2。距離は点どうしの距離(haversine)の合計。
+
+### 点の値の傾向
+
+#2 の点が中心(#1 の 1 点も含む)。
+
+| 項目 | 件数 | 最小 | 中央値 | 90% | 99% | 最大 |
+|---|---|---|---|---|---|---|
+| 測位の間隔(秒) | 202 | 4.0 | 5.0 | 6.0 | 13.0 | 21.0 |
+| 前の点からの距離(m) | 202 | 5.0 | 6.2 | 7.8 | 10.1 | 10.8 |
+| `accuracy`(m) | 204 | 4.3 | 8.2 | 10.3 | 12.7 | 14.7 |
+| `speed`(m/s) | 204 | 0.0 | 1.2 | 1.3 | 1.4 | 1.4 |
+
+| 項目 | 件数 |
+|---|---|
+| `altitude` が null / 0 ちょうど | 0 / 0 |
+| `speed` が null / 0 ちょうど | 0 / 0 |
+| 同じ軌跡・同じ時刻の重複 | 0 |
+
+## 考察
+
+- **型は定義どおり**。drift の定義と DB の中身にずれはない。DB を直接読むとき(調査スクリプトや、今後サーバーへ送る処理の確認)は、日時が UNIX 秒であることに注意する
+- **測位の間隔は設定どおり 5 秒**。前の点からの距離の最小がちょうど 5.0m で、`distanceFilter` が効いている。99% でも 13 秒で、記録が途切れた区間はなかった。最大の 21 秒は、立ち止まって 5m 動かなかった間と考えられる
+- **点の間隔は約 6m**。logic.md 5 の見込み(徒歩で 7m ほど)に近い。道筋を描くには十分な細かさ
+- **精度は良い**。`accuracy` の最大は 14.7m で、大きく外れた点はなかった。Google マップのタイムラインの生の測位(`rawSignals`)は中央値 23m、最大 76km だった([google-timeline-format.md](google-timeline-format.md))のに比べて、ずっとそろっている
+- **速度は徒歩の値**。合計距離と長さから出した平均は 1.26m/s で、端末が返した `speed` の中央値 1.2m/s と合う
+- **高度・速度は全点で取れた**。この端末と屋外の条件では、null になることはなかった
+- **ノイズ除去の閾値はまだ決められない**。今回の記録には外れた点がなく、精度・速度で除外する点も出なかった。決めるには、ビルの谷間・地下・屋内に入るなど、精度が落ちる条件での記録が要る
+- データは散歩 1 回分だけなので、傾向として扱うには回数を増やす必要がある

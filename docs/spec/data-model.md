@@ -1,6 +1,6 @@
 # データモデル
 
-最終更新: 2026-11-09
+最終更新: 2026-11-12
 
 現時点で**確定しているのはアプリ内のスポットモデルだけ**。サーバー側の DB は未設計で、以下は検討メモを含む。
 
@@ -85,7 +85,7 @@ API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)がマス目
 
 ## 3. 端末側 DB(一部実装済み)
 
-drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。スポットはマス目単位で取得し、周辺検索は端末内で行う([ADR 0008](../adr/0008-search-spots-on-device-by-geohash-cells.md))。定義は `frontend/lib/core/database/app_database.dart`。現在のスキーマバージョンは 4。外部キー制約は接続ごとに `PRAGMA foreign_keys = ON` で有効にしている。Android では画面と記録用の裏の処理が別々に接続して同時に書き込むため、WAL モード(`journal_mode = WAL`)にし、書き込みが重なったときは最大 5 秒待つ(`busy_timeout = 5000`)([ADR 0018](../adr/0018-keep-recording-after-app-closed-on-android.md))。
+drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。スポットはマス目単位で取得し、周辺検索は端末内で行う([ADR 0008](../adr/0008-search-spots-on-device-by-geohash-cells.md))。定義は `frontend/lib/core/database/app_database.dart`。現在のスキーマバージョンは 4。外部キー制約は接続ごとに `PRAGMA foreign_keys = ON` で有効にしている。表の型の `DATETIME` は drift の `DateTimeColumn` のことで、SQLite には INTEGER の UNIX 秒(ミリ秒ではない)で入る。bool は INTEGER の 0/1、enum は名前の文字列で入る(Android 実機の DB で確かめた。[experiments/android-track-data.md](../experiments/android-track-data.md))。Android では画面と記録用の裏の処理が別々に接続して同時に書き込むため、WAL モード(`journal_mode = WAL`)にし、書き込みが重なったときは最大 5 秒待つ(`busy_timeout = 5000`)([ADR 0018](../adr/0018-keep-recording-after-app-closed-on-android.md))。
 
 | テーブル | 役割 | 状態 |
 |---|---|---|
