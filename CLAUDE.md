@@ -45,6 +45,10 @@ cd data && python to_asset.py output/<エリア名>_r1000.json ../frontend/asset
 # Google マップのタイムライン(書き出した JSON は data/private/ に置く。.gitignore で除外済み)
 cd data && python inspect_timeline.py private/Timeline.json   # 形式(キーの構造)を調べる。値は出さない
 cd data && python -I timeline_stats.py private/Timeline.json  # 点の間隔・区間の長さなどの数値の傾向
+
+# Android 実機の端末内 DB(デバッグビルドのみ。-wal / -shm も同じように取り出す)
+adb exec-out run-as dev.sanpoplus.app cat app_flutter/sanpo.sqlite > data/private/android/sanpo.sqlite
+cd data && python -I inspect_tracks_db.py private/android/sanpo.sqlite   # 軌跡の型と数値の傾向。座標・高度・日時は出さない
 ```
 
 ## 言語
