@@ -2,7 +2,7 @@
 ///
 /// 1 回の記録を [Track]、その中の測位 1 回分を [TrackPoint] で表す。
 /// 端末内 DB の `tracks` / `track_points`(frontend/lib/core/database/app_database.dart)に保存する。
-/// 点は測位したままの値を持つ。ノイズ除去(features.md 2-2)は表示のときに行う予定で、
+/// 点は測位したままの値を持つ。ノイズ除去(features.md 2-2)は読むときに track_cleaner.dart で行い、
 /// 保存する値には手を加えない(docs/adr/0015-save-raw-gps-points-on-manual-start.md)。
 library;
 
@@ -74,7 +74,7 @@ class TrackSummary {
   /// 保存した点の数。
   final int pointCount;
 
-  /// 点を順につないだ長さ(m)。ノイズ除去をしていないので、GPS のぶれの分だけ長めに出る。
+  /// ノイズを除いた線の長さ(m)。記録が途切れた区間をまたぐ距離は含めない(track_cleaner.dart)。
   final double distanceMeters;
 
   /// 歩いた時間。記録中(まだ終えていない)ときは null。

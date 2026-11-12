@@ -14,6 +14,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../../core/database/app_database.dart';
 import 'track.dart';
+import 'track_cleaner.dart';
 
 abstract class TrackRepository {
   /// 新しい軌跡を作り、その ID を返す。
@@ -225,7 +226,7 @@ class LocalTrackRepository implements TrackRepository {
       TrackSummary(
         track: track,
         pointCount: points.length,
-        distanceMeters: pathLengthMeters([for (final p in points) p.position]),
+        distanceMeters: cleanedLengthMeters(cleanTrack(points)),
       );
 
   /// 128 ビットの乱数を 16 進数にした ID。

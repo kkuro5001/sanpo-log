@@ -1,6 +1,6 @@
 # 機能一覧と優先度
 
-最終更新: 2026-11-10
+最終更新: 2026-11-12
 
 優先度は MoSCoW で表す。
 
@@ -32,9 +32,9 @@
 | # | 機能 | 優先度 | 状態 | 備考 |
 |---|---|---|---|---|
 | 2-1 | バックグラウンドでの軌跡記録 | Must | 🟨 | 軌跡の本筋([ADR 0014](../adr/0014-record-walks-with-in-app-gps.md))。地図画面のボタンで始め・終え、測位した点をそのまま端末内 DB に保存する([ADR 0015](../adr/0015-save-raw-gps-points-on-manual-start.md)、`frontend/lib/features/tracks/`)。Android は記録をフォアグラウンドサービスの裏の処理で動かすので、アプリを閉じても終えるまで続く。通知のボタンでも終えられる([ADR 0018](../adr/0018-keep-recording-after-app-closed-on-android.md))。iOS はアプリを閉じると止まる。Android 実機で、アプリを閉じたあとも軌跡が保存されることを確かめた(2026-11-10)。一日中自動で記録する段階は未着手 |
-| 2-2 | GPS ノイズの除去 | Must | ⬜ | 精度・速度による除外 + Douglas-Peucker |
+| 2-2 | GPS ノイズの除去 | Must | ✅ | 精度・速さによる除外、途切れでの分割、Douglas-Peucker。読むときに行う([ADR 0019](../adr/0019-clean-gps-noise-when-reading.md)、`frontend/lib/features/tracks/track_cleaner.dart`)。閾値は暫定で、精度が落ちる条件の記録で見直す |
 | 2-3 | 滞在の自動検出 | Should | ⬜ | 一定範囲に一定時間 |
-| 2-4 | 一日の軌跡を時間グラデーションで表示 | Should | 🟨 | 日付と時間の範囲を選んで、その範囲の軌跡を地図に線で描くところまで実装([ADR 0017](../adr/0017-select-history-by-day-and-time-range.md)、`frontend/lib/features/history/`)。時間のグラデーションとノイズ除去はまだ |
+| 2-4 | 一日の軌跡を時間グラデーションで表示 | Should | 🟨 | 日付と時間の範囲を選んで、その範囲の軌跡を地図に線で描くところまで実装([ADR 0017](../adr/0017-select-history-by-day-and-time-range.md)、`frontend/lib/features/history/`)。線はノイズを除いた点で描く(2-2)。時間のグラデーションはまだ |
 | 2-5 | 立ち寄った場所を番号と時刻つきで表示 | Should | ⬜ | |
 | 2-6 | 歩いたエリアの「制覇率」 | Could | ⬜ | |
 | 2-7 | Google マップのタイムラインの取り込み | Could | 🟨 | Android で書き出した JSON を読み込む。元のファイルは残さず、変換して保存する([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))。形式の調査は済み([experiments/google-timeline-format.md](../experiments/google-timeline-format.md))。点が粗く道筋は描けないため、寄った場所と移動の出発・到着に絞り、後回しにする([ADR 0014](../adr/0014-record-walks-with-in-app-gps.md))。取り込み処理は未実装 |
