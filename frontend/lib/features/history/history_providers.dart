@@ -9,6 +9,7 @@
 /// - [dayTracksProvider]: 表示する日に始めた散歩(古い順)
 /// - [rangePointsProvider]: 選んだ日と時間の範囲の点(軌跡ごと)。測位したままの値
 /// - [rangeLinesProvider]: その点からノイズを除いた線(track_cleaner.dart)。地図に描く
+/// - [rangeStaysProvider]: その点から見つけた滞在(stay_detector.dart)。地図に番号で出す
 ///
 /// どれも、記録を始めたとき・終えたときに読み直す。記録中に点が増えるたびには読み直さない
 /// (点ごとに読み直すと重いため。記録中の点の数は地図の画面のボタンに出ている)。
@@ -18,6 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../tracks/track.dart';
 import '../tracks/track_cleaner.dart';
+import '../tracks/stay_detector.dart';
 import '../tracks/track_recorder.dart';
 
 /// 記録を始めた・終えたときだけ変わる値を watch して、読み直しのきっかけにする。
@@ -129,4 +131,11 @@ final rangePointsProvider = FutureProvider<List<List<TrackPoint>>>((ref) async {
 final rangeLinesProvider = FutureProvider<List<List<TrackPoint>>>((ref) async {
   final byTrack = await ref.watch(rangePointsProvider.future);
   return [for (final points in byTrack) ...cleanTrack(points)];
+});
+
+/// [rangePointsProvider] の点から見つけた滞在。軌跡ごとに見つけ、古い順に並べる。
+/// 範囲の端で切れた滞在は、範囲の中の分だけで判定する。
+final rangeStaysProvider = FutureProvider<List<Stay>>((ref) async {
+  final byTrack = await ref.watch(rangePointsProvider.future);
+  return [for (final points in byTrack) ...detectStays(points)];
 });
