@@ -138,7 +138,7 @@ drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。�
 | 列 | 型 | 内容 |
 |---|---|---|
 | `id` | INTEGER 主キー | 自動採番 |
-| `track_id` | TEXT | `tracks.id`。軌跡を消すと点も消える(`ON DELETE CASCADE`) |
+| `track_id` | TEXT | `tracks.id`。軌跡を消すと点も消える(`ON DELETE CASCADE`)。履歴の削除(`deleteTrack`)は終了日時のある軌跡だけを消す([ADR 0022](../adr/0022-delete-finished-walks-from-history.md)) |
 | `recorded_at` | DATETIME | 端末が測位した日時 |
 | `lat` / `lon` | REAL | 座標 |
 | `accuracy` | REAL | 水平方向の精度(m) |

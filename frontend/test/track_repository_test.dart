@@ -206,4 +206,30 @@ void main() {
     expect(await repository.countPoints(id), 2);
     expect(await repository.countPoints('ない'), 0);
   });
+
+  test('終えた軌跡は点ごと消し、記録中の軌跡は消さない', () async {
+    final finished = await repository.startTrack(
+      source: TrackSource.appGps,
+      startedAt: _t0,
+    );
+    await repository.addPoint(finished, _point(0, 34.1));
+    await repository.addPoint(finished, _point(5, 34.2));
+    await repository.finishTrack(finished, _t0.add(const Duration(minutes: 1)));
+    final recording = await repository.startTrack(
+      source: TrackSource.appGps,
+      startedAt: _t0.add(const Duration(hours: 1)),
+    );
+    await repository.addPoint(recording, _point(3600, 34.3));
+
+    expect(await repository.deleteTrack(finished), isTrue);
+    expect(await repository.fetchTrack(finished), isNull);
+    expect(await repository.countPoints(finished), 0);
+
+    expect(await repository.deleteTrack(recording), isFalse);
+    expect(await repository.fetchTrack(recording), isNotNull);
+    expect(await repository.countPoints(recording), 1);
+
+    // ないものを消しても false
+    expect(await repository.deleteTrack(finished), isFalse);
+  });
 }

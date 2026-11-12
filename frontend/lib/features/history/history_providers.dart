@@ -10,6 +10,7 @@
 /// - [rangePointsProvider]: 選んだ日と時間の範囲の点(軌跡ごと)。測位したままの値
 /// - [rangeLinesProvider]: その点からノイズを除いた線(track_cleaner.dart)。地図に描く
 /// - [rangeStaysProvider]: その点から見つけた滞在(stay_detector.dart)。地図に番号で出す
+/// - [trackDeletionProvider]: 散歩を消し、上の値を読み直す(履歴の削除、features.md 4-3)
 ///
 /// どれも、記録を始めたとき・終えたときに読み直す。記録中に点が増えるたびには読み直さない
 /// (点ごとに読み直すと重いため。記録中の点の数は地図の画面のボタンに出ている)。
@@ -139,3 +140,24 @@ final rangeStaysProvider = FutureProvider<List<Stay>>((ref) async {
   final byTrack = await ref.watch(rangePointsProvider.future);
   return [for (final points in byTrack) ...detectStays(points)];
 });
+
+/// 散歩 [String] を端末から消し、振り返りのデータを読み直す関数。消したら true。
+///
+/// 記録中の散歩は消さずに false を返す(TrackRepository.deleteTrack)。
+/// サーバーへの同期はまだないので、端末から消すだけ。同期を作るときに、消したことを
+/// サーバーに伝える仕組みを足す(ADR 0012・0022)。
+final trackDeletionProvider = Provider<Future<bool> Function(String trackId)>(
+  (ref) => (trackId) async {
+    final recorder = ref.read(trackRecorderProvider);
+    if (recorder is TrackRecordingActive && recorder.trackId == trackId) {
+      return false;
+    }
+    final deleted = await ref
+        .read(trackRepositoryProvider)
+        .deleteTrack(trackId);
+    ref
+      ..invalidate(trackSummariesProvider)
+      ..invalidate(rangePointsProvider);
+    return deleted;
+  },
+);
