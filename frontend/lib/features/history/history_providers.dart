@@ -7,7 +7,8 @@
 /// - [displayedDayProvider]: 表示する日。選んでいなければ最後に記録した日(なければ今日)
 /// - [selectedTimeRangeProvider]: その日の時間の範囲。日を変えると一日全体に戻る
 /// - [dayTracksProvider]: 表示する日に始めた散歩(古い順)
-/// - [rangePointsProvider]: 選んだ日と時間の範囲の点(軌跡ごと)。地図に線で描く
+/// - [rangePointsProvider]: 選んだ日と時間の範囲の点(軌跡ごと)。測位したままの値
+/// - [rangeLinesProvider]: その点からノイズを除いた線(track_cleaner.dart)。地図に描く
 ///
 /// どれも、記録を始めたとき・終えたときに読み直す。記録中に点が増えるたびには読み直さない
 /// (点ごとに読み直すと重いため。記録中の点の数は地図の画面のボタンに出ている)。
@@ -16,6 +17,7 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../tracks/track.dart';
+import '../tracks/track_cleaner.dart';
 import '../tracks/track_recorder.dart';
 
 /// 記録を始めた・終えたときだけ変わる値を watch して、読み直しのきっかけにする。
@@ -120,4 +122,11 @@ final rangePointsProvider = FutureProvider<List<List<TrackPoint>>>((ref) async {
         day.add(Duration(minutes: range.endMinute)),
       );
   return byTrack.values.toList(growable: false);
+});
+
+/// [rangePointsProvider] の点からノイズを除いた線。軌跡ごとにノイズを除き、記録が途切れた
+/// ところでも線を分ける。古い順。地図の線と、範囲の距離に使う。
+final rangeLinesProvider = FutureProvider<List<List<TrackPoint>>>((ref) async {
+  final byTrack = await ref.watch(rangePointsProvider.future);
+  return [for (final points in byTrack) ...cleanTrack(points)];
 });

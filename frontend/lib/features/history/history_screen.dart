@@ -6,7 +6,8 @@
 ///
 /// 軌跡は散歩 1 回(軌跡の ID)ではなく時刻の範囲で引く(ADR 0017)。将来、一日単位で
 /// 自動で記録するようになっても、この画面はそのまま使える。
-/// 点は測位したまま線でつないでいる。ノイズ除去(2-2)と時間のグラデーション(2-4 の残り)はまだない。
+/// 線はノイズを除いた点でつなぐ(2-2、track_cleaner.dart)。点の数は保存した点のまま数える。
+/// 時間のグラデーション(2-4 の残り)はまだない。
 ///
 /// 画面下のタブ(AppShell)から開く。データは history_providers.dart。
 library;
@@ -18,6 +19,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../spots/survey_area.dart';
 import '../tracks/track.dart';
+import '../tracks/track_cleaner.dart';
 import 'history_providers.dart';
 
 class HistoryScreen extends ConsumerWidget {
@@ -171,14 +173,14 @@ class _RangeBarState extends ConsumerState<_RangeBar> {
   }
 }
 
-/// 選んだ範囲の軌跡の地図。散歩ごとに線を分け、範囲の最初の点に「始」、最後の点に「終」を出す。
-/// 選び直すたびに、軌跡が収まるように地図を動かす。
+/// 選んだ範囲の軌跡の地図。ノイズを除いた線を、散歩ごと・記録が途切れたところで分けて描き、
+/// 範囲の最初の点に「始」、最後の点に「終」を出す。選び直すたびに、軌跡が収まるように地図を動かす。
 class _TrackMap extends ConsumerWidget {
   const _TrackMap();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final segments = ref.watch(rangePointsProvider).value ?? const [];
+    final segments = ref.watch(rangeLinesProvider).value ?? const [];
     final day = ref.watch(displayedDayProvider);
     final range = ref.watch(selectedTimeRangeProvider);
     final lines = [
@@ -276,8 +278,9 @@ class _TrackMap extends ConsumerWidget {
   );
 }
 
-/// 選んだ範囲のまとめ。距離は散歩ごとに点をつないだ長さの合計、時間は散歩ごとの
-/// 最初の点から最後の点までの合計(散歩と散歩の間の時間は含めない)。
+/// 選んだ範囲のまとめ。距離はノイズを除いた線の長さの合計(途切れた区間は含めない)、
+/// 時間は散歩ごとの最初の点から最後の点までの合計(散歩と散歩の間の時間は含めない)、
+/// 点の数は保存した点の数。
 class _RangeSummary extends ConsumerWidget {
   const _RangeSummary();
 
@@ -285,9 +288,8 @@ class _RangeSummary extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final segments = ref.watch(rangePointsProvider).value ?? const [];
     final points = segments.fold(0, (n, s) => n + s.length);
-    final distance = segments.fold(
-      0.0,
-      (d, s) => d + pathLengthMeters([for (final p in s) p.position]),
+    final distance = cleanedLengthMeters(
+      ref.watch(rangeLinesProvider).value ?? const [],
     );
     final duration = segments.fold(
       Duration.zero,

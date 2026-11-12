@@ -40,10 +40,15 @@ final _mondayRecording = TrackSummary(
   distanceMeters: 340,
 );
 
-TrackPoint _point(int minute, double lat) => TrackPoint(
+TrackPoint _point(
+  int minute,
+  double lat, {
+  double lon = 135.4694,
+  double accuracy = 8,
+}) => TrackPoint(
   recordedAt: DateTime(2026, 11, 9, 18, minute),
-  position: LatLng(lat, 135.4694),
-  accuracy: 8,
+  position: LatLng(lat, lon),
+  accuracy: accuracy,
 );
 
 Widget _app(
@@ -116,7 +121,12 @@ void main() {
       _app(
         [_mondayRecording],
         segments: [
-          [_point(30, 34.7810), _point(35, 34.7820), _point(40, 34.7830)],
+          // 北へ約 11m、東へ約 9m の折れ線(間引かれない)
+          [
+            _point(30, 34.7810),
+            _point(35, 34.7811),
+            _point(40, 34.7811, lon: 135.4695),
+          ],
         ],
       ),
     );
@@ -130,8 +140,33 @@ void main() {
     expect(polylines.single.points, hasLength(3));
     expect(find.text('始'), findsOneWidget);
     expect(find.text('終'), findsOneWidget);
-    expect(find.text('この範囲 222m ・ 10分 ・ 3 点'), findsOneWidget);
+    expect(find.text('この範囲 20m ・ 10分 ・ 3 点'), findsOneWidget);
     expect(find.text('この時間の記録はありません'), findsNothing);
+  });
+
+  testWidgets('精度の悪い点は線から外すが、点の数には含める', (tester) async {
+    _phoneSize(tester);
+    await tester.pumpWidget(
+      _app(
+        [_mondayRecording],
+        segments: [
+          [
+            _point(30, 34.7810),
+            _point(35, 34.7811),
+            _point(37, 34.7830, accuracy: 100),
+            _point(40, 34.7811, lon: 135.4695),
+          ],
+        ],
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    final polylines = tester
+        .widgetList<PolylineLayer>(find.byType(PolylineLayer))
+        .expand((l) => l.polylines);
+    expect(polylines.single.points, hasLength(3));
+    expect(find.text('この範囲 20m ・ 10分 ・ 4 点'), findsOneWidget);
   });
 
   testWidgets('範囲に点がなければ、その旨を出す', (tester) async {
