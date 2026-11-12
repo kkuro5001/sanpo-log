@@ -116,7 +116,7 @@ void main() {
     expect(find.text('0:00〜24:00'), findsOneWidget);
   });
 
-  testWidgets('選んだ範囲の軌跡を線で描き、始点と終点に印を付ける', (tester) async {
+  testWidgets('選んだ範囲の軌跡を線で描き、始点・終点・滞在に印を付ける', (tester) async {
     _phoneSize(tester);
     await tester.pumpWidget(
       _app(
@@ -149,7 +149,9 @@ void main() {
     expect(find.text('18:40'), findsOneWidget);
     expect(find.text('始'), findsOneWidget);
     expect(find.text('終'), findsOneWidget);
-    expect(find.text('この範囲 20m ・ 10分 ・ 3 点'), findsOneWidget);
+    // 10 分間 20m ほどしか動いていないので、1 か所の滞在になる
+    expect(find.text('1'), findsOneWidget);
+    expect(find.text('この範囲 20m ・ 10分 ・ 3 点 ・ 滞在 1 か所'), findsOneWidget);
     expect(find.text('この時間の記録はありません'), findsNothing);
   });
 
@@ -176,7 +178,7 @@ void main() {
         .first
         .polylines;
     expect(outline.single.points, hasLength(3));
-    expect(find.text('この範囲 20m ・ 10分 ・ 4 点'), findsOneWidget);
+    expect(find.text('この範囲 20m ・ 10分 ・ 4 点 ・ 滞在 1 か所'), findsOneWidget);
   });
 
   testWidgets('範囲に点がなければ、その旨を出す', (tester) async {

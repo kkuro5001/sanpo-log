@@ -1,7 +1,7 @@
 /// 軌跡の GPS ノイズを除き、地図に描く線にする(features.md 2-2、logic.md 6)。
 ///
 /// 保存した点は測位したままの値で、書き換えない(ADR 0015)。ノイズ除去は読むたびに
-/// [cleanTrack] で行う。散歩 1 回分(軌跡 1 つ)の点を時刻順に渡すと、線にする区間の
+/// [cleanTrack] で行う(間引く前までなら [removeNoise])。散歩 1 回分(軌跡 1 つ)の点を時刻順に渡すと、線にする区間の
 /// リストを返す。手順は次のとおり(docs/adr/0019-clean-gps-noise-when-reading.md)。
 ///
 /// 1. 精度(`accuracy`)が [TrackCleaningOptions.maxAccuracyMeters] より悪い点を外す
@@ -62,11 +62,21 @@ class TrackCleaningOptions {
 
 const _distance = Distance();
 
-/// 散歩 1 回分の [points](時刻順)からノイズを除き、線にする区間に分ける。
+/// 散歩 1 回分の [points](時刻順)からノイズを除き、線にする区間に分けて間引く。
 ///
 /// 1 点だけの区間は線にならず、外れた点の可能性が高いので、2 点以上の区間があれば捨てる
 /// (全体で 1 点しかない記録は、その 1 点を残す)。点がすべて外れたら空を返す。
 List<List<TrackPoint>> cleanTrack(
+  List<TrackPoint> points, {
+  TrackCleaningOptions options = const TrackCleaningOptions(),
+}) => [
+  for (final s in removeNoise(points, options: options))
+    simplifyPoints(s, options.simplifyToleranceMeters),
+];
+
+/// [cleanTrack] のうち、間引く前(手順 1〜3)まで。外れた点を除き、途切れで区間に分ける。
+/// 滞在の検出(stay_detector.dart)のように、点の時刻の密度が要る処理で使う。
+List<List<TrackPoint>> removeNoise(
   List<TrackPoint> points, {
   TrackCleaningOptions options = const TrackCleaningOptions(),
 }) {
@@ -109,9 +119,7 @@ List<List<TrackPoint>> cleanTrack(
 
   final lines = segments.where((s) => s.length >= 2).toList();
   if (lines.isEmpty) return segments.take(1).toList(growable: false);
-  return [
-    for (final s in lines) simplifyPoints(s, options.simplifyToleranceMeters),
-  ];
+  return lines;
 }
 
 /// Douglas-Peucker で [points] を間引く。両端の点は必ず残す。

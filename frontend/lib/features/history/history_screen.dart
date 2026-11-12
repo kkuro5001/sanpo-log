@@ -8,6 +8,7 @@
 /// 自動で記録するようになっても、この画面はそのまま使える。
 /// 線はノイズを除いた点でつなぎ(2-2、track_cleaner.dart)、測位した時刻で色を変える
 /// (青 → 紫 → 橙、time_gradient.dart)。点の数は保存した点のまま数える。
+/// 滞在(一定の範囲に一定の時間とどまった場所、2-3、stay_detector.dart)を地図に番号で出す。
 ///
 /// 画面下のタブ(AppShell)から開く。データは history_providers.dart。
 library;
@@ -175,7 +176,8 @@ class _RangeBarState extends ConsumerState<_RangeBar> {
 }
 
 /// 選んだ範囲の軌跡の地図。ノイズを除いた線を、散歩ごと・記録が途切れたところで分けて描き、
-/// 範囲の最初の点に「始」、最後の点に「終」を出す。線は時刻で色を変え、左下に色の凡例を出す。
+/// 範囲の最初の点に「始」、最後の点に「終」、滞在した場所に古い順の番号を出す。
+/// 線は時刻で色を変え、左下に色の凡例を出す。
 /// 選び直すたびに、軌跡が収まるように地図を動かす。
 class _TrackMap extends ConsumerWidget {
   const _TrackMap();
@@ -190,6 +192,7 @@ class _TrackMap extends ConsumerWidget {
     ];
     final all = lines.expand((l) => l).toList();
     final span = timeSpanOf(segments);
+    final stays = ref.watch(rangeStaysProvider).value ?? const [];
 
     return Stack(
       children: [
@@ -232,6 +235,7 @@ class _TrackMap extends ConsumerWidget {
             ),
             MarkerLayer(
               markers: [
+                for (final (i, s) in stays.indexed) _stay(s.center, i + 1),
                 if (all.isNotEmpty) _endpoint(all.first, '始', Colors.green),
                 if (all.length >= 2) _endpoint(all.last, '終', Colors.red),
               ],
@@ -266,6 +270,30 @@ class _TrackMap extends ConsumerWidget {
       ],
     );
   }
+
+  /// 滞在した場所の印。線の色と紛れないよう、白地に黒い縁と番号にする。
+  static Marker _stay(LatLng point, int number) => Marker(
+    point: point,
+    width: 26,
+    height: 26,
+    child: Container(
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.black87, width: 2),
+        boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3)],
+      ),
+      child: Text(
+        '$number',
+        style: const TextStyle(
+          color: Colors.black87,
+          fontSize: 12,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ),
+  );
 
   static Marker _endpoint(LatLng point, String label, Color color) => Marker(
     point: point,
@@ -330,7 +358,7 @@ class _TimeLegend extends StatelessWidget {
 
 /// 選んだ範囲のまとめ。距離はノイズを除いた線の長さの合計(途切れた区間は含めない)、
 /// 時間は散歩ごとの最初の点から最後の点までの合計(散歩と散歩の間の時間は含めない)、
-/// 点の数は保存した点の数。
+/// 点の数は保存した点の数。滞在があれば、その数も出す。
 class _RangeSummary extends ConsumerWidget {
   const _RangeSummary();
 
@@ -341,6 +369,7 @@ class _RangeSummary extends ConsumerWidget {
     final distance = cleanedLengthMeters(
       ref.watch(rangeLinesProvider).value ?? const [],
     );
+    final stays = ref.watch(rangeStaysProvider).value?.length ?? 0;
     final duration = segments.fold(
       Duration.zero,
       (d, s) =>
@@ -353,11 +382,15 @@ class _RangeSummary extends ConsumerWidget {
         children: [
           const Icon(Icons.directions_walk, size: 20),
           const SizedBox(width: 8),
-          Text(
-            points == 0
-                ? 'この範囲 0 点'
-                : 'この範囲 ${formatDistance(distance)} ・ '
-                      '${formatDuration(duration)} ・ $points 点',
+          // 滞在の数まで入るとスマホの幅に収まらないことがあるので、折り返す
+          Expanded(
+            child: Text(
+              points == 0
+                  ? 'この範囲 0 点'
+                  : 'この範囲 ${formatDistance(distance)} ・ '
+                        '${formatDuration(duration)} ・ $points 点'
+                        '${stays == 0 ? '' : ' ・ 滞在 $stays か所'}',
+            ),
           ),
         ],
       ),
