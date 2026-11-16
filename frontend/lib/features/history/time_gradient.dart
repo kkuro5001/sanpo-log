@@ -52,17 +52,24 @@ typedef ColoredLine = ({List<LatLng> points, Color color});
 /// [lines] を、時刻で色を変えた線に分ける。点が 2 つ未満の線は描けないので含めない。
 ///
 /// 点と点の間の色は、2 点の中間の時刻が、全体の最初〜最後の時刻のどこにあるかで決める。
+/// 全体の時刻は、[span] を渡せばそれを、渡さなければ [lines] の最初と最後の点の時刻を使う。
+/// 再生の途中(replay.dart)で線の一部だけを描くときも、色が変わらないよう全体の [span] を渡す。
 /// 隣り合う線は端の点を共有するので、地図の上では途切れずにつながる。
-List<ColoredLine> timeGradientLines(List<List<TrackPoint>> lines) {
-  final span = timeSpanOf(lines);
+List<ColoredLine> timeGradientLines(
+  List<List<TrackPoint>> lines, {
+  ({DateTime start, DateTime end})? span,
+}) {
+  span ??= timeSpanOf(lines);
   if (span == null) return const [];
   final total = span.end.difference(span.start).inMilliseconds;
+
+  final start = span.start;
 
   int stepOf(TrackPoint a, TrackPoint b) {
     if (total == 0) return 0;
     final mid =
-        (a.recordedAt.difference(span.start).inMilliseconds +
-            b.recordedAt.difference(span.start).inMilliseconds) /
+        (a.recordedAt.difference(start).inMilliseconds +
+            b.recordedAt.difference(start).inMilliseconds) /
         2;
     return (mid / total * timeGradientSteps).floor().clamp(
       0,

@@ -2,7 +2,7 @@
 //
 // 記録がないときの案内、最後に記録した日を最初に出すこと、日付の切り替えでその日の散歩だけが
 // 並ぶこと、散歩をタップすると時間の範囲がその散歩に合うこと、選んだ範囲の軌跡が線と
-// 「始」「終」の印で描かれることを確かめる。散歩のまとめ(trackSummariesProvider)と範囲の点
+// 「始」「終」の印で描かれること、線が時刻の順に伸びていく再生と、その操作を確かめる。散歩のまとめ(trackSummariesProvider)と範囲の点
 // (rangePointsProvider)は差し替えるため、DB は使わない。地図タイルは読み込みに失敗するが、
 // 判定には影響しない。
 //
@@ -69,6 +69,13 @@ void _phoneSize(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
+/// 再生を最後まで進める。等速で 1 時間を 10 秒で描くので、テストの 10 分の散歩は 2 秒足りる。
+Future<void> _finishReplay(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 2));
+  await tester.pump();
+}
+
 void main() {
   testWidgets('記録がないときは案内を出す', (tester) async {
     await tester.pumpWidget(_app(const []));
@@ -133,6 +140,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump();
+    await _finishReplay(tester);
 
     final layers = tester
         .widgetList<PolylineLayer>(find.byType(PolylineLayer))
@@ -146,7 +154,7 @@ void main() {
     expect(colored.first.color, timeGradientColorAt(6.5 / timeGradientSteps));
     expect(colored.last.color, timeGradientColorAt(18.5 / timeGradientSteps));
     expect(find.text('18:30'), findsOneWidget); // 凡例
-    expect(find.text('18:40'), findsOneWidget);
+    expect(find.text('18:40'), findsNWidgets(2)); // 凡例と、再生を終えた操作バー
     expect(find.text('始'), findsOneWidget);
     expect(find.text('終'), findsOneWidget);
     // 10 分間 20m ほどしか動いていないので、1 か所の滞在になる
@@ -172,6 +180,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump();
+    await _finishReplay(tester);
 
     final outline = tester
         .widgetList<PolylineLayer>(find.byType(PolylineLayer))
@@ -181,6 +190,80 @@ void main() {
     expect(find.text('この範囲 20m ・ 10分 ・ 4 点 ・ 滞在 1 か所'), findsOneWidget);
   });
 
+  testWidgets('線を時刻の順に伸ばしていき、一時停止・速さの切り替え・もう一度再生ができる', (tester) async {
+    _phoneSize(tester);
+    await tester.pumpWidget(
+      _app(
+        [_mondayRecording],
+        segments: [
+          [
+            _point(30, 34.7810),
+            _point(35, 34.7811),
+            _point(40, 34.7811, lon: 135.4695),
+          ],
+        ],
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    await tester.pump();
+
+    List<LatLng> outline() => tester
+        .widgetList<PolylineLayer>(find.byType(PolylineLayer))
+        .first
+        .polylines
+        .expand((l) => l.points)
+        .toList();
+
+    // 読み込んだら自動で再生が始まる。0.9 秒 × 360 倍 = 5 分 24 秒 → 18:35:24
+    expect(find.byTooltip('一時停止'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 900));
+    expect(find.text('18:35'), findsOneWidget);
+    // 18:30・18:35 の点と、18:35〜18:40 の間を補った点
+    expect(outline(), hasLength(3));
+    expect(outline().last.longitude, greaterThan(135.4694));
+    expect(outline().last.longitude, lessThan(135.4695));
+    expect(find.text('始'), findsOneWidget);
+    expect(find.text('終'), findsNothing);
+    // 滞在は 18:30 に始まっているので、もう番号が出る
+    expect(find.text('1'), findsOneWidget);
+    // 色の数は全体(18:30〜18:40)の時刻で決まる。18:30〜18:35 と 18:35〜18:35:24 の 2 本
+    final colored = tester
+        .widgetList<PolylineLayer>(find.byType(PolylineLayer))
+        .last
+        .polylines;
+    expect(colored, hasLength(2));
+    expect(colored.first.color, timeGradientColorAt(6.5 / timeGradientSteps));
+
+    // 一時停止すると進まない
+    await tester.tap(find.byTooltip('一時停止'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 5));
+    expect(find.text('18:35'), findsOneWidget);
+    expect(find.byTooltip('再生'), findsOneWidget);
+
+    // 2 倍にして続きを再生する。残り 4 分 36 秒は 720 倍で 0.4 秒足らず
+    await tester.tap(find.text('×1'));
+    await tester.pump();
+    expect(find.text('×2'), findsOneWidget);
+    await tester.tap(find.byTooltip('再生'));
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump();
+    expect(find.text('終'), findsOneWidget);
+    expect(find.text('18:40'), findsNWidgets(2)); // 凡例と操作バー
+    expect(outline(), hasLength(3));
+    expect(find.byTooltip('もう一度再生'), findsOneWidget);
+
+    // もう一度再生すると最初からになる
+    await tester.tap(find.byTooltip('もう一度再生'));
+    await tester.pump();
+    expect(find.text('終'), findsNothing);
+    expect(find.byTooltip('一時停止'), findsOneWidget);
+    await _finishReplay(tester);
+  });
+
   testWidgets('範囲に点がなければ、その旨を出す', (tester) async {
     _phoneSize(tester);
     await tester.pumpWidget(_app([_mondayRecording]));
@@ -188,6 +271,8 @@ void main() {
     await tester.pump();
 
     expect(find.text('この時間の記録はありません'), findsOneWidget);
+    // 再生するものがないので操作バーは出さない
+    expect(find.byType(Slider), findsNothing);
   });
 
   test('時間・距離・時刻の表示の形', () {

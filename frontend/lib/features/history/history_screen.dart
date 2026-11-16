@@ -7,7 +7,8 @@
 /// 軌跡は散歩 1 回(軌跡の ID)ではなく時刻の範囲で引く(ADR 0017)。将来、一日単位で
 /// 自動で記録するようになっても、この画面はそのまま使える。
 /// 線はノイズを除いた点でつなぎ(2-2、track_cleaner.dart)、測位した時刻で色を変える
-/// (青 → 紫 → 橙、time_gradient.dart)。点の数は保存した点のまま数える。
+/// (青 → 紫 → 橙、time_gradient.dart)。線は測位した時刻の順に伸びていくように再生する
+/// (replay.dart)。点の数は保存した点のまま数える。
 /// 滞在(一定の範囲に一定の時間とどまった場所、2-3、stay_detector.dart)を地図に番号で出す。
 /// 一覧の散歩は、右のメニューから確認のうえ削除できる(4-3)。記録中の散歩は削除できない。
 ///
@@ -15,6 +16,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
@@ -23,6 +25,7 @@ import '../spots/survey_area.dart';
 import '../tracks/track.dart';
 import '../tracks/track_cleaner.dart';
 import 'history_providers.dart';
+import 'replay.dart';
 import 'time_gradient.dart';
 
 class HistoryScreen extends ConsumerWidget {
@@ -180,97 +183,15 @@ class _RangeBarState extends ConsumerState<_RangeBar> {
 /// 範囲の最初の点に「始」、最後の点に「終」、滞在した場所に古い順の番号を出す。
 /// 線は時刻で色を変え、左下に色の凡例を出す。
 /// 選び直すたびに、軌跡が収まるように地図を動かす。
-class _TrackMap extends ConsumerWidget {
+///
+/// 線は測位した時刻の順に伸びていくように描く(replay.dart)。読み込むたびに最初から自動で
+/// 再生し、地図の下の操作バーで一時停止・好きな時刻への移動・速さの切り替えができる。
+/// 「終」の印は最後まで描いたときに、滞在の番号はその滞在が始まった時刻を過ぎたときに出す。
+class _TrackMap extends ConsumerStatefulWidget {
   const _TrackMap();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final segments = ref.watch(rangeLinesProvider).value ?? const [];
-    final day = ref.watch(displayedDayProvider);
-    final range = ref.watch(selectedTimeRangeProvider);
-    final lines = [
-      for (final s in segments) [for (final p in s) p.position],
-    ];
-    final all = lines.expand((l) => l).toList();
-    final span = timeSpanOf(segments);
-    final stays = ref.watch(rangeStaysProvider).value ?? const [];
-
-    return Stack(
-      children: [
-        FlutterMap(
-          // 選び直したら地図を作り直し、initialCameraFit で軌跡に合わせる
-          key: ValueKey((day, range, all.length)),
-          options: MapOptions(
-            initialCenter: ref.watch(selectedAreaProvider).center,
-            initialZoom: 14,
-            initialCameraFit: all.isEmpty
-                ? null
-                : CameraFit.coordinates(
-                    coordinates: all,
-                    padding: const EdgeInsets.all(40),
-                    maxZoom: 17,
-                  ),
-            minZoom: 5,
-            maxZoom: 18,
-          ),
-          children: [
-            TileLayer(
-              urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-              // OSM のタイル利用規約で識別可能な UA が必須
-              userAgentPackageName: 'dev.sanpoplus.app',
-            ),
-            // 白い縁取り。色ごとの線に縁を付けると、つなぎ目で次の線の縁が前の線に重なるので、
-            // 散歩ごとの線を 1 本ずつ下に敷く
-            PolylineLayer(
-              polylines: [
-                for (final l in lines)
-                  if (l.length >= 2)
-                    Polyline(points: l, strokeWidth: 9, color: Colors.white),
-              ],
-            ),
-            PolylineLayer(
-              polylines: [
-                for (final l in timeGradientLines(segments))
-                  Polyline(points: l.points, strokeWidth: 5, color: l.color),
-              ],
-            ),
-            MarkerLayer(
-              markers: [
-                for (final (i, s) in stays.indexed) _stay(s.center, i + 1),
-                if (all.isNotEmpty) _endpoint(all.first, '始', Colors.green),
-                if (all.length >= 2) _endpoint(all.last, '終', Colors.red),
-              ],
-            ),
-            const RichAttributionWidget(
-              attributions: [
-                TextSourceAttribution('OpenStreetMap contributors'),
-              ],
-            ),
-          ],
-        ),
-        if (span != null && all.length >= 2)
-          Positioned(
-            left: 8,
-            bottom: 8,
-            child: _TimeLegend(
-              start: formatMinute(minuteOfDay(span.start, day)),
-              end: formatMinute(minuteOfDay(span.end, day)),
-            ),
-          ),
-        if (all.isEmpty)
-          Center(
-            child: Material(
-              elevation: 2,
-              borderRadius: BorderRadius.circular(8),
-              child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                child: Text('この時間の記録はありません'),
-              ),
-            ),
-          ),
-      ],
-    );
-  }
+  ConsumerState<_TrackMap> createState() => _TrackMapState();
 
   /// 滞在した場所の印。線の色と紛れないよう、白地に黒い縁と番号にする。
   static Marker _stay(LatLng point, int number) => Marker(
@@ -318,6 +239,278 @@ class _TrackMap extends ConsumerWidget {
       ),
     ),
   );
+}
+
+class _TrackMapState extends ConsumerState<_TrackMap>
+    with SingleTickerProviderStateMixin {
+  late final Ticker _ticker = createTicker(_onTick);
+
+  /// 再生を始めた線。読み直して別の値になったら、最初から再生し直す。
+  List<List<TrackPoint>>? _replayed;
+  ReplayTimeline _timeline = ReplayTimeline(const []);
+
+  /// 再生の経過時間(倍率をかける前の、実際の時間)。
+  Duration _elapsed = Duration.zero;
+
+  /// 前の tick の時点(Ticker の経過時間)。
+  Duration _lastTick = Duration.zero;
+
+  /// [replaySpeeds] のどれを使っているか。
+  int _speedIndex = 0;
+
+  bool get _finished => _elapsed >= _timeline.total;
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    super.dispose();
+  }
+
+  void _onTick(Duration now) {
+    final delta = now - _lastTick;
+    _lastTick = now;
+    setState(() {
+      _elapsed += delta * (replayBaseRate * replaySpeeds[_speedIndex]);
+      if (_finished) {
+        _elapsed = _timeline.total;
+        _ticker.stop();
+      }
+    });
+  }
+
+  void _play() {
+    if (_finished) _elapsed = Duration.zero;
+    _lastTick = Duration.zero;
+    _ticker.start();
+  }
+
+  void _togglePlay() =>
+      setState(() => _ticker.isActive ? _ticker.stop() : _play());
+
+  void _seek(Duration elapsed) {
+    _ticker.stop();
+    setState(() => _elapsed = elapsed);
+  }
+
+  void _changeSpeed() =>
+      setState(() => _speedIndex = (_speedIndex + 1) % replaySpeeds.length);
+
+  /// 読み直した線を受け取ったら、最初から再生し直す。
+  void _restartIfChanged(List<List<TrackPoint>> segments) {
+    if (identical(segments, _replayed)) return;
+    _replayed = segments;
+    _timeline = ReplayTimeline(segments);
+    _elapsed = Duration.zero;
+    _ticker.stop();
+    if (_timeline.total > Duration.zero) _play();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final segments = ref.watch(rangeLinesProvider).value ?? const [];
+    _restartIfChanged(segments);
+    final day = ref.watch(displayedDayProvider);
+    final range = ref.watch(selectedTimeRangeProvider);
+    final all = [
+      for (final s in segments) ...[for (final p in s) p.position],
+    ];
+    final span = timeSpanOf(segments);
+    final stays = ref.watch(rangeStaysProvider).value ?? const [];
+
+    // 再生で描き終えている時刻までの線と滞在
+    final now = _timeline.timeAt(_elapsed);
+    final shown = now == null || _finished
+        ? segments
+        : linesUntil(segments, now);
+    final lines = [
+      for (final s in shown) [for (final p in s) p.position],
+    ];
+    final shownStays = [
+      for (final (i, s) in stays.indexed)
+        if (now == null || _finished || !s.startedAt.isAfter(now))
+          (number: i + 1, stay: s),
+    ];
+
+    return Column(
+      children: [
+        Expanded(
+          child: Stack(
+            children: [
+              FlutterMap(
+                // 選び直したら地図を作り直し、initialCameraFit で軌跡に合わせる。
+                // 再生中に線が伸びても作り直さないよう、全体の点の数で決める
+                key: ValueKey((day, range, all.length)),
+                options: MapOptions(
+                  initialCenter: ref.watch(selectedAreaProvider).center,
+                  initialZoom: 14,
+                  initialCameraFit: all.isEmpty
+                      ? null
+                      : CameraFit.coordinates(
+                          coordinates: all,
+                          padding: const EdgeInsets.all(40),
+                          maxZoom: 17,
+                        ),
+                  minZoom: 5,
+                  maxZoom: 18,
+                ),
+                children: [
+                  TileLayer(
+                    urlTemplate:
+                        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                    // OSM のタイル利用規約で識別可能な UA が必須
+                    userAgentPackageName: 'dev.sanpoplus.app',
+                  ),
+                  // 白い縁取り。色ごとの線に縁を付けると、つなぎ目で次の線の縁が前の線に
+                  // 重なるので、散歩ごとの線を 1 本ずつ下に敷く
+                  PolylineLayer(
+                    polylines: [
+                      for (final l in lines)
+                        if (l.length >= 2)
+                          Polyline(
+                            points: l,
+                            strokeWidth: 9,
+                            color: Colors.white,
+                          ),
+                    ],
+                  ),
+                  // 色は再生の途中でも全体の時刻の範囲で決める
+                  PolylineLayer(
+                    polylines: [
+                      for (final l in timeGradientLines(shown, span: span))
+                        Polyline(
+                          points: l.points,
+                          strokeWidth: 5,
+                          color: l.color,
+                        ),
+                    ],
+                  ),
+                  MarkerLayer(
+                    markers: [
+                      for (final s in shownStays)
+                        _TrackMap._stay(s.stay.center, s.number),
+                      if (all.isNotEmpty)
+                        _TrackMap._endpoint(all.first, '始', Colors.green),
+                      if (all.length >= 2 && _finished)
+                        _TrackMap._endpoint(all.last, '終', Colors.red),
+                    ],
+                  ),
+                  const RichAttributionWidget(
+                    attributions: [
+                      TextSourceAttribution('OpenStreetMap contributors'),
+                    ],
+                  ),
+                ],
+              ),
+              if (span != null && all.length >= 2)
+                Positioned(
+                  left: 8,
+                  bottom: 8,
+                  child: _TimeLegend(
+                    start: formatMinute(minuteOfDay(span.start, day)),
+                    end: formatMinute(minuteOfDay(span.end, day)),
+                  ),
+                ),
+              if (all.isEmpty)
+                Center(
+                  child: Material(
+                    elevation: 2,
+                    borderRadius: BorderRadius.circular(8),
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 10,
+                      ),
+                      child: Text('この時間の記録はありません'),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        // 再生する長さがないとき(点が 1 つだけなど)は操作バーを出さない
+        if (_timeline.total > Duration.zero && now != null)
+          _ReplayBar(
+            playing: _ticker.isActive,
+            finished: _finished,
+            elapsed: _elapsed,
+            total: _timeline.total,
+            time: formatTime(now),
+            speed: replaySpeeds[_speedIndex],
+            onTogglePlay: _togglePlay,
+            onSeek: _seek,
+            onChangeSpeed: _changeSpeed,
+          ),
+      ],
+    );
+  }
+}
+
+/// 再生の操作バー。再生・一時停止、経過のスライダー、描き終えている時刻、速さの切り替え。
+class _ReplayBar extends StatelessWidget {
+  const _ReplayBar({
+    required this.playing,
+    required this.finished,
+    required this.elapsed,
+    required this.total,
+    required this.time,
+    required this.speed,
+    required this.onTogglePlay,
+    required this.onSeek,
+    required this.onChangeSpeed,
+  });
+
+  final bool playing;
+  final bool finished;
+  final Duration elapsed;
+  final Duration total;
+
+  /// 描き終えている時刻(「18:35」の形)。
+  final String time;
+
+  /// 等速に対する倍率。
+  final int speed;
+  final VoidCallback onTogglePlay;
+  final ValueChanged<Duration> onSeek;
+  final VoidCallback onChangeSpeed;
+
+  @override
+  Widget build(BuildContext context) {
+    final max = total.inMilliseconds.toDouble();
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: playing
+                ? '一時停止'
+                : finished
+                ? 'もう一度再生'
+                : '再生',
+            icon: Icon(
+              playing
+                  ? Icons.pause
+                  : finished
+                  ? Icons.replay
+                  : Icons.play_arrow,
+            ),
+            onPressed: onTogglePlay,
+          ),
+          Expanded(
+            child: Slider(
+              value: elapsed.inMilliseconds.toDouble().clamp(0, max),
+              max: max,
+              onChanged: (v) => onSeek(Duration(milliseconds: v.round())),
+            ),
+          ),
+          Text(time, style: Theme.of(context).textTheme.labelLarge),
+          Tooltip(
+            message: '再生の速さ',
+            child: TextButton(onPressed: onChangeSpeed, child: Text('×$speed')),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// 線の色の凡例。範囲の最初と最後の点の時刻と、その間の色を並べる。
