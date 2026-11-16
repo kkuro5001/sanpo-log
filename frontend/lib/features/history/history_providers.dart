@@ -8,7 +8,8 @@
 /// - [selectedTimeRangeProvider]: その日の時間の範囲。日を変えると一日全体に戻る
 /// - [dayTracksProvider]: 表示する日に始めた散歩(古い順)
 /// - [rangePointsProvider]: 選んだ日と時間の範囲の点(軌跡ごと)。測位したままの値
-/// - [rangeLinesProvider]: その点からノイズを除いた線(track_cleaner.dart)。地図に描く
+/// - [rangeLinesProvider]: その点からノイズを除いた線(track_cleaner.dart)。歩いた区間だけ。地図に色の線で描く
+/// - [rangeVehicleLinesProvider]: その点のうち、電車などに乗っていた区間の線。地図に破線で描く
 /// - [rangeStaysProvider]: その点から見つけた滞在(stay_detector.dart)。地図に番号で出す
 /// - [trackDeletionProvider]: 散歩を消し、上の値を読み直す(履歴の削除、features.md 4-3)
 ///
@@ -132,6 +133,19 @@ final rangePointsProvider = FutureProvider<List<List<TrackPoint>>>((ref) async {
 final rangeLinesProvider = FutureProvider<List<List<TrackPoint>>>((ref) async {
   final byTrack = await ref.watch(rangePointsProvider.future);
   return [for (final points in byTrack) ...cleanTrack(points)];
+});
+
+/// [rangePointsProvider] の点のうち、電車・新幹線などに乗っていた区間の線(ノイズを除いて間引いたもの)。
+/// 古い順。地図に破線で描くだけで、距離・滞在・再生の時間には含めない(ADR 0024)。
+final rangeVehicleLinesProvider = FutureProvider<List<List<TrackPoint>>>((
+  ref,
+) async {
+  final byTrack = await ref.watch(rangePointsProvider.future);
+  return [
+    for (final points in byTrack)
+      for (final s in cleanSections(points))
+        if (s.kind == MovementKind.vehicle) s.points,
+  ];
 });
 
 /// [rangePointsProvider] の点から見つけた滞在。軌跡ごとに見つけ、古い順に並べる。

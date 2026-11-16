@@ -8,7 +8,8 @@
 /// 自動で記録するようになっても、この画面はそのまま使える。
 /// 線はノイズを除いた点でつなぎ(2-2、track_cleaner.dart)、測位した時刻で色を変える
 /// (青 → 紫 → 橙、time_gradient.dart)。線は測位した時刻の順に伸びていくように再生する
-/// (replay.dart)。点の数は保存した点のまま数える。
+/// (replay.dart)。電車などに乗っていた区間は、歩いた線と分けて灰色の破線で描く(ADR 0024)。
+/// 点の数は保存した点のまま数える。
 /// 滞在(一定の範囲に一定の時間とどまった場所、2-3、stay_detector.dart)を地図に番号で出す。
 /// 一覧の散歩は、右のメニューから確認のうえ削除できる(4-3)。記録中の散歩は削除できない。
 ///
@@ -187,6 +188,7 @@ class _RangeBarState extends ConsumerState<_RangeBar> {
 /// 線は測位した時刻の順に伸びていくように描く(replay.dart)。読み込むたびに最初から自動で
 /// 再生し、地図の下の操作バーで一時停止・好きな時刻への移動・速さの切り替えができる。
 /// 「終」の印は最後まで描いたときに、滞在の番号はその滞在が始まった時刻を過ぎたときに出す。
+/// 乗り物の区間は灰色の破線で描く。再生の時間には含めないので、再生がその時刻を過ぎると一度に出る。
 class _TrackMap extends ConsumerStatefulWidget {
   const _TrackMap();
 
@@ -311,8 +313,14 @@ class _TrackMapState extends ConsumerState<_TrackMap>
     _restartIfChanged(segments);
     final day = ref.watch(displayedDayProvider);
     final range = ref.watch(selectedTimeRangeProvider);
+    final vehicles = ref.watch(rangeVehicleLinesProvider).value ?? const [];
     final all = [
       for (final s in segments) ...[for (final p in s) p.position],
+    ];
+    // 地図を合わせる範囲は、乗り物の区間も含める
+    final fit = [
+      ...all,
+      for (final s in vehicles) ...[for (final p in s) p.position],
     ];
     final span = timeSpanOf(segments);
     final stays = ref.watch(rangeStaysProvider).value ?? const [];
@@ -324,6 +332,11 @@ class _TrackMapState extends ConsumerState<_TrackMap>
         : linesUntil(segments, now);
     final lines = [
       for (final s in shown) [for (final p in s) p.position],
+    ];
+    final shownVehicles = [
+      for (final s
+          in now == null || _finished ? vehicles : linesUntil(vehicles, now))
+        [for (final p in s) p.position],
     ];
     final shownStays = [
       for (final (i, s) in stays.indexed)
@@ -339,14 +352,14 @@ class _TrackMapState extends ConsumerState<_TrackMap>
               FlutterMap(
                 // 選び直したら地図を作り直し、initialCameraFit で軌跡に合わせる。
                 // 再生中に線が伸びても作り直さないよう、全体の点の数で決める
-                key: ValueKey((day, range, all.length)),
+                key: ValueKey((day, range, fit.length)),
                 options: MapOptions(
                   initialCenter: ref.watch(selectedAreaProvider).center,
                   initialZoom: 14,
-                  initialCameraFit: all.isEmpty
+                  initialCameraFit: fit.isEmpty
                       ? null
                       : CameraFit.coordinates(
-                          coordinates: all,
+                          coordinates: fit,
                           padding: const EdgeInsets.all(40),
                           maxZoom: 17,
                         ),
@@ -360,6 +373,20 @@ class _TrackMapState extends ConsumerState<_TrackMap>
                     // OSM のタイル利用規約で識別可能な UA が必須
                     userAgentPackageName: 'dev.sanpoplus.app',
                   ),
+                  // 乗り物の区間。歩いた線の下に、色分けしない破線で描く
+                  if (shownVehicles.isNotEmpty)
+                    PolylineLayer(
+                      polylines: [
+                        for (final l in shownVehicles)
+                          if (l.length >= 2)
+                            Polyline(
+                              points: l,
+                              strokeWidth: 4,
+                              color: Colors.blueGrey,
+                              pattern: StrokePattern.dashed(segments: [10, 8]),
+                            ),
+                      ],
+                    ),
                   // 白い縁取り。色ごとの線に縁を付けると、つなぎ目で次の線の縁が前の線に
                   // 重なるので、散歩ごとの線を 1 本ずつ下に敷く
                   PolylineLayer(
@@ -410,7 +437,7 @@ class _TrackMapState extends ConsumerState<_TrackMap>
                     end: formatMinute(minuteOfDay(span.end, day)),
                   ),
                 ),
-              if (all.isEmpty)
+              if (fit.isEmpty)
                 Center(
                   child: Material(
                     elevation: 2,
@@ -553,6 +580,7 @@ class _TimeLegend extends StatelessWidget {
 /// 選んだ範囲のまとめ。距離はノイズを除いた線の長さの合計(途切れた区間は含めない)、
 /// 時間は散歩ごとの最初の点から最後の点までの合計(散歩と散歩の間の時間は含めない)、
 /// 点の数は保存した点の数。滞在があれば、その数も出す。
+/// 電車などに乗っていた区間があれば、その距離を歩いた距離とは別に出す。
 class _RangeSummary extends ConsumerWidget {
   const _RangeSummary();
 
@@ -564,6 +592,9 @@ class _RangeSummary extends ConsumerWidget {
       ref.watch(rangeLinesProvider).value ?? const [],
     );
     final stays = ref.watch(rangeStaysProvider).value?.length ?? 0;
+    final vehicleDistance = cleanedLengthMeters(
+      ref.watch(rangeVehicleLinesProvider).value ?? const [],
+    );
     final duration = segments.fold(
       Duration.zero,
       (d, s) =>
@@ -583,7 +614,8 @@ class _RangeSummary extends ConsumerWidget {
                   ? 'この範囲 0 点'
                   : 'この範囲 ${formatDistance(distance)} ・ '
                         '${formatDuration(duration)} ・ $points 点'
-                        '${stays == 0 ? '' : ' ・ 滞在 $stays か所'}',
+                        '${stays == 0 ? '' : ' ・ 滞在 $stays か所'}'
+                        '${vehicleDistance == 0 ? '' : ' ・ 乗り物 ${formatDistance(vehicleDistance)}'}',
             ),
           ),
         ],

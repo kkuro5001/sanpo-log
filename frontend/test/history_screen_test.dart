@@ -264,6 +264,43 @@ void main() {
     await _finishReplay(tester);
   });
 
+  testWidgets('電車に乗った区間は破線で描き、歩いた距離とは別に出す', (tester) async {
+    _phoneSize(tester);
+    const degPerMeter = 1 / 111195;
+    // 18:30 から 5 秒ごと。歩く(北へ 6.7m ずつ 10 点)→ 電車(100m ずつ 20 点)→ 歩く(10 点)
+    TrackPoint at(int i, double north) => TrackPoint(
+      recordedAt: DateTime(2026, 11, 9, 18, 30).add(Duration(seconds: i * 5)),
+      position: LatLng(
+        34.7810 + north * degPerMeter,
+        135.4694 + (i.isEven ? 5 : -5) * degPerMeter / 0.8211,
+      ),
+      accuracy: 8,
+    );
+    final points = [
+      for (var i = 0; i < 10; i++) at(i, i * 6.7),
+      for (var i = 0; i < 20; i++) at(10 + i, 60.3 + (i + 1) * 100),
+      for (var i = 0; i < 10; i++) at(30 + i, 2060.3 + (i + 1) * 6.7),
+    ];
+    await tester.pumpWidget(_app([_mondayRecording], segments: [points]));
+    await tester.pump();
+    await tester.pump();
+    await _finishReplay(tester);
+
+    final layers = tester
+        .widgetList<PolylineLayer>(find.byType(PolylineLayer))
+        .toList();
+    // 乗り物の破線、白い縁取り、色の線の 3 層
+    expect(layers, hasLength(3));
+    final vehicle = layers.first.polylines.single;
+    expect(vehicle.pattern, isNot(const StrokePattern.solid()));
+    // 乗る前の最後の点から、降りる前の最後の点まで
+    expect(vehicle.points.first, points[9].position);
+    expect(vehicle.points.last, points[29].position);
+    // 歩いた線は乗る前と降りた後の 2 本
+    expect(layers[1].polylines, hasLength(2));
+    expect(find.textContaining('・ 乗り物 2.0km'), findsOneWidget);
+  });
+
   testWidgets('範囲に点がなければ、その旨を出す', (tester) async {
     _phoneSize(tester);
     await tester.pumpWidget(_app([_mondayRecording]));
