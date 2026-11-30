@@ -24,6 +24,9 @@
 - リポジトリは非公開なので、フォークからのプルリクエストのコードがサーバーで動く心配は今はない。公開にするときは見直す
 - サーバーは root でログインする Debian の最小構成で `sudo` がなかった。`./config.sh` は root では `Must not run with sudo` で止まるので、root で展開したフォルダを gh-runner に `chown` してから `su - gh-runner` で登録した。`./svc.sh install` / `start` は root で行う
 - `./config.sh` の最初の質問はランナーの「グループ」で、名前ではない。ここに名前を入れると、そのグループがないため止まる
+- 最初の CI では、frontend が `jq not found`(`subosito/flutter-action` が使う)で、web のイメージが `no space left on device` で落ちた。サーバーは Proxmox の LXC(コンテナ 106)で、ディスクが 10 GB しかなかった
+  - ディスクがある local-lvm(thin プール)は使用率 85% で、割り当ての合計がプールより大きかった。ここで広げるといっぱいになったときに他の VM も巻き込むので、コンテナ 106 のディスクを `local`(`/var/lib/vz`)に移して 30 GB にした(`pct move-volume` → `pct resize`)
+  - 4 TB のディスク(`sdb`)は NAS の VM にディスクごと渡しているので使わなかった
 - `./svc.sh start` を実行するまでは、GitHub の画面ではランナーが `offline` に見える
 - `workflow_run` で動く CD は main にある `cd.yml` を使うので、ブランチ上での変更はマージするまで試せない
 - actionlint での検査は、この環境でツールを取得できなかったため行っていない。最初の実行結果で確かめる

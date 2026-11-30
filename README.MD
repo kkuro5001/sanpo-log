@@ -342,7 +342,7 @@ GitHub Actions は自宅サーバーのセルフホストランナーで動か�
 
 root でログインしていて `sudo` がない場合(Debian の最小構成など)は、`sudo` を外して実行する。
 
-1. サーバーに Docker と `git` `curl` `unzip` `xz-utils` `zip` `tar` `libglu1-mesa` を入れる
+1. サーバーに Docker と `git` `curl` `jq` `unzip` `xz-utils` `zip` `tar` `libglu1-mesa` を入れる(`jq` は Flutter を入れる `subosito/flutter-action` が使う)。ディスクは 30 GB 以上にする(Flutter の SDK とビルド用のイメージで数 GB ずつ使う)
 2. ランナーを動かすユーザーを作り、`docker` グループに入れる(`sudo useradd -m -s /bin/bash gh-runner`、`sudo usermod -aG docker gh-runner`)
 3. GitHub のリポジトリの Settings → Actions → Runners → New self-hosted runner で Linux / x64 を選び、表示されるコマンド(ダウンロードと `./config.sh`)を **gh-runner ユーザーで** 実行する(`sudo -iu gh-runner` または `su - gh-runner` で切り替える。root で実行すると `Must not run with sudo` で止まる)。`./config.sh` には `--labels flutter` を付け、Flutter を使うジョブ(`frontend` と web のイメージ)を受け取れるようにする
    ```bash
