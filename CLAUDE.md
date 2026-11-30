@@ -11,7 +11,7 @@ sanpo+(散歩中に寄り道先を提案し、歩いた軌跡を残すアプリ)
 | `data/` | スポット収集・DB 投入・タイムライン調査のスクリプト(Python、標準ライブラリのみ)。アプリやサーバーの実行時には使わない | 調査用。`import_spots.py` は Docker の seed からも使う |
 | `compose.yaml` | DB・API・Web 版をまとめて起動する Docker Compose([ADR 0016](docs/adr/0016-run-dev-stack-with-docker-compose.md))。設定は直下の `.env`(`.env.example` を写す) | |
 | `docs/` | 仕様書・設計判断・実験・開発ログ | 下記のルールで更新する |
-| `.github/workflows/` | CI/CD | 雛形のみ(中身は空) |
+| `.github/workflows/` | CI/CD(GitHub Actions。自宅サーバーのセルフホストランナーで動かす。[ADR 0025](docs/adr/0025-ci-cd-with-github-actions.md)) | `ci.yml`: プルリクエストと main で analyze・test・Go のテスト(PostGIS つき)・イメージのビルド。`cd.yml`: main で CI が通ったら API・Web 版のイメージを GHCR に push。自宅サーバーへの配置は未作成 |
 
 アプリのコードは `frontend/lib/features/<機能名>/` に機能単位で置き、機能をまたぐもの(DB、geohash など)は `frontend/lib/core/` に置く。スポットは端末内 DB(drift)から読む。DB への取り込み元は API(`--dart-define=SANPO_API_BASE_URL` 指定時)か、指定がなければ `frontend/assets/spots/*.json`(調査用アセット)。
 

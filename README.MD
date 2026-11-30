@@ -242,7 +242,7 @@ sanpo-plus/
 ├── api/               # (未作成)OpenAPI 仕様書
 ├── deploy/            # (未作成)自宅サーバー用の Docker Compose・cloudflared の設定
 ├── experiments/       # (未作成)回線劣化実験の設定と計測スクリプト
-├── .github/workflows/ # CI/CD(雛形のみ。中身は空)
+├── .github/workflows/ # CI/CD(ci.yml: 解析・テスト・イメージのビルド、cd.yml: GHCR への push)
 └── docs/              # 仕様書・設計判断の記録(ADR)・実験・開発ログ
 ```
 
@@ -331,6 +331,35 @@ docker compose up -d
 ```
 
 <!-- Cloudflare 側の設定(HTTP/3 の有効化、キャッシュ無効化)の手順を記入する -->
+
+### 4. CI/CD(セルフホストランナー)
+GitHub Actions は自宅サーバーのセルフホストランナーで動かします([ADR 0025](docs/adr/0025-ci-cd-with-github-actions.md))。
+
+- `ci.yml`: プルリクエストと main への push で、`flutter analyze` / `flutter test`・Go のテスト(PostGIS つき)・3 つのイメージのビルド
+- `cd.yml`: main で CI が通ったら、`ghcr.io/<owner>/sanpo-api`・`sanpo-web` に SHA と `latest` のタグで push
+
+ランナーの用意(サーバーで一度だけ):
+
+root でログインしていて `sudo` がない場合(Debian の最小構成など)は、`sudo` を外して実行する。
+
+1. サーバーに Docker と `git` `curl` `jq` `unzip` `xz-utils` `zip` `tar` `libglu1-mesa` を入れる(`jq` は Flutter を入れる `subosito/flutter-action` が使う)。ディスクは 30 GB 以上、メモリは 4 GB 以上にする(Flutter の SDK とビルド用のイメージで数 GB ずつ使い、Web 版のコンパイルは 2〜3 GB のメモリを使う)
+2. ランナーを動かすユーザーを作り、`docker` グループに入れる(`sudo useradd -m -s /bin/bash gh-runner`、`sudo usermod -aG docker gh-runner`)
+3. GitHub のリポジトリの Settings → Actions → Runners → New self-hosted runner で Linux / x64 を選び、表示されるコマンド(ダウンロードと `./config.sh`)を **gh-runner ユーザーで** 実行する(`sudo -iu gh-runner` または `su - gh-runner` で切り替える。root で実行すると `Must not run with sudo` で止まる)。`./config.sh` には `--labels flutter` を付け、Flutter を使うジョブ(`frontend` と web のイメージ)を受け取れるようにする
+   ```bash
+   ./config.sh --url https://github.com/<owner>/sanpo-log --token <画面に出たトークン> --labels flutter
+   ```
+   途中の質問(グループ・名前・作業フォルダ)は Enter で既定のままでよい。グループの質問に名前を入れると、そのグループがないため止まる
+4. サービスとして登録し、サーバーを起動し直しても動くようにする
+   ```bash
+   cd /home/gh-runner/actions-runner
+   sudo ./svc.sh install gh-runner
+   sudo ./svc.sh start
+   ```
+5. Settings → Runners でランナーが Idle になっていることを確かめる
+
+- Web 版に焼き込む API の URL は、Settings → Secrets and variables → Actions → Variables の `SANPO_API_BASE_URL` で決める(未設定なら同梱アセットのスポットを使う)
+- リポジトリを公開にするときは、他人のプルリクエストのコードがサーバーで動かないよう、フォークからの実行に承認を必須にする
+- イメージやビルドのキャッシュがたまったら、`docker image prune` / `docker builder prune` で掃除する
 
 ---
 
