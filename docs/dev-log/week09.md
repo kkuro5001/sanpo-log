@@ -27,11 +27,15 @@
 - 最初の CI では、frontend が `jq not found`(`subosito/flutter-action` が使う)で、web のイメージが `no space left on device` で落ちた。サーバーは Proxmox の LXC(コンテナ 106)で、ディスクが 10 GB しかなかった
   - ディスクがある local-lvm(thin プール)は使用率 85% で、割り当ての合計がプールより大きかった。ここで広げるといっぱいになったときに他の VM も巻き込むので、コンテナ 106 のディスクを `local`(`/var/lib/vz`)に移して 30 GB にした(`pct move-volume` → `pct resize`)
   - 4 TB のディスク(`sdb`)は NAS の VM にディスクごと渡しているので使わなかった
+- ディスクを広げたあとは、web のイメージの `Compiling lib/main.dart for the Web...` で 11 分止まり、ランナーのサービスごと OOM killer に止められた(`Failed with result 'oom-kill'`)。コンテナ 106 のメモリが 512 MB しかなかった。`pct set 106 --memory 4096 --swap 2048 --cores 4` で増やすと(LXC は再起動なしで効く)、web のイメージは 1 分、frontend は 3 分で通った
+  - OOM で止められたランナーは自動では起動し直さない(`no retry needed`)。`./svc.sh start` で起動し直した
 - `./svc.sh start` を実行するまでは、GitHub の画面ではランナーが `offline` に見える
 - `workflow_run` で動く CD は main にある `cd.yml` を使うので、ブランチ上での変更はマージするまで試せない
 - actionlint での検査は、この環境でツールを取得できなかったため行っていない。最初の実行結果で確かめる
 
 ### 次にやること
-- プルリクエストで CI が通るかを確かめ、マージ後に CD が GHCR に push できるかを確かめる
+- マージ後に CD が GHCR に push できるかを確かめる(プルリクエストの CI はセルフホストランナーで全ジョブが通った)
+- コンテナ 106 の元のディスク(local-lvm の `unused0`)を消す
+- ランナーが OOM などで止まったときに自動で起動し直すようにするか決める
 - GHCR のパッケージの公開範囲を決める(非公開ならサーバーで `docker login ghcr.io` が要る)
 - `deploy/`(自宅サーバー用の compose)を作り、GHCR のイメージを pull して動かす。反映を同じランナーで自動化するかは別に決める
