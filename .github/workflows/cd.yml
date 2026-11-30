@@ -1,0 +1,93 @@
+# CD: main で CI(ci.yml)が成功したら、API と Web 版のイメージを GitHub Container Registry に push する。
+#
+#   ghcr.io/<owner>/sanpo-api:<コミットの SHA> と :latest
+#   ghcr.io/<owner>/sanpo-web:<コミットの SHA> と :latest
+#
+# 自宅サーバー(Linux)のセルフホストランナーで動かす(runs-on: [self-hosted, linux])。
+# web のイメージは Flutter のビルドをするので、flutter のラベルを付けたランナーで動かす。
+# ビルドはサーバーの Docker で行うので、CI でビルドした層のキャッシュをそのまま使う。
+#
+# - CI が失敗したコミットのイメージは作らない(workflow_run で CI の結果を見る)
+# - 手で動かすときは Actions の画面から「Run workflow」(workflow_dispatch)。そのときは選んだブランチの先頭を使う。
+#   main 以外を選んだときは SHA のタグだけを付け、:latest は動かさない
+# - Web 版に焼き込む API の URL は、リポジトリの Variables の SANPO_API_BASE_URL で決める
+#   (Settings → Secrets and variables → Actions → Variables)。未設定なら空になり、アプリは同梱アセットのスポットを使う
+# - seed(data/Dockerfile)は開発機で使うだけなので push しない
+# - 自宅サーバーへの配置(deploy/ の compose で起動し直す)はまだ行わない。deploy/ を作るときに足す
+#
+# 設計の判断は docs/adr/0025-ci-cd-with-github-actions.md を参照。
+name: CD
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# 古いコミットのイメージで :latest を上書きしないよう、順番に 1 つずつ動かす
+concurrency:
+  group: cd
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: publish (${{ matrix.image }})
+    # workflow_run のときは、main への push で動いた CI が成功した場合だけ動く
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: api
+            context: backend
+            runner: [self-hosted, linux]
+          - image: web
+            context: frontend
+            runner: [self-hosted, linux, flutter]
+    steps:
+      - name: 対象のコミットを決める
+        id: target
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          OWNER: ${{ github.repository_owner }}
+          IS_MAIN: ${{ github.event_name == 'workflow_run' || github.ref == 'refs/heads/main' }}
+        run: |
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "latest=$IS_MAIN" >> "$GITHUB_OUTPUT"
+          # イメージ名は小文字でないといけない
+          echo "image=ghcr.io/${OWNER,,}/sanpo-${{ matrix.image }}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.target.outputs.sha }}
+
+      # ジョブが終わるとログアウトする(logout: true が既定)ので、サーバーに認証情報は残らない
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # サーバーの Docker(docker ドライバ)でビルドし、CI でビルドした層を使い回す
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          push: true
+          tags: |
+            ${{ steps.target.outputs.image }}:${{ steps.target.outputs.sha }}
+            ${{ steps.target.outputs.latest == 'true' && format('{0}:latest', steps.target.outputs.image) || '' }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ steps.target.outputs.sha }}
+          build-args: |
+            SANPO_API_BASE_URL=${{ matrix.image == 'web' && vars.SANPO_API_BASE_URL || '' }}

@@ -1,0 +1,154 @@
+# CI: プルリクエストと main への push のたびに、アプリ・サーバー・コンテナを確かめる。
+#
+# 自宅サーバー(Linux)のセルフホストランナーで動かす(runs-on: [self-hosted, linux])。
+# Flutter を使うジョブ(frontend と web のイメージ)は、flutter のラベルを付けたランナーで動かす。
+# ランナーの用意は README の「CI/CD(セルフホストランナー)」を参照。
+#
+# - frontend: flutter analyze / flutter test(Flutter は frontend/Dockerfile・PC と同じ 3.44.0)
+#             drift の生成コード(*.g.dart)がテーブル定義と食い違っていないかも確かめる
+# - backend:  gofmt / go vet / go test。PostGIS をサービスとして起動し、
+#             backend/db/init のスキーマを流してから DB を使うテスト(TEST_DATABASE_URL)も動かす
+# - docker:   compose.yaml が使う 3 つのイメージ(api / web / seed)がビルドできるかを確かめる。push はしない
+#
+# セルフホストで気をつけていること:
+# - Flutter・Go はランナーのツールキャッシュに一度入れたら使い回す。GitHub のキャッシュ(actions/cache)には上げない
+# - CI の PostGIS はホストの空いているポートに出し、サーバーで動かす本番の DB(5432)とぶつけない
+# - ジョブコンテナは使わない(root で作られたファイルが作業フォルダに残り、次の checkout が失敗するため)
+# - イメージのビルドはサーバーの Docker のキャッシュをそのまま使う
+#
+# イメージの push は cd.yml が行う(この CI が main で成功したときだけ動く)。
+# 設計の判断は docs/adr/0025-ci-cd-with-github-actions.md を参照。
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同じブランチに続けて push したら、古い実行は止める
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: frontend (Flutter)
+    runs-on: [self-hosted, linux, flutter]
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      # ランナーのツールキャッシュに入っていればダウンロードしない
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.0
+          channel: stable
+          cache: false
+
+      - run: flutter pub get
+
+      - name: drift の生成コードが最新か確かめる
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          git diff --exit-code -- lib/ || {
+            echo "::error::生成コードが古い。frontend で dart run build_runner build を実行してコミットする"
+            exit 1
+          }
+
+      - run: flutter analyze
+
+      - run: flutter test
+
+  backend:
+    name: backend (Go)
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      db:
+        # compose.yaml の db と同じイメージ
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_USER: sanpo
+          POSTGRES_PASSWORD: sanpo-ci
+          POSTGRES_DB: sanpo
+        # ホスト側のポートは指定せず、空いているポートに出す(サーバーの本番の DB とぶつけない)
+        ports:
+          - 5432
+        options: >-
+          --health-cmd "pg_isready -U sanpo -d sanpo"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # モジュールはランナーの GOMODCACHE に残るので、GitHub のキャッシュは使わない
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache: false
+
+      # compose では docker-entrypoint-initdb.d が行う処理。
+      # サーバーに psql を入れなくてよいよう、DB のコンテナの中の psql を使う
+      - name: スキーマを流す
+        env:
+          DB_CONTAINER: ${{ job.services.db.id }}
+        run: |
+          for f in db/init/*.sql; do
+            docker exec -i "$DB_CONTAINER" psql -U sanpo -d sanpo -v ON_ERROR_STOP=1 -q < "$f"
+          done
+
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "::error::gofmt されていないファイルがある: $unformatted"
+            exit 1
+          fi
+
+      - run: go vet ./...
+
+      # サービスのポートは job コンテキストからしか取れないので、ジョブではなくステップの env に書く
+      - run: go test ./...
+        env:
+          TEST_DATABASE_URL: postgres://sanpo:sanpo-ci@localhost:${{ job.services.db.ports['5432'] }}/sanpo
+
+  docker:
+    name: docker (${{ matrix.image }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: api
+            context: backend
+            runner: [self-hosted, linux]
+          # web のイメージは中で Flutter のビルドをする
+          - image: web
+            context: frontend
+            runner: [self-hosted, linux, flutter]
+          - image: seed
+            context: data
+            runner: [self-hosted, linux]
+    steps:
+      - uses: actions/checkout@v4
+
+      # setup-buildx-action は使わず、サーバーの Docker(docker ドライバ)でビルドする。
+      # 層のキャッシュがサーバーに残るので、2 回目からは変えた部分だけビルドし直す
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          push: false
+          # 決まった名前を付け、実行のたびに名前のないイメージが増えないようにする
+          tags: sanpo-ci-${{ matrix.image }}:latest
