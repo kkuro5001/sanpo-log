@@ -353,7 +353,7 @@ docker compose up -d
 ### 5. CI/CD(セルフホストランナー)
 GitHub Actions は自宅サーバーのセルフホストランナーで動かします([ADR 0025](docs/adr/0025-ci-cd-with-github-actions.md))。
 
-- `ci.yml`: プルリクエストと main への push で、`flutter analyze` / `flutter test`・Go のテスト(PostGIS つき)・3 つのイメージのビルド
+- `ci.yml`: プルリクエストと main への push で、`flutter analyze` / `flutter test`・Go のテスト(PostGIS つき)・3 つのイメージのビルド。`frontend/` と `ci.yml` が変わっていなければ、Flutter のテストと web のイメージのビルドは飛ばす([ADR 0029](docs/adr/0029-skip-flutter-ci-when-unchanged.md))
 - `cd.yml`: main で CI が通ったら、`ghcr.io/<owner>/sanpo-api`・`sanpo-web` に SHA と `latest` のタグで push
 
 ランナーの用意(サーバーで一度だけ):
