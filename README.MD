@@ -379,7 +379,9 @@ root でログインしていて `sudo` がない場合(Debian の最小構成�
 5. Settings → Runners でランナーが Idle になっていることを確かめる
 
 - Web 版に焼き込む API の URL は、Settings → Secrets and variables → Actions → Variables の `SANPO_API_BASE_URL` で決める(未設定なら同梱アセットのスポットを使う)
-- リポジトリを公開にするときは、他人のプルリクエストのコードがサーバーで動かないよう、フォークからの実行に承認を必須にする
+- リポジトリは公開なので、他人のプルリクエストのコードがサーバーで動かないようにする([ADR 0033](docs/adr/0033-block-fork-jobs-on-self-hosted-runner.md))
+  - GitHub の設定で、外部の人の PR は毎回承認を必須にしてある。**フォークの PR の実行は承認しない**
+  - サーバーに `.github/runner/job-started.sh` を置き、フォークからのジョブを断る(設置の手順はファイルの冒頭)
 - イメージやビルドのキャッシュがたまったら、`docker image prune` / `docker builder prune` で掃除する
 
 ---
