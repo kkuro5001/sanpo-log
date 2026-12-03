@@ -42,12 +42,12 @@ sanpo+ は、こうした課題を次の 3 つのアプローチで解決しま�
 
 チェックは、実機で動作を確かめて完成としたものに付けます。機能ごとの細かい状態(未着手・着手中・完了)は [docs/spec/features.md](docs/spec/features.md) にあります。
 
-**現在の実装状況(2026-11-16)**
+**現在の実装状況(2026-11-30)**
 
 | 機能 | 状況 |
 |---|---|
-| 周辺スポットの地図表示・詳細・半径調整・カテゴリ絞り込み | 実装済み(調査用の 3 エリアのデータで動作) |
-| サーバーからのスポット取得 | 実装済み(`GET /cells/{geohash}/spots`。スマホ内の DB に保存して表示) |
+| 周辺スポットの地図表示・詳細・半径調整・カテゴリ絞り込み | 実装済み(現在地の周りを表示。調査エリアの選択はなくした) |
+| サーバーからのスポット取得 | 実装済み(`GET /cells/{geohash}/spots`。スマホ内の DB に保存して表示)。関西全体を PBF から取り込める([ADR 0030](docs/adr/0030-import-spots-from-kansai-pbf.md)。PC の DB と API で確かめた。アプリでの表示と自宅サーバーは未確認) |
 | 散歩の軌跡の記録 | 着手中。ボタンで記録を始め・終え、測位した点をスマホ内に保存する。Android はアプリを閉じても記録が続く(実機で確認済み)。振り返り画面で日付・時間を選んで軌跡を地図に表示できる。地図の線と距離は GPS のノイズを除き、電車などに乗った区間を歩きと分けてから出し、線は時刻で色を変えて歩いた順に伸びていくように再生し、滞在した場所に番号を出す。終えた散歩は振り返り画面から削除できる。一日中の自動記録はこれから |
 | 進行方向の優先・近づいたら通知・HTTP/3・プライバシーゾーン | 未着手 |
 
@@ -173,6 +173,9 @@ OpenStreetMap、Foursquare Open Source Places、Wikipedia、自治体のオー�
 
 <!-- 計測後に数値とグラフを記入する -->
 
+### 関西の PBF からのスポットの抜き出し
+PC で 118 秒・メモリ最大 266MB で、62,561 件を抜き出せました。以前に Overpass で取った 3 か所の 595 件のうち 592 件が一致しています([実験](docs/experiments/kansai-pbf-extraction.md))。PC の DB への投入も確かめました。
+
 ### 回線劣化環境での比較
 Raspberry Pi をアクセスポイントにし、tc netem で遅延・パケットロスを再現した環境で計測しました。手順とスクリプトは [experiments/](experiments/) にあります。
 
@@ -240,7 +243,7 @@ sanpo-plus/
 ├── compose.yaml       # ローカル開発用(DB・API・Web 版をまとめて起動、スポットの投入)
 ├── .env.example       # compose.yaml の設定(ポート・DB の接続情報)
 ├── api/               # (未作成)OpenAPI 仕様書
-├── deploy/            # (未作成)自宅サーバー用の Docker Compose・cloudflared の設定
+├── deploy/            # 自宅サーバー用の Docker Compose(overpass/: 関西の Overpass。使わない方針。API・DB・cloudflared は未作成)
 ├── experiments/       # (未作成)回線劣化実験の設定と計測スクリプト
 ├── .github/workflows/ # CI/CD(ci.yml: 解析・テスト・イメージのビルド、cd.yml: GHCR への push)
 └── docs/              # 仕様書・設計判断の記録(ADR)・実験・開発ログ
@@ -323,7 +326,25 @@ Web 版(`flutter run -d chrome --web-port=8788`)で PC の API を呼ぶとき�
 
 ※ バックグラウンドでの位置取得や通知の動作確認、HTTP/3 の動作確認には実機が必要です。
 
-### 3. 自宅サーバーでの公開運用
+### 3. スポットの取り込み
+関西の PBF から必要なスポットを抜き出して DB に入れます([ADR 0030](docs/adr/0030-import-spots-from-kansai-pbf.md)・[0032](docs/adr/0032-mark-region-cells-and-delete-missing-spots.md))。先に、下の表(`spot_cells`)を足しておきます。
+
+```bash
+# 仮想環境に pip install osmium psutil をしておく。PBF などはリポジトリの外に置く
+curl -L -C - -o kansai.osm.pbf https://download.geofabrik.de/asia/japan/kansai/kansai-latest.osm.pbf
+curl -L -o kansai.poly https://download.geofabrik.de/asia/japan/kansai.poly
+python -I -X utf8 data/pbf_probe.py kansai.osm.pbf kansai_spots.json
+python data/import_spots.py --region kansai.poly kansai_spots.json | docker compose exec -T db psql -U sanpo -d sanpo -v ON_ERROR_STOP=1
+```
+
+API には、まだ取得していないマス目を Overpass からその場で取る機能もありますが、`.env` に `OVERPASS_URL` を書かなければ動きません([ADR 0028](docs/adr/0028-do-not-query-overpass-unless-configured.md))。自宅の Overpass(`deploy/overpass/`)は起動しておらず、使わない方針です。
+
+既にある DB には、取得済みのマス目の表を手で足します(何度流してもよい)。
+```bash
+docker compose exec -T db psql -U sanpo -d sanpo -v ON_ERROR_STOP=1 < backend/db/init/002_spot_cells.sql
+```
+
+### 4. 自宅サーバーでの公開運用(未作成)
 ```bash
 cd deploy
 # cloudflared のトークンなどを .env に記入
@@ -332,10 +353,10 @@ docker compose up -d
 
 <!-- Cloudflare 側の設定(HTTP/3 の有効化、キャッシュ無効化)の手順を記入する -->
 
-### 4. CI/CD(セルフホストランナー)
+### 5. CI/CD(セルフホストランナー)
 GitHub Actions は自宅サーバーのセルフホストランナーで動かします([ADR 0025](docs/adr/0025-ci-cd-with-github-actions.md))。
 
-- `ci.yml`: プルリクエストと main への push で、`flutter analyze` / `flutter test`・Go のテスト(PostGIS つき)・3 つのイメージのビルド
+- `ci.yml`: プルリクエストと main への push で、`flutter analyze` / `flutter test`・Go のテスト(PostGIS つき)・3 つのイメージのビルド。`frontend/` と `ci.yml` が変わっていなければ、Flutter のテストと web のイメージのビルドは飛ばす([ADR 0029](docs/adr/0029-skip-flutter-ci-when-unchanged.md))
 - `cd.yml`: main で CI が通ったら、`ghcr.io/<owner>/sanpo-api`・`sanpo-web` に SHA と `latest` のタグで push
 
 ランナーの用意(サーバーで一度だけ):
@@ -367,7 +388,7 @@ root でログインしていて `sudo` がない場合(Debian の最小構成�
 
 | 期間 | 内容 | 状態 |
 |---|---|---|
-| 1 ヶ月目 | 環境構築、スポット収集、周辺検索 API、提案表示(MVP) | 🟨 環境構築(Docker でまとめて起動)・スポット収集(調査用 3 エリア)・マス目単位の取得 API・提案表示まで。進行方向の優先は未着手 |
+| 1 ヶ月目 | 環境構築、スポット収集、周辺検索 API、提案表示(MVP) | 🟨 環境構築(Docker でまとめて起動)・スポット収集(調査用 3 エリア。関西全体は PBF から取り込む。PC の DB で確認済み)・マス目単位の取得 API・提案表示まで。進行方向の優先は未着手 |
 | 2 ヶ月目 | 軌跡記録、ノイズ除去、振り返り画面、オフラインファースト化 | 🟨 軌跡の保存・振り返り画面・ノイズ除去まで。スポットはスマホ内の DB から表示している |
 | 3 ヶ月目 | 先読み、Redis キャッシュ、HTTP/3、計測実験、仕上げ | ⬜ |
 

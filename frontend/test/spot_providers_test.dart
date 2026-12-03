@@ -2,7 +2,6 @@ import 'package:app/core/database/app_database.dart';
 import 'package:app/features/location/location_providers.dart';
 import 'package:app/features/spots/spot.dart';
 import 'package:app/features/spots/spot_providers.dart';
-import 'package:app/features/spots/survey_area.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -124,29 +123,18 @@ void main() {
     expect(counts[SpotCategory.park], 1);
   });
 
-  test('現在地が調査範囲外ならエリア中心を地図の中心にする', () async {
-    // 梅田(選択中の豊中から約 10km)に居る想定
-    final container = await _ready(
-      location: const LocationAvailable(LatLng(34.7025, 135.4959)),
-    );
+  test('どこにいても現在地をスポットを探す中心にする', () async {
+    // 調査用アセットのない場所(東京駅)。API からそのマス目を取り込む
+    const tokyo = LatLng(35.6812, 139.7671);
+    final container = await _ready(location: const LocationAvailable(tokyo));
 
-    expect(container.read(mapCenterProvider), SurveyArea.toyonaka.center);
-    expect(container.read(isOutsideSurveyAreaProvider), isTrue);
+    expect(container.read(mapCenterProvider), tokyo);
   });
 
-  test('現在地が取れない場合もエリア中心を使う', () async {
+  test('現在地が取れない場合は既定の中心を使う', () async {
     final container = await _ready(location: const LocationUnavailable('テスト'));
 
-    expect(container.read(mapCenterProvider), SurveyArea.toyonaka.center);
-    expect(container.read(isOutsideSurveyAreaProvider), isFalse);
-  });
-
-  test('エリアを切り替えると地図の中心も移動する', () async {
-    final container = await _ready(location: const LocationUnavailable('テスト'));
-
-    container.read(selectedAreaProvider.notifier).select(SurveyArea.senri);
-
-    expect(container.read(mapCenterProvider), SurveyArea.senri.center);
+    expect(container.read(mapCenterProvider), fallbackMapCenter);
   });
 
   test('未知のカテゴリラベルは other に落ちる', () {

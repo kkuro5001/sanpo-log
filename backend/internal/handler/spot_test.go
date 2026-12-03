@@ -4,11 +4,13 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"testing"
 
 	"github.com/kkuro5001/sanpo-log/internal/repository"
+	"github.com/kkuro5001/sanpo-log/internal/service"
 )
 
 type fakeSpots struct {
@@ -107,5 +109,14 @@ func TestListByCell_DBエラーは500で詳細を返さない(t *testing.T) {
 	json.Unmarshal(rec.Body.Bytes(), &body)
 	if body["error"] != "スポットを取得できませんでした" {
 		t.Errorf("error = %q", body["error"])
+	}
+}
+
+func TestListByCell_取得できなかったマス目は503(t *testing.T) {
+	err := fmt.Errorf("%w(マス目 xn0m7m): 429", service.ErrFetchFailed)
+	rec := serve(t, &fakeSpots{err: err}, "/cells/xn0m7m/spots")
+
+	if rec.Code != http.StatusServiceUnavailable {
+		t.Fatalf("status = %d, want 503", rec.Code)
 	}
 }

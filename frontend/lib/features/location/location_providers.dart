@@ -10,8 +10,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
-import '../spots/survey_area.dart';
-
 /// 現在地の取得結果。失敗理由を画面に出したいので、例外ではなく値で表す。
 sealed class LocationState {
   const LocationState();
@@ -52,7 +50,7 @@ enum LocationProblem {
 
 /// 開発用の現在地の上書き。
 ///
-/// 調査データのあるエリアを手元で確認するために使う。
+/// PC の Web 版など、実際の現在地とは別の場所のスポットを手元で確認するために使う。
 ///   flutter run --dart-define=SANPO_FAKE_LOCATION=34.7817,135.4694
 const _fakeLocation = String.fromEnvironment('SANPO_FAKE_LOCATION');
 
@@ -148,30 +146,19 @@ final livePositionProvider = StreamProvider<LatLng>((ref) async* {
   ).map((p) => LatLng(p.latitude, p.longitude));
 });
 
-const _distance = Distance();
+/// 現在地を使えないときの地図とスポットを探す中心(梅田駅の付近)。
+///
+/// 位置情報が拒否されている・測位できないときでも、地図が何もない海の上にならないようにする。
+/// 現在地が取れたら、そちらに切り替わる。
+const fallbackMapCenter = LatLng(34.7025, 135.4959);
 
 /// スポットを探す中心(提案範囲の円の中心)。
 ///
-/// 現在地が選択中エリアの調査範囲内にあればそれを使い、範囲外(または取得
-/// できない)ならエリアの中心に寄せる。調査データは半径 1km 分しかないため、
-/// 現在地をそのまま使うとスポットが 1 件も出ない画面になるのを避けている。
-/// 地図の表示位置と現在地マーカーは、これとは別に実際の現在地を使う。
+/// 現在地が取れればそこを使い、取れなければ [fallbackMapCenter] を使う。どこにいても、
+/// そのマス目のスポットを API(まだ取得していないマス目はサーバーが Overpass から取る、ADR 0027)から取り込む。
+/// 起動時の現在地([currentLocationProvider])で決め、歩いても動かさない。
 final mapCenterProvider = Provider<LatLng>((ref) {
-  final area = ref.watch(selectedAreaProvider);
   final state = ref.watch(currentLocationProvider).value;
-
-  if (state is LocationAvailable) {
-    final d = _distance.as(LengthUnit.Meter, state.position, area.center);
-    if (d <= SurveyArea.coverageMeters) return state.position;
-  }
-  return area.center;
-});
-
-/// 現在地が選択中エリアの外にあるか。画面に注意書きを出すために使う。
-final isOutsideSurveyAreaProvider = Provider<bool>((ref) {
-  final state = ref.watch(currentLocationProvider).value;
-  if (state is! LocationAvailable) return false;
-  final area = ref.watch(selectedAreaProvider);
-  return _distance.as(LengthUnit.Meter, state.position, area.center) >
-      SurveyArea.coverageMeters;
+  if (state is LocationAvailable) return state.position;
+  return fallbackMapCenter;
 });

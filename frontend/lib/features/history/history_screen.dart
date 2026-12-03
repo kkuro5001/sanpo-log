@@ -22,7 +22,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
-import '../spots/survey_area.dart';
+import '../location/location_providers.dart';
 import '../tracks/track.dart';
 import '../tracks/track_cleaner.dart';
 import 'history_providers.dart';
@@ -354,7 +354,7 @@ class _TrackMapState extends ConsumerState<_TrackMap>
                 // 再生中に線が伸びても作り直さないよう、全体の点の数で決める
                 key: ValueKey((day, range, fit.length)),
                 options: MapOptions(
-                  initialCenter: ref.watch(selectedAreaProvider).center,
+                  initialCenter: fallbackMapCenter,
                   initialZoom: 14,
                   initialCameraFit: fit.isEmpty
                       ? null

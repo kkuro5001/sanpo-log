@@ -18,8 +18,14 @@ import (
 
 	"github.com/kkuro5001/sanpo-log/internal/config"
 	"github.com/kkuro5001/sanpo-log/internal/handler"
+	"github.com/kkuro5001/sanpo-log/internal/overpass"
 	"github.com/kkuro5001/sanpo-log/internal/repository"
+	"github.com/kkuro5001/sanpo-log/internal/service"
 )
+
+// fetchTimeout は、まだ取得していないマス目を Overpass から取るのにかける上限(順番待ちを含む)。
+// Overpass 側の上限([timeout:25])に、通信と DB への保存の分を足している。
+const fetchTimeout = 30 * time.Second
 
 func main() {
 	if err := run(); err != nil {
@@ -46,7 +52,20 @@ func run() error {
 		return errors.Join(errors.New("DB に接続できません(docker compose up -d で起動しているか確認)"), err)
 	}
 
-	spots := handler.NewSpotHandler(repository.NewSpotRepository(pool))
+	// まだ取得していないマス目は、その場で Overpass から取って保存してから返す(docs/adr/0027)。
+	// OVERPASS_URL がなければ取りに行かない(docs/adr/0028)
+	var fetcher service.SpotFetcher
+	if cfg.OverpassURL != "" {
+		fetcher = overpass.NewClient(cfg.OverpassURL, &http.Client{Timeout: fetchTimeout})
+	} else {
+		slog.Warn("OVERPASS_URL が未設定のため、DB にないマス目のスポットは取りに行きません")
+	}
+	spotService := service.NewSpotService(
+		repository.NewSpotRepository(pool),
+		fetcher,
+		fetchTimeout,
+	)
+	spots := handler.NewSpotHandler(spotService)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /cells/{geohash}/spots", spots.ListByCell)
@@ -58,12 +77,13 @@ func run() error {
 		w.Write([]byte("ok"))
 	})
 
+	// WriteTimeout は、初めてのマス目で Overpass からの取得を待って返すため、取得の上限より少し長くする
 	srv := &http.Server{
 		Addr:              cfg.Addr,
 		Handler:           handler.LogRequests(handler.AllowOrigins(cfg.AllowedOrigins, mux)),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
-		WriteTimeout:      10 * time.Second,
+		WriteTimeout:      fetchTimeout + 5*time.Second,
 		IdleTimeout:       60 * time.Second,
 	}
 

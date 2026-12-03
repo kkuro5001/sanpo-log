@@ -83,7 +83,7 @@ void main() {
         return <Spot>[];
       });
 
-      async.elapse(const Duration(seconds: 11));
+      async.elapse(ApiSpotSource.timeout + const Duration(seconds: 1));
 
       expect(error, isA<TimeoutException>());
     });

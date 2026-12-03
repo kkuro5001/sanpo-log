@@ -7,7 +7,6 @@ import 'package:latlong2/latlong.dart';
 import '../location/location_providers.dart';
 import '../spots/spot.dart';
 import '../spots/spot_providers.dart';
-import '../spots/survey_area.dart';
 import '../tracks/background_location.dart';
 import '../tracks/track_recorder.dart';
 
@@ -22,7 +21,7 @@ class HomeMapScreen extends ConsumerStatefulWidget {
 class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
   final _mapController = MapController();
 
-  /// 地図は選択中エリアの中心で即座に描き、現在地が確定したら移動する。
+  /// 地図は [fallbackMapCenter] で即座に描き、現在地が確定したら移動する。
   /// 測位を待ってから描画すると、室内では十数秒間なにも出ない画面になるため。
   static const _initialZoom = 15.0;
 
@@ -76,15 +75,10 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // 現在地が取れたら、その場所に地図を動かす(調査エリアの外でも実際の現在地を出す)。
+    // 現在地が取れたら、その場所に地図を動かす。
     ref.listen(currentLocationProvider, (_, next) {
       if (next.value case LocationAvailable(:final position)) _moveTo(position);
     });
-    // エリアを切り替えたら、スポットを探す中心(エリアの中心か、範囲内なら現在地)に動かす。
-    ref.listen(
-      selectedAreaProvider,
-      (_, _) => _moveTo(ref.read(mapCenterProvider)),
-    );
 
     final center = ref.watch(mapCenterProvider);
     final locationState = ref.watch(currentLocationProvider);
@@ -151,13 +145,8 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const _AreaSelector(),
                 if (locationState.value case final LocationUnavailable u)
                   _LocationBanner(state: u),
-                if (ref.watch(isOutsideSurveyAreaProvider))
-                  const _TopBanner(
-                    message: '現在地はこのエリアの調査範囲外です。スポットはエリアの中心の周りから探しています。',
-                  ),
                 if (spotsAsync case AsyncError(:final error))
                   _TopBanner(message: 'スポットを読み込めませんでした: $error'),
               ],
@@ -351,43 +340,6 @@ class _BackgroundLocationPromptState
         avatar: const Icon(Icons.restart_alt, size: 18),
         label: const Text('再起動後も記録する'),
         onPressed: _ask,
-      ),
-    );
-  }
-}
-
-/// 調査エリアの切り替え。この段階かぎりの開発用 UI。
-class _AreaSelector extends ConsumerWidget {
-  const _AreaSelector();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final selected = ref.watch(selectedAreaProvider);
-
-    return Padding(
-      padding: const EdgeInsets.all(12),
-      child: Material(
-        elevation: 2,
-        borderRadius: BorderRadius.circular(24),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<SurveyArea>(
-              value: selected,
-              icon: const Icon(Icons.expand_more),
-              borderRadius: BorderRadius.circular(12),
-              items: [
-                for (final area in SurveyArea.values)
-                  DropdownMenuItem(value: area, child: Text(area.label)),
-              ],
-              onChanged: (area) {
-                if (area != null) {
-                  ref.read(selectedAreaProvider.notifier).select(area);
-                }
-              },
-            ),
-          ),
-        ),
       ),
     );
   }
