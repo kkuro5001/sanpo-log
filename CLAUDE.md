@@ -8,7 +8,7 @@ sanpo+(散歩中に寄り道先を提案し、歩いた軌跡を残すアプリ)
 |---|---|---|
 | `frontend/` | Flutter アプリ(Riverpod / flutter_map / geolocator / drift)。`Dockerfile` で Web 版をビルドして nginx で配る | 地図表示・周辺スポット表示、端末内 DB での周辺検索、散歩の軌跡の保存まで実装済み |
 | `backend/` | Go API サーバー + PostgreSQL / PostGIS(Docker) | `GET /cells/{geohash}/spots` を実装済み。アプリから呼んでいる。まだ取得していないマス目は Overpass(`OVERPASS_URL`)からその場で取って保存する([ADR 0027](docs/adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))。`OVERPASS_URL` がなければ取りに行かない([ADR 0028](docs/adr/0028-do-not-query-overpass-unless-configured.md)) |
-| `data/` | スポット収集・DB 投入・タイムライン調査のスクリプト(Python、標準ライブラリのみ)。アプリやサーバーの実行時には使わない | 調査用。`import_spots.py` は Docker の seed からも使う |
+| `data/` | スポット収集・DB 投入・タイムライン調査のスクリプト(Python、標準ライブラリのみ。`pbf_probe.py` だけ pyosmium が要る)。アプリやサーバーの実行時には使わない | 調査用。`import_spots.py` は Docker の seed からも使う |
 | `compose.yaml` | DB・API・Web 版をまとめて起動する Docker Compose([ADR 0016](docs/adr/0016-run-dev-stack-with-docker-compose.md))。設定は直下の `.env`(`.env.example` を写す) | |
 | `docs/` | 仕様書・設計判断・実験・開発ログ | 下記のルールで更新する |
 | `deploy/` | 自宅サーバーで動かす Docker Compose | `overpass/`: 関西の Overpass の設定。**起動しておらず、使わない方針**(スポットは PBF から取り込む。[ADR 0030](docs/adr/0030-import-spots-from-kansai-pbf.md)、未実装)。API・DB の移行は未作成 |
@@ -42,6 +42,9 @@ cd backend && go test ./...              # DB を使うテストは TEST_DATABAS
 # スポットデータの取得とアセット化
 cd data && python overpass_probe.py --lat <緯度> --lon <経度> --radius 1000 --name <エリア名>
 cd data && python to_asset.py output/<エリア名>_r1000.json ../frontend/assets/spots/<エリア名>.json
+
+# 関西の PBF からの抜き出し(調査用。仮想環境に osmium と psutil が要る。PBF はリポジトリに入れない)
+cd data && python -I -X utf8 pbf_probe.py <PBF> <出力する JSON> --compare ../frontend/assets/spots/toyonaka.json
 
 # Google マップのタイムライン(書き出した JSON は data/private/ に置く。.gitignore で除外済み)
 cd data && python inspect_timeline.py private/Timeline.json   # 形式(キーの構造)を調べる。値は出さない

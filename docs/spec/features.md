@@ -68,7 +68,7 @@
 |---|---|---|---|---|
 | 5-1 | Overpass API からの取得 | Must | ✅ | `data/overpass_probe.py` |
 | 5-2 | 提案に使える形への変換 | Must | ✅ | `data/to_asset.py` |
-| 5-3 | DB への投入バッチ | Must | 🟨 | 調査用アセットの投入(`data/import_spots.py`、compose の seed)はある。それ以外の場所は、関西の PBF から抜き出して投入する予定([ADR 0030](../adr/0030-import-spots-from-kansai-pbf.md)、未実装) |
+| 5-3 | DB への投入バッチ | Must | 🟨 | 調査用アセットの投入(`data/import_spots.py`、compose の seed)はある。それ以外の場所は、関西の PBF から抜き出して投入する予定([ADR 0030](../adr/0030-import-spots-from-kansai-pbf.md)、投入は未実装)。抜き出しは `data/pbf_probe.py` で試し、62,561 件が取れた([実験](../experiments/kansai-pbf-extraction.md)) |
 | 5-4 | Foursquare / Wikipedia / 自治体データとの統合 | Should | ⬜ | 重複排除が必要 |
 | 5-5 | 知名度スコアの算出 | Should | ⬜ | Wikipedia 閲覧数だけでは足りない(後述) |
 | 5-6 | データ更新の自動化 | Could | ⬜ | PBF をときどき取り込み直す予定([ADR 0030](../adr/0030-import-spots-from-kansai-pbf.md)、未実装) |

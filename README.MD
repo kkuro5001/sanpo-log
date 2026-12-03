@@ -173,6 +173,9 @@ OpenStreetMap、Foursquare Open Source Places、Wikipedia、自治体のオー�
 
 <!-- 計測後に数値とグラフを記入する -->
 
+### 関西の PBF からのスポットの抜き出し
+PC で 118 秒・メモリ最大 266MB で、62,561 件を抜き出せました。以前に Overpass で取った 3 か所の 595 件のうち 592 件が一致しています([実験](docs/experiments/kansai-pbf-extraction.md))。DB への投入はこれからです。
+
 ### 回線劣化環境での比較
 Raspberry Pi をアクセスポイントにし、tc netem で遅延・パケットロスを再現した環境で計測しました。手順とスクリプトは [experiments/](experiments/) にあります。
 
