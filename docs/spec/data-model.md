@@ -52,10 +52,11 @@ PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 000
 
 ### spots(実装済み)
 
-スポットの正本。入り方は 2 つある。どちらも同じ ID は上書きし、中身が変わらなければ `updated_at` を進めない。
+スポットの正本。入り方は次のとおり。実装済みのものは、同じ ID は上書きし、中身が変わらなければ `updated_at` を進めない。
 
 - 調査用アセットの 3 か所:`data/import_spots.py` で投入する
-- それ以外:アプリに頼まれたときに API が Overpass から取得して入れる([ADR 0027](../adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))
+- 関西の全体:PBF から抜き出して投入する予定([ADR 0030](../adr/0030-import-spots-from-kansai-pbf.md)、未実装)
+- `OVERPASS_URL` を設定したとき:アプリに頼まれたときに API が Overpass から取得して入れる([ADR 0027](../adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))
 
 API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)がマス目単位でアプリに配る。マス目は 6 文字に固定し、それ以外は 400 を返す(短い geohash で広い範囲を一度に読ませないため)。レスポンスはアセットの JSON と同じ形 `{"spots": [{id, name, category, lat, lon, isChain?, tags?}]}`。
 
