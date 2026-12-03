@@ -324,7 +324,7 @@ Web 版(`flutter run -d chrome --web-port=8788`)で PC の API を呼ぶとき�
 ※ バックグラウンドでの位置取得や通知の動作確認、HTTP/3 の動作確認には実機が必要です。
 
 ### 3. 自宅サーバーの Overpass(スポットの取得先)
-まだ取得していないマス目のスポットは、API が Overpass API から取ってきます([ADR 0027](docs/adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))。公開の Overpass は混雑で受け付けないことが多いため、自宅サーバーに関西の Overpass を立てて使います。
+まだ取得していないマス目のスポットは、API が Overpass API から取ってきます([ADR 0027](docs/adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))。公開の Overpass は混雑で受け付けないことが多いため、自宅サーバーに関西の Overpass を立てて使う方針です。**まだ起動していません**(以下の手順は未確認)。
 
 ```bash
 # 自宅サーバーで
@@ -334,7 +334,7 @@ docker compose up -d       # 初回は関西のデータ(約 340MB)から DB を
 docker compose logs -f     # 進み具合
 ```
 
-PC の `docker compose` の API から使うときは、リポジトリ直下の `.env` に `OVERPASS_URL=http://<自宅サーバー>:12345/api/interpreter` を書き、`docker compose up -d api` で起動し直します。書かなければ公開の Overpass API を使います。
+PC の `docker compose` の API から使うときは、リポジトリ直下の `.env` に `OVERPASS_URL=http://<自宅サーバー>:12345/api/interpreter` を書き、`docker compose up -d api` で起動し直します。書かなければ取りに行かず、DB にある分(seed で投入した 3 か所)だけを返します([ADR 0028](docs/adr/0028-do-not-query-overpass-unless-configured.md))。
 
 既にある DB には、取得済みのマス目の表を手で足します(何度流してもよい)。
 ```bash

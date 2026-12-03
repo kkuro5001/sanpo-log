@@ -167,3 +167,23 @@ func TestListByCellKeepsFetchingAfterClientGivesUp(t *testing.T) {
 		time.Sleep(5 * time.Millisecond)
 	}
 }
+
+func TestListByCellWithoutFetcher(t *testing.T) {
+	store := newFakeStore()
+	store.cells["xn0m7m"] = []repository.Spot{park} // 調査用アセットから投入した分
+	svc := NewSpotService(store, nil, time.Second)
+
+	// 投入済みのスポットは返す。取得済みにはせず、取得先を設定したら取り直せるようにする
+	spots, err := svc.ListByCell(context.Background(), "xn0m7m")
+	if err != nil || len(spots) != 1 {
+		t.Fatalf("spots = %+v, err = %v", spots, err)
+	}
+	if store.fetched["xn0m7m"] {
+		t.Error("取得していないマス目を取得済みにした")
+	}
+
+	// 1 件もないマス目は、空ではなくエラーにする
+	if _, err := svc.ListByCell(context.Background(), "xn0m3k"); !errors.Is(err, ErrFetchFailed) {
+		t.Errorf("err = %v, want ErrFetchFailed", err)
+	}
+}

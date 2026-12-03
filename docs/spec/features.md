@@ -1,6 +1,6 @@
 # 機能一覧と優先度
 
-最終更新: 2026-11-30
+最終更新: 2026-12-03
 
 優先度は MoSCoW で表す。
 
@@ -71,8 +71,8 @@
 | 5-3 | DB への投入バッチ | Must | 🟨 | 調査用アセットの投入(`data/import_spots.py`、compose の seed)はある。それ以外の場所は 5-7 のその場の取得でそろえる |
 | 5-4 | Foursquare / Wikipedia / 自治体データとの統合 | Should | ⬜ | 重複排除が必要 |
 | 5-5 | 知名度スコアの算出 | Should | ⬜ | Wikipedia 閲覧数だけでは足りない(後述) |
-| 5-6 | データ更新の自動化 | Could | 🟨 | 自宅の Overpass は Geofabrik の差分で 1 時間ごとに更新する(未確認)。サーバーの取得済みのマス目は取り直さない |
-| 5-7 | まだ取得していないマス目をサーバーがその場で取る | Must | 🟨 | API が Overpass から取得して DB に保存してから返す(`backend/internal/service/spot.go`・`backend/internal/overpass/overpass.go`、[ADR 0027](../adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))。取得先は自宅サーバーの関西の Overpass(`deploy/overpass/`)。サーバー側は実装済み。自宅の Overpass を立てて確かめるのはこれから |
+| 5-6 | データ更新の自動化 | Could | 🟨 | 自宅の Overpass は Geofabrik の差分で 1 時間ごとに更新する設定(未起動・未確認)。サーバーの取得済みのマス目は取り直さない |
+| 5-7 | まだ取得していないマス目をサーバーがその場で取る | Must | 🟨 | API が Overpass から取得して DB に保存してから返す(`backend/internal/service/spot.go`・`backend/internal/overpass/overpass.go`、[ADR 0027](../adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))。取得先は `OVERPASS_URL` で指定し、なければ取りに行かない([ADR 0028](../adr/0028-do-not-query-overpass-unless-configured.md))。自宅サーバーの関西の Overpass(`deploy/overpass/`)を使う予定だが、まだ起動していない。問い合わせと変換は、公開サーバーで 1 マスだけ確かめた |
 
 ---
 

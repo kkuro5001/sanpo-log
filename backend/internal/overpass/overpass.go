@@ -7,10 +7,11 @@
 //
 // 使い方:
 //
-//	c := overpass.NewClient("https://overpass-api.de/api/interpreter", http.DefaultClient)
+//	c := overpass.NewClient("http://<自宅サーバー>:12345/api/interpreter", http.DefaultClient)
 //	spots, err := c.FetchCell(ctx, "xn0m3k")
 //
-// 公開の Overpass API には利用制限がある(同時に 2 本程度まで)。同時に何本投げるかは呼び出し側で抑える。
+// 公開の Overpass API は、自動化された利用を控えるよう案内している。自前の Overpass に向ける(docs/adr/0027・0028)。
+// 同時に何本投げるかは呼び出し側で抑える。
 package overpass
 
 import (
@@ -27,9 +28,6 @@ import (
 	"github.com/kkuro5001/sanpo-log/internal/geohash"
 	"github.com/kkuro5001/sanpo-log/internal/repository"
 )
-
-// DefaultEndpoint は公開の Overpass API。
-const DefaultEndpoint = "https://overpass-api.de/api/interpreter"
 
 // queryTimeoutSeconds は Overpass 側に伝える処理の上限([timeout:N])。
 // アプリを待たせすぎないよう、1 マス(約 600m × 1km)には十分な短さにしている。
@@ -61,7 +59,7 @@ type Client struct {
 	http     *http.Client
 }
 
-// NewClient は endpoint(例 DefaultEndpoint)に問い合わせる Client を作る。
+// NewClient は endpoint(Overpass API の /api/interpreter の URL)に問い合わせる Client を作る。
 // 応答を待つ上限は、呼び出し側が ctx か httpClient の Timeout で決める。
 func NewClient(endpoint string, httpClient *http.Client) *Client {
 	return &Client{endpoint: endpoint, http: httpClient}

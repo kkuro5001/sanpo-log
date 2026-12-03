@@ -66,3 +66,16 @@
 - 差分(`kansai/updates/`)での更新が回るかを確かめ、Overpass のイメージの版を固定する
 - API・DB を自宅サーバーに移す(`deploy/` の残り)
 - 歩いて離れたときに、スポットを探す中心を動かす(進行方向の先読みと一緒に考える)
+
+## 2026-12-03(Overpass の取得先の既定をなくし、docs の誤りを直す)
+
+### やったこと
+- 本物の Overpass(maps.mail.ru)から 1 マスを取得し、クエリと変換が動くことを確かめた(27 件、14.3 秒。[実験](../experiments/public-overpass-availability.md))
+- `OVERPASS_URL` の既定(公開の overpass-api.de)をなくした。未設定なら取りに行かず、DB にある分だけを返し、1 件もなければ 503 にする([ADR 0028](../adr/0028-do-not-query-overpass-unless-configured.md))。`service`・`config`・`cmd/server`・`compose.yaml`・`.env.example` を変え、テストを 1 件足した
+- docs を直した: 自宅の Overpass を使っているように読める記述に「まだ起動していない」と書いた。実験の記録の、推測で書いた時刻と、実際と違うクエリの説明を直した
+
+### わかったこと・ハマったこと
+- 本物の Overpass から一度も取れていないまま PR #18 をマージしていた。偽の応答を使うテストでは、クエリの文法の誤りは見つからない。外部の API を使う変更は、マージの前に本物で 1 回確かめる
+
+### 次にやること
+- 自宅サーバーで `deploy/overpass/` を起動し、API から 1 マス取れることを確かめる
