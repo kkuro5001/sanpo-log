@@ -46,6 +46,9 @@ cd data && python to_asset.py output/<エリア名>_r1000.json ../frontend/asset
 # 関西の PBF からの抜き出し(調査用。仮想環境に osmium と psutil が要る。PBF はリポジトリに入れない)
 cd data && python -I -X utf8 pbf_probe.py <PBF> <出力する JSON> --compare ../frontend/assets/spots/toyonaka.json
 
+# 上の結果を、関西の全体として DB に入れる(境界の .poly は Geofabrik から取得。消えたスポットは DB からも消える)
+python data/import_spots.py --region <kansai.poly> <抜き出した JSON> | docker compose exec -T db psql -U sanpo -d sanpo -v ON_ERROR_STOP=1
+
 # Google マップのタイムライン(書き出した JSON は data/private/ に置く。.gitignore で除外済み)
 cd data && python inspect_timeline.py private/Timeline.json   # 形式(キーの構造)を調べる。値は出さない
 cd data && python -I timeline_stats.py private/Timeline.json  # 点の間隔・区間の長さなどの数値の傾向

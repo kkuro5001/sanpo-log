@@ -55,7 +55,7 @@ PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 000
 スポットの正本。入り方は次のとおり。実装済みのものは、同じ ID は上書きし、中身が変わらなければ `updated_at` を進めない。
 
 - 調査用アセットの 3 か所:`data/import_spots.py` で投入する
-- 関西の全体:PBF から抜き出して投入する予定([ADR 0030](../adr/0030-import-spots-from-kansai-pbf.md)、未実装)
+- 関西の全体:PBF から `data/pbf_probe.py` で抜き出し、`data/import_spots.py --region` で投入する([ADR 0030](../adr/0030-import-spots-from-kansai-pbf.md)・[ADR 0032](../adr/0032-mark-region-cells-and-delete-missing-spots.md)。PC の DB で確かめた。アプリでの表示と自宅サーバーは未確認)
 - `OVERPASS_URL` を設定したとき:アプリに頼まれたときに API が Overpass から取得して入れる([ADR 0027](../adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))
 
 API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)がマス目単位でアプリに配る。マス目は 6 文字に固定し、それ以外は 400 を返す(短い geohash で広い範囲を一度に読ませないため)。レスポンスはアセットの JSON と同じ形 `{"spots": [{id, name, category, lat, lon, isChain?, tags?}]}`。
@@ -89,7 +89,8 @@ API が Overpass から取得済みのマス目(`backend/db/init/002_spot_cells.
   - マス目の範囲で問い合わせ、そのマス目のスポットを `spots` に入れ替えてから記録する(`SpotRepository.ReplaceCell`)
   - 取得結果にないスポットは、そのマス目から消す
 - スポットが 0 件のマス目も記録する。取得に失敗したマス目は記録しない(503 を返し、アプリがあとで取り直す)
-- `data/import_spots.py` で投入したスポットのマス目は、ここに記録しない。初めて頼まれたときに Overpass から取り直す
+- PBF の取り込み(`--region`)は、境界の内側のマス目を 0 件のものも含めて記録し、今回の結果にないスポットを消す([ADR 0032](../adr/0032-mark-region-cells-and-delete-missing-spots.md))
+- `seed`(`--region` なし)で投入したスポットのマス目は、ここに記録しない。初めて頼まれたときに Overpass から取り直す
 - 自宅の Overpass には関西しかないため、関西の外は 0 件で記録される。地域を広げたら `DELETE FROM spot_cells WHERE spot_count = 0` で取り直させる
 - 取得済みのマス目は、今は取り直さない(鮮度は下の「スポットキャッシュの鮮度と容量」と同じ課題)
 
