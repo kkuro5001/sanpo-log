@@ -1,6 +1,6 @@
 # 機能一覧と優先度
 
-最終更新: 2026-11-16
+最終更新: 2026-11-30
 
 優先度は MoSCoW で表す。
 
@@ -17,11 +17,11 @@
 
 | # | 機能 | 優先度 | 状態 | 備考 |
 |---|---|---|---|---|
-| 1-1 | 現在地周辺のスポットを地図に表示 | Must | ✅ | 調査用データ(アセット)で動作 |
+| 1-1 | 現在地周辺のスポットを地図に表示 | Must | ✅ | 起動時の現在地(取れなければ梅田駅の付近、`fallbackMapCenter`)を中心に探す。調査エリアの選択はなくした([ADR 0027](../adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))。歩いても中心は動かない |
 | 1-2 | スポットの詳細表示 | Must | ✅ | カテゴリ・距離・OSM 補助タグ |
 | 1-3 | 提案半径の調整 | Should | ✅ | 100m〜2000m |
 | 1-4 | カテゴリによる絞り込み | Should | ✅ | 調査目的の暫定 UI |
-| 1-5 | サーバーからのスポット取得 | Must | ✅ | API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)から `ApiSpotSource`(`frontend/lib/features/spots/spot_sync.dart`)で取得。`--dart-define=SANPO_API_BASE_URL` を指定しないときは同梱アセットから取り込む |
+| 1-5 | サーバーからのスポット取得 | Must | ✅ | API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)から `ApiSpotSource`(`frontend/lib/features/spots/spot_sync.dart`)で取得。`--dart-define=SANPO_API_BASE_URL` を指定しないときは同梱アセット(梅田・豊中・千里中央の半径 1km)から取り込む。まだ取得していないマス目はサーバーが待つので、待つ上限は 35 秒 |
 | 1-6 | 進行方向の少し先にあるスポットを優先 | Must | ⬜ | [logic.md](logic.md) 参照 |
 | 1-7 | スポットに近づいたら通知 | Should | ⬜ | ポケットに入れたまま使えること |
 | 1-8 | 「定番寄り〜穴場寄り」の調整 | Should | ⬜ | 知名度スコアが前提。[ADR 0007](../adr/0007-spot-category-definition.md) の課題を参照 |
@@ -68,10 +68,11 @@
 |---|---|---|---|---|
 | 5-1 | Overpass API からの取得 | Must | ✅ | `data/overpass_probe.py` |
 | 5-2 | 提案に使える形への変換 | Must | ✅ | `data/to_asset.py` |
-| 5-3 | DB への投入バッチ | Must | ⬜ | |
+| 5-3 | DB への投入バッチ | Must | 🟨 | 調査用アセットの投入(`data/import_spots.py`、compose の seed)はある。それ以外の場所は 5-7 のその場の取得でそろえる |
 | 5-4 | Foursquare / Wikipedia / 自治体データとの統合 | Should | ⬜ | 重複排除が必要 |
 | 5-5 | 知名度スコアの算出 | Should | ⬜ | Wikipedia 閲覧数だけでは足りない(後述) |
-| 5-6 | データ更新の自動化 | Could | ⬜ | |
+| 5-6 | データ更新の自動化 | Could | 🟨 | 自宅の Overpass は Geofabrik の差分で 1 時間ごとに更新する(未確認)。サーバーの取得済みのマス目は取り直さない |
+| 5-7 | まだ取得していないマス目をサーバーがその場で取る | Must | 🟨 | API が Overpass から取得して DB に保存してから返す(`backend/internal/service/spot.go`・`backend/internal/overpass/overpass.go`、[ADR 0027](../adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))。取得先は自宅サーバーの関西の Overpass(`deploy/overpass/`)。サーバー側は実装済み。自宅の Overpass を立てて確かめるのはこれから |
 
 ---
 

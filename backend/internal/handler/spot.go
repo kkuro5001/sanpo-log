@@ -4,11 +4,13 @@ package handler
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"log/slog"
 	"net/http"
 	"strings"
 
 	"github.com/kkuro5001/sanpo-log/internal/repository"
+	"github.com/kkuro5001/sanpo-log/internal/service"
 )
 
 // cellPrecision はアプリの spotCellPrecision と合わせたマス目の文字数。
@@ -16,7 +18,8 @@ const cellPrecision = 6
 
 const geohashChars = "0123456789bcdefghjkmnpqrstuvwxyz"
 
-// SpotLister はマス目のスポットを返すもの。テストで差し替えるためのインターフェース。
+// SpotLister はマス目のスポットを返すもの。本番では service.SpotService(未取得のマス目は
+// Overpass から取ってくる)。テストで差し替えるためのインターフェース。
 type SpotLister interface {
 	ListByCell(ctx context.Context, cell string) ([]repository.Spot, error)
 }
@@ -43,6 +46,8 @@ type spotJSON struct {
 
 // ListByCell は GET /cells/{geohash}/spots を処理する。
 // スポットが 1 件もないマス目でも 200 と空配列を返す(アプリはそのマス目を取得済みにする)。
+// まだ取得していないマス目を Overpass から取れなかったときは 503 を返す。アプリはそのマス目を
+// 取得済みにせず、あとで取り直す。
 func (h *SpotHandler) ListByCell(w http.ResponseWriter, r *http.Request) {
 	cell := r.PathValue("geohash")
 	if !isValidCell(cell) {
@@ -51,6 +56,12 @@ func (h *SpotHandler) ListByCell(w http.ResponseWriter, r *http.Request) {
 	}
 
 	spots, err := h.spots.ListByCell(r.Context(), cell)
+	if errors.Is(err, service.ErrFetchFailed) || errors.Is(err, context.DeadlineExceeded) {
+		// Overpass の混雑・停止。サーバーの不具合ではないので 503 にする
+		slog.WarnContext(r.Context(), "スポットをまだ取得できない", "cell", cell, "err", err)
+		writeError(w, http.StatusServiceUnavailable, "スポットを取りに行けませんでした。時間をおいて取り直します")
+		return
+	}
 	if err != nil {
 		slog.ErrorContext(r.Context(), "スポットの取得に失敗", "cell", cell, "err", err)
 		writeError(w, http.StatusInternalServerError, "スポットを取得できませんでした")

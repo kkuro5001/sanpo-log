@@ -1,8 +1,8 @@
 // 地図の画面(HomeMapScreen)での現在地と位置情報の権限の扱いのテスト。
 //
 // 現在地を使えないときに原因に合ったボタン(許可する・設定を開く・もう一度)が出ること、
-// 「許可する」で権限の確認からやり直すこと、調査エリアの外でも現在地マーカーが実際の
-// 現在地に出ることを確かめる。現在地(currentLocationProvider / livePositionProvider)と
+// 「許可する」で権限の確認からやり直すこと、調査用アセットのない場所でも現在地マーカーが
+// 実際の現在地に出ることを確かめる。現在地(currentLocationProvider / livePositionProvider)と
 // 検索結果は差し替えるため、端末の権限・GPS・DB は使わない。
 //
 //   flutter test test/location_on_map_test.dart
@@ -16,7 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 
-/// 調査エリア(梅田・豊中・千里中央)から遠い場所(東京駅)。
+/// 調査用アセット(梅田・豊中・千里中央)から遠い場所(東京駅)。
 const _tokyo = LatLng(35.6812, 139.7671);
 
 void _phoneSize(WidgetTester tester) {
@@ -91,7 +91,7 @@ void main() {
     expect(find.widgetWithText(TextButton, 'もう一度'), findsOneWidget);
   });
 
-  testWidgets('調査エリアの外でも、現在地マーカーは実際の現在地に出す', (tester) async {
+  testWidgets('調査用アセットのない場所でも、現在地マーカーは実際の現在地に出す', (tester) async {
     _phoneSize(tester);
     await tester.pumpWidget(
       _app(const LocationAvailable(_tokyo), live: _tokyo),
@@ -103,7 +103,8 @@ void main() {
         .widgetList<MarkerLayer>(find.byType(MarkerLayer))
         .expand((layer) => layer.markers);
     expect(markers.map((m) => m.point), contains(_tokyo));
-    expect(find.textContaining('調査範囲外'), findsOneWidget);
+    // 調査エリアはなくしたので、範囲外の注意書きも出さない
+    expect(find.textContaining('調査範囲外'), findsNothing);
     expect(find.textContaining('位置情報'), findsNothing);
   });
 

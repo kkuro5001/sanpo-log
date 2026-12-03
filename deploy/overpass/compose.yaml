@@ -1,0 +1,49 @@
+# 自宅サーバーで動かす、関西の OpenStreetMap データの Overpass API(docs/adr/0027)。
+#
+# API サーバーは、まだ取得していないマス目のスポットをここに取りに行く(backend の OVERPASS_URL)。
+# 公開の Overpass API は混雑で受け付けないことが多く、自動化された利用は自前で立てるよう案内しているため、自前で持つ。
+#
+# 自宅サーバー(Proxmox の LXC、Docker あり)で:
+#   cd deploy/overpass
+#   cp .env.example .env          # 初回だけ。ポートを変えるときに編集する
+#   docker compose up -d          # 初回は関西のデータ(約 340MB)をダウンロードして DB を作る。数十分〜1 時間かかる
+#   docker compose logs -f        # 進み具合を見る
+#   curl "http://localhost:12345/api/interpreter?data=[out:json];node(34.70,135.49,34.71,135.50)[amenity=cafe];out;"   # 動作確認
+#
+# DB を作り終えたら、そのまま問い合わせを受け付け、1 時間ごとに Geofabrik の差分で更新する。
+# データはボリューム overpass-db に残る(docker compose down では消えない)。作り直すときは
+# docker compose down -v で消してから up する。
+#
+# 使うイメージ: wiktorn/overpass-api(https://github.com/wiktorn/Overpass-API)。環境変数の意味はその README を参照。
+name: sanpo-overpass
+
+services:
+  overpass:
+    # README にタグの一覧がないため latest にしている。動くことを確かめたら、そのときの版に固定する
+    image: wiktorn/overpass-api:latest
+    environment:
+      # 公開サーバーから複製するのではなく、関西の抽出データから DB を作る
+      OVERPASS_MODE: init
+      # Geofabrik の抽出データには編集者などのメタデータが入っていないので no
+      OVERPASS_META: "no"
+      OVERPASS_PLANET_URL: https://download.geofabrik.de/asia/japan/kansai/kansai-latest.osm.pbf
+      # Geofabrik は PBF しか配っていないので、DB を作る前に osm.bz2 に変換する(README の例と同じコマンド)
+      OVERPASS_PLANET_PREPROCESS: mv /db/planet.osm.bz2 /db/planet.osm.pbf && osmium cat -o /db/planet.osm.bz2 /db/planet.osm.pbf && rm /db/planet.osm.pbf
+      # 関西の差分(Geofabrik は 1 日 1 回ほど更新する)。1 時間ごとに確かめる
+      OVERPASS_DIFF_URL: https://download.geofabrik.de/asia/japan/kansai/updates/
+      OVERPASS_UPDATE_SLEEP: "3600"
+      OVERPASS_COMPRESSION: gz
+      # area(地名の範囲で探す機能)は使わない。作ると時間とディスクを多く使うため止める
+      OVERPASS_USE_AREAS: "false"
+      # DB を作り終えたあとも止めずに、問い合わせを受け付ける
+      OVERPASS_STOP_AFTER_INIT: "false"
+    ports:
+      # API サーバー(開発中は PC の docker compose)から Tailscale・LAN 経由で呼ぶ。
+      # ルーターのポートは開けないので、インターネットからは届かない
+      - "${OVERPASS_PORT:-12345}:80"
+    volumes:
+      - overpass-db:/db
+    restart: unless-stopped
+
+volumes:
+  overpass-db:

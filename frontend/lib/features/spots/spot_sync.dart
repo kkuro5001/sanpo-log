@@ -6,7 +6,6 @@ import 'package:http/http.dart' as http;
 import '../../core/geo/geohash.dart';
 import 'spot.dart';
 import 'spot_repository.dart';
-import 'survey_area.dart';
 
 /// マス目単位でスポットを配る取得元。本番ではサーバーの API がこれになる。
 abstract class SpotSource {
@@ -25,13 +24,15 @@ class ApiSpotSource implements SpotSource {
   final Uri baseUrl;
   final http.Client client;
 
-  /// 歩いている間に待たせ続けないための上限。超えたら次の機会に取り直す。
-  static const _timeout = Duration(seconds: 10);
+  /// 待つ上限。まだ誰も取得していないマス目は、サーバーが Overpass から取ってくるのを待つため
+  /// (ADR 0027)、サーバーの取得の上限(30 秒)より少し長くしている。超えたら次の機会に取り直す
+  /// (サーバーは取得を続けているので、次は DB からすぐに返る)。
+  static const timeout = Duration(seconds: 35);
 
   @override
   Future<List<Spot>> fetchCell(String cell) async {
     final url = baseUrl.resolve('/cells/$cell/spots');
-    final res = await client.get(url).timeout(_timeout);
+    final res = await client.get(url).timeout(timeout);
     if (res.statusCode != 200) {
       throw http.ClientException('マス目 $cell の取得に失敗(${res.statusCode})', url);
     }
@@ -45,8 +46,18 @@ class ApiSpotSource implements SpotSource {
 }
 
 /// API を使わないときの代わり:同梱した調査用アセットをマス目ごとに切り出して返す。
+///
+/// アセットにあるのは、調査で取得した梅田・豊中・千里中央の半径 1km 分だけ。
+/// それ以外の場所ではスポットが出ない。テストや、API なしで画面を確かめるときに使う。
 class AssetSpotSource implements SpotSource {
   AssetSpotSource({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
+
+  /// 同梱しているアセット(data/to_asset.py の出力)。
+  static const assetPaths = [
+    'assets/spots/umeda.json',
+    'assets/spots/toyonaka.json',
+    'assets/spots/senri.json',
+  ];
 
   final AssetBundle _bundle;
 
@@ -55,8 +66,8 @@ class AssetSpotSource implements SpotSource {
 
   Future<Map<String, List<Spot>>> _load() async {
     final byCell = <String, List<Spot>>{};
-    for (final area in SurveyArea.values) {
-      final raw = await _bundle.loadString(area.assetPath);
+    for (final path in assetPaths) {
+      final raw = await _bundle.loadString(path);
       final json = jsonDecode(raw) as Map<String, dynamic>;
       for (final item in (json['spots'] as List<dynamic>)) {
         final spot = Spot.fromJson(item as Map<String, dynamic>);

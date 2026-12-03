@@ -1,6 +1,6 @@
 # データモデル
 
-最終更新: 2026-11-12
+最終更新: 2026-11-30
 
 現時点で**確定しているのはアプリ内のスポットモデルだけ**。サーバー側の DB は未設計で、以下は検討メモを含む。
 
@@ -48,11 +48,14 @@ OSM の type + id をそのまま使う。全世界で一意であり、独自�
 
 ## 2. サーバー側 DB(一部実装済み)
 
-PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 0009](../adr/0009-self-host-postgresql-instead-of-supabase.md))。**セルフホストした Supabase の PostgreSQL に移す予定**([ADR 0011](../adr/0011-self-host-supabase.md)、未実装)。軌跡・滞在の表もサーバーに置き、利用者本人の行だけを読み書きできるようにする([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))。ローカル開発ではリポジトリ直下の `compose.yaml` で API・Web 版と一緒に起動し([ADR 0016](../adr/0016-run-dev-stack-with-docker-compose.md))、スキーマは `backend/db/init/001_schema.sql`。
+PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 0009](../adr/0009-self-host-postgresql-instead-of-supabase.md))。**セルフホストした Supabase の PostgreSQL に移す予定**([ADR 0011](../adr/0011-self-host-supabase.md)、未実装)。軌跡・滞在の表もサーバーに置き、利用者本人の行だけを読み書きできるようにする([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))。ローカル開発ではリポジトリ直下の `compose.yaml` で API・Web 版と一緒に起動し([ADR 0016](../adr/0016-run-dev-stack-with-docker-compose.md))、スキーマは `backend/db/init/001_schema.sql`・`002_spot_cells.sql`。
 
 ### spots(実装済み)
 
-スポットの正本。`data/import_spots.py` で投入する(同じ ID は上書き、中身が変わらなければ `updated_at` を進めない)。
+スポットの正本。入り方は 2 つある。どちらも同じ ID は上書きし、中身が変わらなければ `updated_at` を進めない。
+
+- 調査用アセットの 3 か所:`data/import_spots.py` で投入する
+- それ以外:アプリに頼まれたときに API が Overpass から取得して入れる([ADR 0027](../adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))
 
 API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)がマス目単位でアプリに配る。マス目は 6 文字に固定し、それ以外は 400 を返す(短い geohash で広い範囲を一度に読ませないため)。レスポンスはアセットの JSON と同じ形 `{"spots": [{id, name, category, lat, lon, isChain?, tags?}]}`。
 
@@ -69,6 +72,24 @@ API `GET /cells/{geohash}/spots`(`backend/internal/handler/spot.go`)がマス目
 | `updated_at` | timestamptz | 最終更新。差分同期に使う |
 
 インデックス: `location`(GiST、半径検索)、`left(geohash, 6)`(マス目単位の配信)、`updated_at`(差分同期)
+
+### spot_cells(サーバー側、実装済み)
+
+API が Overpass から取得済みのマス目(`backend/db/init/002_spot_cells.sql`)。端末側の同名の表とは別物。
+
+| 列 | 型 | 内容 |
+|---|---|---|
+| `cell` | text 主キー | geohash 6 文字のマス目 |
+| `spot_count` | integer | 取得したときのスポットの件数(調査・確認用) |
+| `fetched_at` | timestamptz | 取得日時 |
+
+- ここにないマス目を頼まれたら、API(`service.SpotService`)が Overpass に取りに行く
+  - マス目の範囲で問い合わせ、そのマス目のスポットを `spots` に入れ替えてから記録する(`SpotRepository.ReplaceCell`)
+  - 取得結果にないスポットは、そのマス目から消す
+- スポットが 0 件のマス目も記録する。取得に失敗したマス目は記録しない(503 を返し、アプリがあとで取り直す)
+- `data/import_spots.py` で投入したスポットのマス目は、ここに記録しない。初めて頼まれたときに Overpass から取り直す
+- 自宅の Overpass には関西しかないため、関西の外は 0 件で記録される。地域を広げたら `DELETE FROM spot_cells WHERE spot_count = 0` で取り直させる
+- 取得済みのマス目は、今は取り直さない(鮮度は下の「スポットキャッシュの鮮度と容量」と同じ課題)
 
 未実装・未決:
 
