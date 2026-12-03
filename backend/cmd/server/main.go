@@ -52,10 +52,17 @@ func run() error {
 		return errors.Join(errors.New("DB に接続できません(docker compose up -d で起動しているか確認)"), err)
 	}
 
-	// まだ取得していないマス目は、その場で Overpass から取って保存してから返す(docs/adr/0027)
+	// まだ取得していないマス目は、その場で Overpass から取って保存してから返す(docs/adr/0027)。
+	// OVERPASS_URL がなければ取りに行かない(docs/adr/0028)
+	var fetcher service.SpotFetcher
+	if cfg.OverpassURL != "" {
+		fetcher = overpass.NewClient(cfg.OverpassURL, &http.Client{Timeout: fetchTimeout})
+	} else {
+		slog.Warn("OVERPASS_URL が未設定のため、DB にないマス目のスポットは取りに行きません")
+	}
 	spotService := service.NewSpotService(
 		repository.NewSpotRepository(pool),
-		overpass.NewClient(cfg.OverpassURL, &http.Client{Timeout: fetchTimeout}),
+		fetcher,
 		fetchTimeout,
 	)
 	spots := handler.NewSpotHandler(spotService)

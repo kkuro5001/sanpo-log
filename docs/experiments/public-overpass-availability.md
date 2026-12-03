@@ -8,12 +8,12 @@
 
 ## 条件
 
-- 日時: 2026-11-30(日本時間の昼ごろ)
+- 日時: 2026-11-30(時刻は記録していない)。2026-12-03 14:12(日本時間)に 1 マスを追加で確認
 - 場所: 開発用の Windows PC(自宅の回線)
 - ツール: curl、Go の `overpass.Client`(`backend/internal/overpass/overpass.go`)
 - 問い合わせ: 豊中駅を含むマス目(`xn0mfe`)の範囲
   - Go: 採用する全タグ(`BuildQuery`)
-  - curl: 喫茶と公園だけの小さいクエリ
+  - curl: overpass-api.de には喫茶だけ、ほかの 3 つには喫茶と公園のクエリ
 - User-Agent: `sanpo-plus-api/0.1`
 
 ## 手順
@@ -23,8 +23,8 @@
 curl -s -m 15 -A "sanpo-plus-api/0.1" https://overpass-api.de/api/status
 
 # 小さいクエリを各サーバーに投げる(上限 40 秒)
-for u in https://overpass-api.de/api/interpreter \
-         https://overpass.kumi.systems/api/interpreter \
+# overpass-api.de には、同じ形で喫茶だけのクエリを上限 60 秒で別に投げた
+for u in https://overpass.kumi.systems/api/interpreter \
          https://overpass.private.coffee/api/interpreter \
          https://maps.mail.ru/osm/tools/overpass/api/interpreter; do
   curl -s -m 40 -A "sanpo-plus-api/0.1" -o /dev/null -w "%{http_code} %{size_download}\n" \
@@ -39,7 +39,7 @@ done
 | overpass-api.de(Go、全タグ、1 回目) | エラー(すぐ返った) | 約 1 秒 |
 | overpass-api.de(Go、全タグ、2 回目) | 応答なし(`Client.Timeout`) | 30 秒 |
 | overpass-api.de(`/api/status`) | `502`。「処理の枠がすべて埋まり、待ち行列もいっぱい」 | 約 1 秒 |
-| overpass-api.de(curl、小さいクエリ) | `502` | 約 1 秒 |
+| overpass-api.de(curl、喫茶だけ) | `502` | 約 1 秒 |
 | overpass.kumi.systems | 応答なし | 40 秒 |
 | overpass.private.coffee | `504` | 34 秒 |
 | maps.mail.ru | `200`(1,495 バイト) | 11 秒 |
@@ -47,6 +47,17 @@ done
 overpass-api.de の `502` の本文には、次の案内があった。
 - 「このサーバーはブラウザや人が操作するツール向け」
 - 「自動化された利用や量の多い利用は、自前の Overpass を立ててほしい」
+
+### 追加の確認(2026-12-03)
+
+`overpass.Client.FetchCell` で、豊中駅のマス目 `xn0mfe` を全タグで 1 回ずつ問い合わせた(上限 60 秒。一時的なテストファイルで実行し、終わったら消した)。
+
+| サーバー | 結果 | かかった時間 |
+|---|---|---|
+| overpass-api.de | `502` | 1.0 秒 |
+| maps.mail.ru | 27 件(歴史 13、寺社・信仰 6、文化施設 3、喫茶 2、観光・文化財 2、公園・庭園 1) | 14.3 秒 |
+
+同梱アセット(`toyonaka.json`)の同じマス目も 27 件だった。件数だけを比べ、ID の突き合わせはしていない。これで、クエリの文法とスポットへの変換が本物のデータで動くことを確かめた。自宅の Overpass での確認はまだ。
 
 ## 考察
 

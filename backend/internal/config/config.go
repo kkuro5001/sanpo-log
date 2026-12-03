@@ -18,7 +18,7 @@ type Config struct {
 	// AllowedOrigins はブラウザからの呼び出しを許可するオリジン(開発中の Web 版用)。
 	AllowedOrigins []string
 	// OverpassURL は、まだ取得していないマス目のスポットを取りに行く Overpass API の URL。
-	// 既定は公開の Overpass API(overpass.DefaultEndpoint)。自前で立てたときに変える。
+	// 空なら外に取りに行かず、DB にある分だけを返す(docs/adr/0028)。
 	OverpassURL string
 }
 
@@ -28,7 +28,7 @@ func Load() Config {
 	cfg := Config{
 		Addr:        getenv("ADDR", ":8080"),
 		DatabaseURL: os.Getenv("DATABASE_URL"),
-		OverpassURL: getenv("OVERPASS_URL", "https://overpass-api.de/api/interpreter"),
+		OverpassURL: os.Getenv("OVERPASS_URL"),
 	}
 	if cfg.DatabaseURL == "" {
 		u := url.URL{

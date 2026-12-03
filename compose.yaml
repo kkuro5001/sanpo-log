@@ -41,8 +41,9 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:-sanpo}:${POSTGRES_PASSWORD:-sanpo-dev}@db:5432/${POSTGRES_DB:-sanpo}
       CORS_ALLOWED_ORIGINS: http://localhost:${WEB_PORT:-8787}
       # まだ取得していないマス目のスポットを取りに行く Overpass API(docs/adr/0027)。
-      # 自宅サーバーの Overpass(deploy/overpass/)を使うときは .env で指定する。書かなければ公開の Overpass API
-      OVERPASS_URL: ${OVERPASS_URL:-https://overpass-api.de/api/interpreter}
+      # 自宅サーバーの Overpass(deploy/overpass/)を使うときは .env で指定する。書かなければ取りに行かず、
+      # DB にある分(seed で投入した 3 か所)だけを返す(docs/adr/0028)
+      OVERPASS_URL: ${OVERPASS_URL:-}
     ports:
       - "127.0.0.1:${API_PORT:-8081}:8080"
     depends_on:

@@ -1,6 +1,6 @@
 # データモデル
 
-最終更新: 2026-11-30
+最終更新: 2026-12-03
 
 現時点で**確定しているのはアプリ内のスポットモデルだけ**。サーバー側の DB は未設計で、以下は検討メモを含む。
 
@@ -83,7 +83,8 @@ API が Overpass から取得済みのマス目(`backend/db/init/002_spot_cells.
 | `spot_count` | integer | 取得したときのスポットの件数(調査・確認用) |
 | `fetched_at` | timestamptz | 取得日時 |
 
-- ここにないマス目を頼まれたら、API(`service.SpotService`)が Overpass に取りに行く
+- ここにないマス目を頼まれたら、API(`service.SpotService`)が Overpass(`OVERPASS_URL`)に取りに行く
+  - `OVERPASS_URL` がなければ取りに行かず、`spots` にある分だけを返す。1 件もなければ 503([ADR 0028](../adr/0028-do-not-query-overpass-unless-configured.md))
   - マス目の範囲で問い合わせ、そのマス目のスポットを `spots` に入れ替えてから記録する(`SpotRepository.ReplaceCell`)
   - 取得結果にないスポットは、そのマス目から消す
 - スポットが 0 件のマス目も記録する。取得に失敗したマス目は記録しない(503 を返し、アプリがあとで取り直す)

@@ -5,9 +5,11 @@
 //
 //   - 取得済みかどうかは spot_cells で決める。スポットが 0 件のマス目も取得済みにする
 //   - 同じマス目を同時に頼まれても、Overpass への問い合わせは 1 回にまとめる
-//   - Overpass への問い合わせは同時に 1 本まで(公開の Overpass API の利用制限に合わせる)
+//   - Overpass への問い合わせは同時に 1 本まで(取得先に負荷をかけすぎないため)
 //   - 取得は頼んだリクエストとは別の期限で行う。アプリが待ちきれずに切っても取得は最後まで続け、
 //     次に頼まれたときは DB から返せるようにする
+//   - 取得先がない(fetcher が nil、OVERPASS_URL が未設定)ときは外に取りに行かず、DB にある分だけを返す。
+//     1 件もなければ ErrFetchFailed にする(空で返すと、アプリが 0 件で取得済みにしてしまうため。docs/adr/0028)
 //   - 取得に失敗したら ErrFetchFailed を返し、取得済みにはしない(次に頼まれたときに取り直す)
 package service
 
@@ -57,7 +59,7 @@ type fetchCall struct {
 	err  error
 }
 
-// NewSpotService は SpotService を作る。fetchTimeout は 1 マスの取得(順番待ちを含む)にかける上限。
+// NewSpotService は SpotService を作る。fetcher が nil なら外に取りに行かない。fetchTimeout は 1 マスの取得(順番待ちを含む)にかける上限。
 func NewSpotService(store SpotStore, fetcher SpotFetcher, fetchTimeout time.Duration) *SpotService {
 	return &SpotService{
 		store:        store,
@@ -74,12 +76,27 @@ func (s *SpotService) ListByCell(ctx context.Context, cell string) ([]repository
 	if err != nil {
 		return nil, err
 	}
+	if !fetched && s.fetcher == nil {
+		return s.listStored(ctx, cell)
+	}
 	if !fetched {
 		if err := s.fetchOnce(ctx, cell); err != nil {
 			return nil, err
 		}
 	}
 	return s.store.ListByCell(ctx, cell)
+}
+
+// listStored は、取得先がないときに、DB に投入済みのスポット(調査用アセットなど)だけを返す。
+func (s *SpotService) listStored(ctx context.Context, cell string) ([]repository.Spot, error) {
+	spots, err := s.store.ListByCell(ctx, cell)
+	if err != nil {
+		return nil, err
+	}
+	if len(spots) == 0 {
+		return nil, fmt.Errorf("%w(マス目 %s: 取得先の OVERPASS_URL が未設定)", ErrFetchFailed, cell)
+	}
+	return spots, nil
 }
 
 // fetchOnce はマス目を取得して保存する。同じマス目の取得が進んでいれば、それが終わるのを待つ。
