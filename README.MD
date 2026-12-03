@@ -42,12 +42,12 @@ sanpo+ は、こうした課題を次の 3 つのアプローチで解決しま�
 
 チェックは、実機で動作を確かめて完成としたものに付けます。機能ごとの細かい状態(未着手・着手中・完了)は [docs/spec/features.md](docs/spec/features.md) にあります。
 
-**現在の実装状況(2026-11-16)**
+**現在の実装状況(2026-11-30)**
 
 | 機能 | 状況 |
 |---|---|
-| 周辺スポットの地図表示・詳細・半径調整・カテゴリ絞り込み | 実装済み(調査用の 3 エリアのデータで動作) |
-| サーバーからのスポット取得 | 実装済み(`GET /cells/{geohash}/spots`。スマホ内の DB に保存して表示) |
+| 周辺スポットの地図表示・詳細・半径調整・カテゴリ絞り込み | 実装済み(現在地の周りを表示。調査エリアの選択はなくした) |
+| サーバーからのスポット取得 | 実装済み(`GET /cells/{geohash}/spots`。スマホ内の DB に保存して表示)。まだ取得していないマス目は、サーバーが Overpass からその場で取る。取得先にする自宅サーバーの関西の Overpass は、立てて確かめるのはこれから |
 | 散歩の軌跡の記録 | 着手中。ボタンで記録を始め・終え、測位した点をスマホ内に保存する。Android はアプリを閉じても記録が続く(実機で確認済み)。振り返り画面で日付・時間を選んで軌跡を地図に表示できる。地図の線と距離は GPS のノイズを除き、電車などに乗った区間を歩きと分けてから出し、線は時刻で色を変えて歩いた順に伸びていくように再生し、滞在した場所に番号を出す。終えた散歩は振り返り画面から削除できる。一日中の自動記録はこれから |
 | 進行方向の優先・近づいたら通知・HTTP/3・プライバシーゾーン | 未着手 |
 
@@ -240,7 +240,7 @@ sanpo-plus/
 ├── compose.yaml       # ローカル開発用(DB・API・Web 版をまとめて起動、スポットの投入)
 ├── .env.example       # compose.yaml の設定(ポート・DB の接続情報)
 ├── api/               # (未作成)OpenAPI 仕様書
-├── deploy/            # (未作成)自宅サーバー用の Docker Compose・cloudflared の設定
+├── deploy/            # 自宅サーバー用の Docker Compose(overpass/: 関西の Overpass。API・DB・cloudflared は未作成)
 ├── experiments/       # (未作成)回線劣化実験の設定と計測スクリプト
 ├── .github/workflows/ # CI/CD(ci.yml: 解析・テスト・イメージのビルド、cd.yml: GHCR への push)
 └── docs/              # 仕様書・設計判断の記録(ADR)・実験・開発ログ
@@ -323,7 +323,25 @@ Web 版(`flutter run -d chrome --web-port=8788`)で PC の API を呼ぶとき�
 
 ※ バックグラウンドでの位置取得や通知の動作確認、HTTP/3 の動作確認には実機が必要です。
 
-### 3. 自宅サーバーでの公開運用
+### 3. 自宅サーバーの Overpass(スポットの取得先)
+まだ取得していないマス目のスポットは、API が Overpass API から取ってきます([ADR 0027](docs/adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))。公開の Overpass は混雑で受け付けないことが多いため、自宅サーバーに関西の Overpass を立てて使います。
+
+```bash
+# 自宅サーバーで
+cd deploy/overpass
+cp .env.example .env
+docker compose up -d       # 初回は関西のデータ(約 340MB)から DB を作る。数十分〜1 時間かかる
+docker compose logs -f     # 進み具合
+```
+
+PC の `docker compose` の API から使うときは、リポジトリ直下の `.env` に `OVERPASS_URL=http://<自宅サーバー>:12345/api/interpreter` を書き、`docker compose up -d api` で起動し直します。書かなければ公開の Overpass API を使います。
+
+既にある DB には、取得済みのマス目の表を手で足します(何度流してもよい)。
+```bash
+docker compose exec -T db psql -U sanpo -d sanpo -v ON_ERROR_STOP=1 < backend/db/init/002_spot_cells.sql
+```
+
+### 4. 自宅サーバーでの公開運用(未作成)
 ```bash
 cd deploy
 # cloudflared のトークンなどを .env に記入
@@ -332,7 +350,7 @@ docker compose up -d
 
 <!-- Cloudflare 側の設定(HTTP/3 の有効化、キャッシュ無効化)の手順を記入する -->
 
-### 4. CI/CD(セルフホストランナー)
+### 5. CI/CD(セルフホストランナー)
 GitHub Actions は自宅サーバーのセルフホストランナーで動かします([ADR 0025](docs/adr/0025-ci-cd-with-github-actions.md))。
 
 - `ci.yml`: プルリクエストと main への push で、`flutter analyze` / `flutter test`・Go のテスト(PostGIS つき)・3 つのイメージのビルド
@@ -367,7 +385,7 @@ root でログインしていて `sudo` がない場合(Debian の最小構成�
 
 | 期間 | 内容 | 状態 |
 |---|---|---|
-| 1 ヶ月目 | 環境構築、スポット収集、周辺検索 API、提案表示(MVP) | 🟨 環境構築(Docker でまとめて起動)・スポット収集(調査用 3 エリア)・マス目単位の取得 API・提案表示まで。進行方向の優先は未着手 |
+| 1 ヶ月目 | 環境構築、スポット収集、周辺検索 API、提案表示(MVP) | 🟨 環境構築(Docker でまとめて起動)・スポット収集(調査用 3 エリア。それ以外はサーバーが Overpass からその場で取る)・マス目単位の取得 API・提案表示まで。進行方向の優先は未着手 |
 | 2 ヶ月目 | 軌跡記録、ノイズ除去、振り返り画面、オフラインファースト化 | 🟨 軌跡の保存・振り返り画面・ノイズ除去まで。スポットはスマホ内の DB から表示している |
 | 3 ヶ月目 | 先読み、Redis キャッシュ、HTTP/3、計測実験、仕上げ | ⬜ |
 

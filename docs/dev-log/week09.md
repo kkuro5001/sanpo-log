@@ -39,3 +39,30 @@
 - ランナーが OOM などで止まったときに自動で起動し直すようにするか決める
 - GHCR のパッケージの公開範囲を決める(非公開ならサーバーで `docker login ghcr.io` が要る)
 - `deploy/`(自宅サーバー用の compose)を作り、GHCR のイメージを pull して動かす。反映を同じランナーで自動化するかは別に決める
+
+## 2026-11-30(どこでもスポットを出す:サーバーがマス目をその場で取る)
+
+### やったこと
+- まだ取得していないマス目を頼まれたら、API サーバーが Overpass から取得して DB に保存してから返すようにした([ADR 0027](../adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))
+  - `backend/internal/geohash/`: マス目の範囲(`Bounds`)と、座標からマス目(`Encode`)
+  - `backend/internal/overpass/`: マス目の範囲で Overpass に問い合わせ、`data/overpass_probe.py`・`to_asset.py` と同じ基準でスポットにする
+  - `backend/internal/service/`: 取得済みなら DB から返し、未取得なら取ってから返す。同じマス目の同時の問い合わせは 1 回にまとめ、Overpass へは同時に 1 本まで。アプリが待ちきれずに切っても取得は続ける
+  - `backend/internal/repository/`: `IsCellFetched`・`ReplaceCell`。取得済みのマス目の表 `spot_cells`(`backend/db/init/002_spot_cells.sql`)
+  - handler: 取得できなかったマス目は 503。取得先は `OVERPASS_URL`(`compose.yaml`・`.env.example`・`backend/.env.example`)
+- 取得先にする関西の Overpass を、自宅サーバーで動かす compose を作った(`deploy/overpass/`)
+- アプリの調査エリア(`SurveyArea`)をなくし、起動時の現在地(取れなければ `fallbackMapCenter`)を中心にスポットを探すようにした。`ApiSpotSource` の待つ上限を 10 秒から 35 秒にした
+- テスト: Go は geohash・overpass・service・handler の 503・repository の `ReplaceCell`(DB を使う)を足した。Flutter は調査エリアのテスト 3 件を、現在地のテスト 2 件にした。`flutter analyze` 問題なし、`flutter test` 全 99 件、`go vet`・`go test ./...` が通る(DB を使うテストは、この PC で Docker Desktop が動いていなかったので未実行。CI で動く)
+- docs: ADR 0027、[experiments/public-overpass-availability.md](../experiments/public-overpass-availability.md)、spec(features 1-1・1-5・5-3・5-6・5-7、data-model のサーバー側 `spot_cells`、screens)、README、CLAUDE.md
+
+### わかったこと・ハマったこと
+- 公開の Overpass API は不安定だった。overpass-api.de は満員で `502` を返し、「自動化された利用は自前で立てて」と案内していた。ほかの公開サーバーも応答なし・`504`・11 秒だった。最初はその場で公開の Overpass から取るつもりだったが、取得先を自宅の Overpass にした
+- way・relation は代表点(center)で位置を決めるので、範囲で問い合わせると代表点が隣のマス目にあるもの(大きな公園など)も返る。代表点がそのマス目にあるものだけを保存し、隣のマス目は隣のほうで扱うようにした
+- 自宅の Overpass は関西しか持たないので、関西の外は「0 件で取得済み」として残る。地域を広げたら `spot_count = 0` のマス目の記録を消す必要がある
+- この PC は `core.autocrlf=true` なので、`gofmt -l` が CRLF のファイルをすべて挙げる。改行を LF にしてから確かめた
+- main の作業ツリーに別の作業(常に記録する、ADR 0026 の予定)のコミット前の変更があったので、隣のフォルダの worktree(`../sanpo-log-spots`)で作業した。ADR の番号は 0026 を避けて 0027 にした
+
+### 次にやること
+- 自宅サーバーで `deploy/overpass/` を起動し、DB を作る時間・ディスク・メモリを測る。PC の API から `OVERPASS_URL` で呼び、1 マスの取得時間を測る
+- 差分(`kansai/updates/`)での更新が回るかを確かめ、Overpass のイメージの版を固定する
+- API・DB を自宅サーバーに移す(`deploy/` の残り)
+- 歩いて離れたときに、スポットを探す中心を動かす(進行方向の先読みと一緒に考える)
