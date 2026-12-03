@@ -38,6 +38,8 @@ void main() {
         appDatabaseProvider.overrideWithValue(db),
         positionSourceProvider.overrideWithValue(source),
         clockProvider.overrideWithValue(() => clock),
+        // 自動の開始は最後のテストで確かめる。ほかのテストでは手で始める
+        autoStartRecordingProvider.overrideWithValue(false),
       ],
     );
     // テスト中に状態が破棄されないよう購読しておく

@@ -8,6 +8,7 @@ import '../location/location_providers.dart';
 import '../spots/spot.dart';
 import '../spots/spot_providers.dart';
 import '../spots/survey_area.dart';
+import '../tracks/background_location.dart';
 import '../tracks/track_recorder.dart';
 
 /// ホーム画面。現在地の地図と、周辺スポットの提案を出す。
@@ -176,6 +177,7 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
             child: const Icon(Icons.my_location),
           ),
           const SizedBox(height: 12),
+          const _BackgroundLocationPrompt(),
           const _RecordButton(),
         ],
       ),
@@ -209,9 +211,11 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
   }
 }
 
-/// 散歩の記録を始める・終えるボタン(features.md 2-1、ADR 0015)。
+/// 記録の状態(features.md 2-1)。常に記録するので(ADR 0026)、記録中は止めるボタンではなく
+/// 「記録中」と保存した点の数だけを小さく出す。
 ///
-/// 記録中は経過の目安として保存した点の数を出す。開始・記録に失敗したら理由を SnackBar で知らせる。
+/// 記録を始められなかったとき(権限がない・位置情報がオフなど)は「記録を始める」ボタンを出し、
+/// 理由を SnackBar で知らせる。自動ではやり直さないので、このボタンでやり直す。
 class _RecordButton extends ConsumerWidget {
   const _RecordButton();
 
@@ -227,15 +231,24 @@ class _RecordButton extends ConsumerWidget {
 
     final state = ref.watch(trackRecorderProvider);
     final recorder = ref.read(trackRecorderProvider.notifier);
+    final colors = Theme.of(context).colorScheme;
 
     return switch (state) {
-      TrackRecordingActive(:final pointCount) => FloatingActionButton.extended(
-        heroTag: 'record',
-        onPressed: recorder.stop,
-        backgroundColor: Theme.of(context).colorScheme.errorContainer,
-        foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
-        icon: const Icon(Icons.stop),
-        label: Text('記録を終える($pointCount 点)'),
+      TrackRecordingActive(:final pointCount) => Material(
+        elevation: 2,
+        color: colors.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.fiber_manual_record, size: 12, color: colors.error),
+              const SizedBox(width: 6),
+              Text('記録中($pointCount 点)'),
+            ],
+          ),
+        ),
       ),
       TrackRecordingStarting() => const FloatingActionButton.extended(
         heroTag: 'record',
@@ -253,6 +266,93 @@ class _RecordButton extends ConsumerWidget {
         label: const Text('記録を始める'),
       ),
     };
+  }
+}
+
+/// 位置情報が「常に許可」でないときに、記録の表示の上に出す案内(features.md 2-1、ADR 0026)。
+///
+/// 「常に許可」にすると、端末の再起動・アプリの更新のあとも、アプリを開かずに記録が始まる。
+/// 押すと理由を説明するダイアログを出し、「設定する」で申請する(Android 11 以降は設定画面が開く)。
+/// 記録中で、許可されていないときだけ出す。設定画面から戻ってきたら確かめ直す。
+class _BackgroundLocationPrompt extends ConsumerStatefulWidget {
+  const _BackgroundLocationPrompt();
+
+  @override
+  ConsumerState<_BackgroundLocationPrompt> createState() =>
+      _BackgroundLocationPromptState();
+}
+
+class _BackgroundLocationPromptState
+    extends ConsumerState<_BackgroundLocationPrompt> {
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onResume: () => ref.invalidate(backgroundLocationGrantedProvider),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  Future<void> _ask() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('位置情報を「常に許可」にしますか'),
+        content: const Text(
+          '端末を再起動したあとや、アプリを更新したあとも、アプリを開かずに記録を始められるようになります。\n\n'
+          '次の画面で「常に許可」を選んでください。許可しなくても、アプリを開いたあとは記録できます。',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('あとで'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('設定する'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+
+    final granted = await ref.read(backgroundLocationRequestProvider)();
+    if (granted || !mounted) return;
+    // 前に断ったときなどは、申請しても設定画面が開かないことがある。自分で開けるようにする
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: const Text('設定の「位置情報」で「常に許可」を選べます'),
+          action: SnackBarAction(
+            label: '設定を開く',
+            onPressed: () => ref.read(openAppSettingsProvider)(),
+          ),
+        ),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final recording = ref.watch(trackRecorderProvider) is TrackRecordingActive;
+    final granted = ref.watch(backgroundLocationGrantedProvider).value ?? true;
+    if (!recording || granted) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: ActionChip(
+        avatar: const Icon(Icons.restart_alt, size: 18),
+        label: const Text('再起動後も記録する'),
+        onPressed: _ask,
+      ),
+    );
   }
 }
 

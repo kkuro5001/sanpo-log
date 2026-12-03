@@ -4,9 +4,14 @@
     <!-- 現在地の取得。COARSE は FINE を拒否されたときのフォールバック -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- 常に記録する(features 2-1、ADR 0026)。端末の再起動・アプリの更新のあとに、画面を
+         開かなくても記録用のフォアグラウンドサービスを裏から起動し直すため(Android 14 以降は
+         「常に許可」がないと、裏から起動した位置情報のサービスは測位できない)。
+         許可しなくても、アプリを開いている間とその後の記録はできる -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
     <!-- 散歩の記録(features 2-1)。画面を消しても測位を続けるため、記録中は
-         geolocator のフォアグラウンドサービス(通知つき)を動かす。記録は画面を
-         開いているときに始めるので、ACCESS_BACKGROUND_LOCATION(常に許可)は使わない -->
+         記録用のフォアグラウンドサービス(通知つき)を動かす。端末の起動時に起動し直すための
+         RECEIVE_BOOT_COMPLETED は flutter_foreground_task のマニフェストが足す -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
     <!-- Android 13 以降で記録中の通知を出すため。拒否されても記録は続く(通知が見えないだけ) -->

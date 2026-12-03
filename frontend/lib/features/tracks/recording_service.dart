@@ -13,6 +13,7 @@ import 'dart:async';
 
 import 'position_source.dart';
 import 'recording_session.dart';
+import 'track.dart';
 import 'track_repository.dart';
 
 /// 記録中に起きたこと。
@@ -33,9 +34,11 @@ class RecordingFailed extends RecordingEvent {
   final String reason;
 }
 
-/// 画面の外(通知の「記録を終える」ボタン)で記録が終えられた。
-class RecordingStoppedOutside extends RecordingEvent {
-  const RecordingStoppedOutside(super.trackId);
+/// 日が変わったので、軌跡 [trackId] を閉じて新しい軌跡 [newTrackId] に記録を続けている。
+class RecordingTrackChanged extends RecordingEvent {
+  const RecordingTrackChanged(super.trackId, this.newTrackId, this.startedAt);
+  final String newTrackId;
+  final DateTime startedAt;
 }
 
 abstract class RecordingService {
@@ -76,16 +79,28 @@ class InProcessRecordingService implements RecordingService {
   @override
   Future<String?> start(String trackId) async {
     if (_session != null) return 'すでに記録しています';
-    _session = RecordingSession(
-      repository: _repository(),
+    final repository = _repository();
+    final Track? track;
+    try {
+      track = await repository.fetchTrack(trackId);
+    } on Exception catch (e) {
+      return '記録を始められませんでした($e)';
+    }
+    if (_session != null) return 'すでに記録しています';
+    late final RecordingSession session;
+    session = _session = RecordingSession(
+      repository: repository,
       source: _source(),
       trackId: trackId,
+      startedAt: track?.startedAt,
       onPointSaved: (count) =>
-          _events.add(RecordingPointsSaved(trackId, count)),
+          _events.add(RecordingPointsSaved(session.trackId, count)),
       onFailed: (reason) {
         _session = null;
-        _events.add(RecordingFailed(trackId, reason));
+        _events.add(RecordingFailed(session.trackId, reason));
       },
+      onTrackChanged: (previous, next, startedAt) =>
+          _events.add(RecordingTrackChanged(previous, next, startedAt)),
     )..start();
     return null;
   }

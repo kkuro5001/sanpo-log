@@ -784,7 +784,7 @@ class _Empty extends StatelessWidget {
             Text('まだ記録がありません', style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
             Text(
-              '地図の画面の「記録を始める」で散歩を記録すると、\nここで日付と時間を選んで見返せます。',
+              '歩いた道は自動で記録します。\n歩いたあとに、ここで日付と時間を選んで見返せます。',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,

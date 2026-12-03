@@ -10,6 +10,7 @@
 import 'package:app/features/home/home_map_screen.dart';
 import 'package:app/features/location/location_providers.dart';
 import 'package:app/features/spots/spot_providers.dart';
+import 'package:app/features/tracks/track_recorder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,6 +30,8 @@ void _phoneSize(WidgetTester tester) {
 Widget _app(LocationState location, {List<int>? calls, LatLng? live}) =>
     ProviderScope(
       overrides: [
+        // 記録は自動で始めない(端末の GPS と DB を使わない)
+        autoStartRecordingProvider.overrideWithValue(false),
         currentLocationProvider.overrideWith((ref) async {
           calls?.add(1);
           return location;

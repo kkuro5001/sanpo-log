@@ -2,23 +2,29 @@
 ///
 /// 各タブの画面は IndexedStack で保持し、切り替えても作り直さない。
 /// 地図の表示位置・提案一覧シートの高さ・現在地の購読を、タブを戻ったときにそのまま残すため。
+/// 常に記録していて記録中の軌跡に点が増え続けるので(ADR 0026)、「振り返り」タブに切り替えるたびに
+/// 振り返りのデータを読み直す。
 ///
 /// 起動直後は地図タブを出す(docs/spec/screens.md)。main.dart の MaterialApp.home に置いて使う。
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../history/history_providers.dart';
 import '../history/history_screen.dart';
 import '../home/home_map_screen.dart';
 
-class AppShell extends StatefulWidget {
+class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key});
 
   @override
-  State<AppShell> createState() => _AppShellState();
+  ConsumerState<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends ConsumerState<AppShell> {
+  static const _historyIndex = 1;
+
   static const _navigationBarHeight = 64.0;
 
   var _index = 0;
@@ -35,7 +41,14 @@ class _AppShellState extends State<AppShell> {
         // アイコンとラベルが収まり、タップしやすさ(48px 以上)を保てる高さ。
         height: _navigationBarHeight,
         selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
+        onDestinationSelected: (i) {
+          if (i == _historyIndex && _index != _historyIndex) {
+            ref
+              ..invalidate(trackSummariesProvider)
+              ..invalidate(rangePointsProvider);
+          }
+          setState(() => _index = i);
+        },
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.map_outlined),
