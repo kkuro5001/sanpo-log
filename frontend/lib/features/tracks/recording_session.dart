@@ -4,7 +4,14 @@
 /// かかわらず、点を保存する部分はこれを使う(recording_service.dart・background_recording.dart)。
 /// 画面の状態は持たず、保存した点の数と失敗をコールバックで知らせる。
 ///
+/// 常に記録するので(ADR 0026)、次の 2 つもここで行う。
+/// - 電池を抑える: [idleAfter] の間、点が届かなければ(5 m 動いていなければ)測位を
+///   [PositionPower.saving] に切り替える。点が届いたら(動き出したら)元の細かさに戻す
+/// - 一日ごとに分ける: [startedAt] を渡すと、軌跡の開始日と違う日(現地時刻)の点が届いたときに、
+///   今の軌跡を前の点の時刻で閉じ、新しい軌跡を作ってそちらに保存する。[onTrackChanged] で知らせる
+///
 ///   final session = RecordingSession(repository: ..., source: ..., trackId: id,
+///       startedAt: track.startedAt,
 ///       onPointSaved: (count) {...}, onFailed: (reason) {...})..start();
 ///   await session.stop();   // 書き込みが終わるまで待つ
 library;
@@ -19,67 +26,158 @@ class RecordingSession {
   RecordingSession({
     required this._repository,
     required this._source,
-    required this.trackId,
+    required this._trackId,
     required this.onPointSaved,
     required this.onFailed,
+    this.onTrackChanged,
+    this._startedAt,
     this.initialCount = 0,
+    this.idleAfter = defaultIdleAfter,
   }) : _count = initialCount;
+
+  /// 点が届かなければ測位を控えめにするまでの時間の既定値。
+  static const defaultIdleAfter = Duration(minutes: 3);
 
   final TrackRepository _repository;
   final PositionSource _source;
-  final String trackId;
 
-  /// 点を 1 件保存するたびに、ここまでの点の数を知らせる。
+  /// 点が 1 件届くたびに、ここまでの点の数(今の軌跡の分)を知らせる。
   final void Function(int count) onPointSaved;
 
   /// 測位が止まった・保存できなかったときに理由を知らせる。知らせたあとは測位をやめている。
   final void Function(String reason) onFailed;
 
+  /// 日が変わって軌跡を分けたときに、閉じた軌跡・新しい軌跡の ID と新しい軌跡の開始日時を知らせる。
+  final void Function(
+    String previousTrackId,
+    String trackId,
+    DateTime startedAt,
+  )?
+  onTrackChanged;
+
   /// 続きから記録するとき(裏の処理が OS に作り直されたときなど)の、すでにある点の数。
   final int initialCount;
 
+  /// この間、点が届かなければ測位を [PositionPower.saving] にする。
+  final Duration idleAfter;
+
+  String _trackId;
+
+  /// 今の軌跡の開始日時。null なら日ごとに分けない。
+  DateTime? _startedAt;
+
+  /// 最後に保存した点の測位日時。日を分けるときの、前の軌跡の終了日時にする。
+  DateTime? _lastRecordedAt;
+
   StreamSubscription<TrackPoint>? _subscription;
+  Timer? _idleTimer;
+  var _power = PositionPower.normal;
   int _count;
   bool _failed = false;
+  bool _stopped = false;
 
   /// 点の書き込みを順番どおりに行うための待ち行列。
   /// 終えるときは、ここまでの書き込みが終わってから返す。
   Future<void> _writes = Future.value();
 
+  /// 今保存している軌跡の ID。日が変わると新しい軌跡になる。
+  String get trackId => _trackId;
+
   int get pointCount => _count;
 
-  void start() {
-    _subscription = _source.watch().listen(
-      _save,
-      onError: (Object e) => _fail('測位が止まったため記録を終えました($e)'),
-    );
-  }
+  /// 今の測位の細かさ。
+  PositionPower get power => _power;
+
+  void start() => _listen(PositionPower.normal);
 
   /// 測位をやめ、書き込みが終わるまで待つ。
   Future<void> stop() async {
+    _stopped = true;
+    _idleTimer?.cancel();
+    _idleTimer = null;
     await _subscription?.cancel();
     _subscription = null;
     await _writes;
+  }
+
+  void _listen(PositionPower power) {
+    _power = power;
+    _subscription = _source
+        .watch(power: power)
+        .listen(
+          _onPoint,
+          onError: (Object e) => _fail('測位が止まったため記録を終えました($e)'),
+        );
+    if (power == PositionPower.normal) _resetIdleTimer();
+  }
+
+  /// 測位の細かさを変える。購読し直すので、切り替えの間に届く点はない。
+  void _switchTo(PositionPower power) {
+    if (_stopped || _failed || _power == power) return;
+    unawaited(_subscription?.cancel());
+    _subscription = null;
+    _listen(power);
+  }
+
+  void _resetIdleTimer() {
+    _idleTimer?.cancel();
+    _idleTimer = Timer(idleAfter, () => _switchTo(PositionPower.saving));
+  }
+
+  void _onPoint(TrackPoint point) {
+    // 控えめな測位で点が届いた = 動き出したので、細かい測位に戻す
+    if (_power == PositionPower.saving) {
+      _switchTo(PositionPower.normal);
+    } else {
+      _resetIdleTimer();
+    }
+    _save(point);
   }
 
   void _save(TrackPoint point) {
     _writes = _writes.then((_) async {
       if (_failed) return;
       try {
-        await _repository.addPoint(trackId, point);
+        await _changeTrackIfNewDay(point.recordedAt);
+        await _repository.addPoint(_trackId, point);
       } on Exception catch (e) {
         // 書き込めないまま測位を続けても電池を使うだけなので止める
         _fail('点を保存できなかったため記録を終えました($e)');
         return;
       }
+      _lastRecordedAt = point.recordedAt;
       _count++;
       onPointSaved(_count);
     });
   }
 
+  /// [recordedAt] が今の軌跡の開始日と違う日なら、今の軌跡を閉じて新しい軌跡を作る。
+  Future<void> _changeTrackIfNewDay(DateTime recordedAt) async {
+    final startedAt = _startedAt;
+    if (startedAt == null || _sameDay(startedAt, recordedAt)) return;
+
+    final previous = _trackId;
+    await _repository.finishTrack(previous, _lastRecordedAt ?? recordedAt);
+    _trackId = await _repository.startTrack(
+      source: TrackSource.appGps,
+      startedAt: recordedAt,
+    );
+    _startedAt = recordedAt;
+    _count = 0;
+    onTrackChanged?.call(previous, _trackId, recordedAt);
+  }
+
+  static bool _sameDay(DateTime a, DateTime b) {
+    final la = a.toLocal();
+    final lb = b.toLocal();
+    return la.year == lb.year && la.month == lb.month && la.day == lb.day;
+  }
+
   void _fail(String reason) {
     if (_failed) return;
     _failed = true;
+    _idleTimer?.cancel();
+    _idleTimer = null;
     unawaited(_subscription?.cancel());
     _subscription = null;
     onFailed(reason);

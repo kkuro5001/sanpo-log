@@ -3,7 +3,9 @@
 /// flutter_foreground_task のフォアグラウンドサービスの中で、画面とは別の Flutter エンジン
 /// (裏の処理)を動かし、そこで測位して点を DB に保存する([RecordingTaskHandler])。
 /// 画面のエンジンが消えても(アプリを閉じる・OS に終了させられる)サービスは残り、
-/// 「記録を終える」(アプリの画面か、通知のボタン)まで記録を続ける。
+/// 記録を続ける。常に記録するので(ADR 0026)、通知に「記録を終える」ボタンは出さず、
+/// 通知は重要度を最小にして目立たなくする(Android 13 以降は通知を横にスワイプして消せ、
+/// 消しても記録は続く)。日が変わると、裏の処理の中で新しい軌跡に切り替える。
 ///
 /// 画面側は [ForegroundTaskRecordingService] 越しに開始・終了し、保存した点の数などを受け取る。
 /// 記録中の軌跡の ID はサービスのデータ(SharedPreferences)に保存し、アプリを開き直したときや、
@@ -14,7 +16,8 @@
 ///   `foregroundServiceType="location"` で宣言している
 /// - main() で FlutterForegroundTask.initCommunicationPort() を呼んでいる
 /// - 記録は画面を開いているときに始める(Android 14 以降、位置情報のサービスは画面が
-///   見えているときにしか始められない。「常に許可」の権限は使わない)
+///   見えているときにしか始められない)。端末の再起動・アプリの更新のあとは、位置情報が
+///   「常に許可」なら裏から起動し直す(background_location.dart、ADR 0026)
 library;
 
 import 'dart:async';
@@ -29,9 +32,6 @@ import 'track_repository.dart';
 
 /// サービスのデータに保存する、記録中の軌跡の ID のキー。
 const _trackIdKey = 'recordingTrackId';
-
-/// 通知の「記録を終える」ボタンの ID。
-const _stopButtonId = 'stop';
 
 const _serviceId = 1001;
 
@@ -69,9 +69,15 @@ class ForegroundTaskRecordingService implements RecordingService {
 
     FlutterForegroundTask.init(
       androidNotificationOptions: AndroidNotificationOptions(
-        channelId: 'walk_recording',
-        channelName: '散歩の記録',
-        channelDescription: '散歩を記録している間に表示します',
+        // チャンネルの重要度は一度作ると変えられないので、手動で始めていたころの
+        // 'walk_recording' とは別のチャンネルにする
+        channelId: 'walk_recording_always',
+        channelName: '散歩の記録(常時)',
+        channelDescription: '常に記録している間に表示します。音・振動は出しません',
+        // 状態バーにアイコンを出さず、通知の一覧でも折りたたんで下の方に出す
+        channelImportance: NotificationChannelImportance.MIN,
+        priority: NotificationPriority.MIN,
+        visibility: NotificationVisibility.VISIBILITY_SECRET,
         onlyAlertOnce: true,
       ),
       iosNotificationOptions: const IOSNotificationOptions(
@@ -86,6 +92,10 @@ class ForegroundTaskRecordingService implements RecordingService {
         allowAutoRestart: true,
         // アプリを閉じても(最近使ったアプリから消しても)記録を続ける
         stopWithTask: false,
+        // 端末の再起動・アプリの更新のあとも、裏から起動し直して続きから記録する。
+        // 位置情報が「常に許可」でないと Android に起動を断られ、次にアプリを開いたときに始まる
+        autoRunOnBoot: true,
+        autoRunOnMyPackageReplaced: true,
       ),
     );
 
@@ -93,11 +103,8 @@ class ForegroundTaskRecordingService implements RecordingService {
     final result = await FlutterForegroundTask.startService(
       serviceId: _serviceId,
       serviceTypes: const [ForegroundServiceTypes.location],
-      notificationTitle: 'sanpo+ で散歩を記録しています',
-      notificationText: 'アプリを閉じても記録を続けます',
-      notificationButtons: const [
-        NotificationButton(id: _stopButtonId, text: '記録を終える'),
-      ],
+      notificationTitle: 'sanpo+ で記録しています',
+      notificationText: '歩いた道を残しています',
       notificationInitialRoute: '/',
       callback: startRecordingCallback,
     );
@@ -124,8 +131,14 @@ class ForegroundTaskRecordingService implements RecordingService {
         _events.add(RecordingPointsSaved(trackId, data['count'] as int));
       case 'failed':
         _events.add(RecordingFailed(trackId, data['reason'] as String));
-      case 'stopped':
-        _events.add(RecordingStoppedOutside(trackId));
+      case 'trackChanged':
+        _events.add(
+          RecordingTrackChanged(
+            trackId,
+            data['newTrackId'] as String,
+            DateTime.fromMillisecondsSinceEpoch(data['startedAt'] as int),
+          ),
+        );
     }
   }
 
@@ -159,49 +172,48 @@ class RecordingTaskHandler extends TaskHandler {
 
     // OS に作り直されたときは、すでにある点の数から数え直す
     final existing = await repository.countPoints(trackId);
+    final track = await repository.fetchTrack(trackId);
     _session = RecordingSession(
       repository: repository,
       // このエンジンはすでにフォアグラウンドサービスの中なので、geolocator の通知は出さない
       source: const GeolocatorPositionSource(inForegroundService: true),
       trackId: trackId,
+      startedAt: track?.startedAt,
       initialCount: existing,
+      // 点ごとに通知を書き換えると電池を使うので、通知は始めたときのまま変えない
       onPointSaved: (count) {
         FlutterForegroundTask.sendDataToMain({
           'type': 'points',
-          'trackId': trackId,
+          'trackId': _trackId,
           'count': count,
         });
-        FlutterForegroundTask.updateService(
-          notificationTitle: 'sanpo+ で散歩を記録しています',
-          notificationText: '$count 点を記録しました',
-        );
       },
       onFailed: (reason) {
         FlutterForegroundTask.sendDataToMain({
           'type': 'failed',
-          'trackId': trackId,
+          'trackId': _trackId,
           'reason': reason,
         });
         unawaited(_finishAndStop());
+      },
+      onTrackChanged: (previous, next, startedAt) {
+        _trackId = next;
+        // OS に作り直されたときに、新しい軌跡の続きから記録するため
+        unawaited(
+          FlutterForegroundTask.saveData(key: _trackIdKey, value: next),
+        );
+        FlutterForegroundTask.sendDataToMain({
+          'type': 'trackChanged',
+          'trackId': previous,
+          'newTrackId': next,
+          'startedAt': startedAt.millisecondsSinceEpoch,
+        });
       },
     )..start();
   }
 
   @override
   void onRepeatEvent(DateTime timestamp) {}
-
-  @override
-  void onNotificationButtonPressed(String id) {
-    if (id != _stopButtonId) return;
-    final trackId = _trackId;
-    if (trackId != null) {
-      FlutterForegroundTask.sendDataToMain({
-        'type': 'stopped',
-        'trackId': trackId,
-      });
-    }
-    unawaited(_finishAndStop());
-  }
 
   @override
   void onNotificationPressed() => FlutterForegroundTask.launchApp('/');
@@ -213,7 +225,7 @@ class RecordingTaskHandler extends TaskHandler {
     _db = null;
   }
 
-  /// 記録を終えてサービスを止める(通知のボタン・失敗のとき)。
+  /// 記録を終えてサービスを止める(失敗したとき)。
   Future<void> _finishAndStop() async {
     await _closeTrack();
     await FlutterForegroundTask.removeData(key: _trackIdKey);

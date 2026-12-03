@@ -1,13 +1,16 @@
 /// 散歩の記録を始める・終える処理と、記録中かどうかの状態(features.md 2-1)。
 ///
-/// 地図画面の「記録を始める」ボタンから [TrackRecorder.start] を呼ぶと、軌跡を作って
-/// 記録([RecordingService])を始める。測位と点の保存は RecordingService の側で行い、
-/// ここは保存した点の数などを受け取って画面の状態にする。[TrackRecorder.stop] で記録を終え、
-/// 軌跡に終了日時を付ける。
+/// 常に記録する(ADR 0026)。アプリを開いたとき(この notifier を最初に読んだとき)、
+/// 記録していなければ [TrackRecorder.start] で軌跡を作って記録([RecordingService])を始める。
+/// 測位と点の保存は RecordingService の側で行い、ここは保存した点の数などを受け取って
+/// 画面の状態にする。日が変わると RecordingService の側で新しい軌跡に切り替わるので、
+/// 記録中の軌跡の ID もそれに合わせる。[TrackRecorder.stop] は記録を終えて軌跡に終了日時を付けるが、
+/// 画面からは呼ばない(テストと、今後の一時停止のために残している)。
 ///
 /// Android では記録をフォアグラウンドサービスの裏の処理で動かすので、アプリを閉じても続く
 /// (ADR 0018)。アプリを開き直したら、裏で記録が続いていれば記録中の表示に戻す。
-/// 記録の始め方は手動のボタン(ADR 0015)。前回終えられなかった軌跡は、次に記録を始めるときに閉じる。
+/// 前回終えられなかった軌跡は、次に記録を始めるときに閉じる。始められなかったとき
+/// (権限がないなど)は理由を状態に残し、自動ではやり直さない(地図画面のボタンでやり直す)。
 ///
 /// 画面からは [trackRecorderProvider] を watch して状態を出し、notifier のメソッドを呼ぶ。
 library;
@@ -82,6 +85,9 @@ final recordingServiceProvider = Provider<RecordingService>((ref) {
   return service;
 });
 
+/// アプリを開いたときに記録を自動で始めるか。テストで自動の開始を止めるために差し替える。
+final autoStartRecordingProvider = Provider<bool>((ref) => true);
+
 /// 記録の開始・終了日時に使う時計。テストで時刻を固定するために差し替える。
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
@@ -95,26 +101,39 @@ class TrackRecorder extends Notifier<TrackRecordingState> {
   TrackRecordingState build() {
     final subscription = _service.events.listen(_onEvent);
     ref.onDispose(subscription.cancel);
-    // アプリを開き直したとき、裏で記録が続いていれば記録中の表示に戻す
-    Future.microtask(_restore);
+    // アプリを開き直したとき、裏で記録が続いていれば記録中の表示に戻す。
+    // 続いていなければ記録を始める(常に記録する、ADR 0026)
+    Future.microtask(_restoreOrStart);
     return const TrackRecordingIdle();
   }
 
-  Future<void> _restore() async {
+  Future<void> _restoreOrStart() async {
+    if (await _restore()) return;
+    if (ref.read(autoStartRecordingProvider) && state is TrackRecordingIdle) {
+      await start();
+    }
+  }
+
+  /// 裏で続いている記録を記録中の表示に戻す。戻したら(または戻せなくても裏で続いているなら)true。
+  Future<bool> _restore() async {
     try {
       final trackId = await _service.runningTrackId();
-      if (trackId == null || state is! TrackRecordingIdle) return;
+      if (trackId == null) return false;
+      if (state is! TrackRecordingIdle) return true;
       final track = await _repository.fetchTrack(trackId);
       if (track == null || track.isFinished || state is! TrackRecordingIdle) {
-        return;
+        return true;
       }
       state = TrackRecordingActive(
         trackId: trackId,
         startedAt: track.startedAt,
         pointCount: await _repository.countPoints(trackId),
       );
+      return true;
     } on Exception {
-      // 戻せなくても、記録していない表示のままにする(裏の記録は続いている)
+      // 戻せなくても、記録していない表示のままにする。新しく始めると裏の記録と
+      // 二重になるおそれがあるので、ここでは始めない
+      return true;
     }
   }
 
@@ -128,8 +147,8 @@ class TrackRecorder extends Notifier<TrackRecordingState> {
         state = current.withPointCount(count);
       case RecordingFailed(:final reason):
         unawaited(_finish(error: reason));
-      case RecordingStoppedOutside():
-        state = const TrackRecordingIdle();
+      case RecordingTrackChanged(:final newTrackId, :final startedAt):
+        state = TrackRecordingActive(trackId: newTrackId, startedAt: startedAt);
     }
   }
 

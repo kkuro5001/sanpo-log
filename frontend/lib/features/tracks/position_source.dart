@@ -7,6 +7,9 @@
 /// 測位を続けるため、iOS はバックグラウンドでの位置情報の更新を使う(ADR 0014)。
 /// Android は記録用のフォアグラウンドサービスの裏の処理で使う(background_recording.dart、
 /// ADR 0018)。測位の間隔・精度の決め方は ADR 0015。
+///
+/// 常に記録するので(ADR 0026)、止まっている間は [PositionPower.saving] で間隔を空け、
+/// 精度を落として電池を抑える。どちらで測位するかは記録処理(recording_session.dart)が決める。
 library;
 
 import 'package:flutter/foundation.dart';
@@ -16,13 +19,24 @@ import 'package:latlong2/latlong.dart';
 import '../location/location_providers.dart';
 import 'track.dart';
 
+/// 測位の細かさ。
+enum PositionPower {
+  /// 歩いている間。5 秒おき・高い精度。
+  normal,
+
+  /// しばらく動いていない間。間隔を空け、精度を落として電池を抑える。
+  /// 動き出したことに気づくためだけに使う。
+  saving,
+}
+
 abstract class PositionSource {
   /// 測位を使えるか確かめ、必要なら権限を求める。
   /// 使えないときは画面に出す理由を返す。使えるときは null。
   Future<String?> ensureAvailable();
 
   /// 測位のたびに点を流すストリーム。購読をやめると測位も止まる。
-  Stream<TrackPoint> watch();
+  /// 細かさを変えるときは、購読をやめて [power] を変えて購読し直す。
+  Stream<TrackPoint> watch({PositionPower power = PositionPower.normal});
 }
 
 class GeolocatorPositionSource implements PositionSource {
@@ -40,16 +54,62 @@ class GeolocatorPositionSource implements PositionSource {
   /// Android で測位を求める間隔。
   static const androidInterval = Duration(seconds: 5);
 
+  /// 止まっている間([PositionPower.saving])の、次の点を出すまでに動く距離(m)。
+  /// Wi-Fi・基地局での測位は数十 m ずれるので、ずれで歩き出したと見なさないよう大きめにする。
+  static const savingDistanceFilterMeters = 50;
+
+  /// 止まっている間に Android で測位を求める間隔。
+  static const savingAndroidInterval = Duration(minutes: 1);
+
   @override
   Future<String?> ensureAvailable() async =>
       (await checkLocationAccess())?.reason;
 
   @override
-  Stream<TrackPoint> watch() {
+  Stream<TrackPoint> watch({PositionPower power = PositionPower.normal}) {
     return Geolocator.getPositionStream(
-      locationSettings: _settings(),
+      locationSettings: power == PositionPower.saving
+          ? _savingSettings()
+          : _settings(),
     ).map(_toPoint);
   }
+
+  /// 止まっている間の設定。GPS を使わない精度(Android は電池と精度の釣り合いを取る測位)にする。
+  LocationSettings _savingSettings() {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      return AndroidSettings(
+        accuracy: LocationAccuracy.medium,
+        distanceFilter: savingDistanceFilterMeters,
+        intervalDuration: savingAndroidInterval,
+        foregroundNotificationConfig: inForegroundService
+            ? null
+            : _foregroundNotificationConfig,
+      );
+    }
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+      return AppleSettings(
+        accuracy: LocationAccuracy.medium,
+        distanceFilter: savingDistanceFilterMeters,
+        activityType: ActivityType.fitness,
+        pauseLocationUpdatesAutomatically: false,
+        allowBackgroundLocationUpdates: true,
+        showBackgroundLocationIndicator: true,
+      );
+    }
+    return const LocationSettings(
+      accuracy: LocationAccuracy.medium,
+      distanceFilter: savingDistanceFilterMeters,
+    );
+  }
+
+  static const _foregroundNotificationConfig = ForegroundNotificationConfig(
+    notificationTitle: 'sanpo+ で散歩を記録しています',
+    notificationText: 'アプリを開いている間は記録を続けます',
+    notificationChannelName: '散歩の記録',
+    // 画面を消している間に端末が眠り、点がまとめて届くのを防ぐ。
+    enableWakeLock: true,
+    setOngoing: true,
+  );
 
   LocationSettings _settings() {
     if (kIsWeb) {
@@ -70,14 +130,7 @@ class GeolocatorPositionSource implements PositionSource {
           // 記録用のサービスの中ではそちらが通知を出しているので、二重に出さない。
           foregroundNotificationConfig: inForegroundService
               ? null
-              : const ForegroundNotificationConfig(
-                  notificationTitle: 'sanpo+ で散歩を記録しています',
-                  notificationText: 'アプリを開いて「記録を終える」で止められます',
-                  notificationChannelName: '散歩の記録',
-                  // 画面を消している間に端末が眠り、点がまとめて届くのを防ぐ。
-                  enableWakeLock: true,
-                  setOngoing: true,
-                ),
+              : _foregroundNotificationConfig,
         );
       case TargetPlatform.iOS:
         return AppleSettings(

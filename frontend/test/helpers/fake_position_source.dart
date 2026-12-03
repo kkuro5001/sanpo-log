@@ -10,6 +10,9 @@ class FakePositionSource implements PositionSource {
 
   final _controller = StreamController<TrackPoint>.broadcast();
 
+  /// 購読されたときの測位の細かさ。購読し直すたびに足す。
+  final requestedPowers = <PositionPower>[];
+
   /// 購読されているか(記録中に測位しているか)。
   bool get isListening => _controller.hasListener;
 
@@ -21,5 +24,8 @@ class FakePositionSource implements PositionSource {
   Future<String?> ensureAvailable() async => unavailableReason;
 
   @override
-  Stream<TrackPoint> watch() => _controller.stream;
+  Stream<TrackPoint> watch({PositionPower power = PositionPower.normal}) {
+    requestedPowers.add(power);
+    return _controller.stream;
+  }
 }

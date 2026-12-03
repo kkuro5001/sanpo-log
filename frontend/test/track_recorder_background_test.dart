@@ -1,8 +1,8 @@
 // 裏の処理(Android のフォアグラウンドサービス)で記録するときの TrackRecorder のテスト。
 //
 // アプリを開き直したときに裏で続いている記録を「記録中」の表示に戻すこと、裏の処理から届く
-// 点の数・通知のボタンでの終了を表示に反映すること、裏で記録中の軌跡を閉じないこと、
-// 始められなかったときの後始末を確かめる。裏の処理は偽物(FakeRecordingService)に差し替え、
+// 点の数・日が変わったときの軌跡の切り替えを表示に反映すること、裏で記録中の軌跡を閉じないこと、
+// 始められなかったときの後始末と、アプリを開いたときに自動で記録を始めること(ADR 0026)を確かめる。裏の処理は偽物(FakeRecordingService)に差し替え、
 // DB はインメモリを使う。
 //
 //   flutter test test/track_recorder_background_test.dart
@@ -43,6 +43,7 @@ void main() {
         positionSourceProvider.overrideWithValue(FakePositionSource()),
         recordingServiceProvider.overrideWithValue(service),
         clockProvider.overrideWithValue(() => clock),
+        autoStartRecordingProvider.overrideWithValue(false),
       ],
     );
   });
@@ -75,7 +76,7 @@ void main() {
     expect(s.pointCount, 2);
   });
 
-  test('裏の処理から届いた点の数を出し、通知のボタンで終えたら記録していない表示に戻す', () async {
+  test('裏の処理から届いた点の数を出し、日が変わったら新しい軌跡を記録中として出す', () async {
     c.listen(trackRecorderProvider, (_, _) {});
     await recorder().start();
     final id = service.started.single;
@@ -84,9 +85,18 @@ void main() {
     await pumpEventQueue();
     expect((state() as TrackRecordingActive).pointCount, 5);
 
-    service.emit(RecordingStoppedOutside(id));
+    final nextDay = DateTime(2026, 11, 10);
+    service.emit(RecordingTrackChanged(id, 'next', nextDay));
     await pumpEventQueue();
-    expect(state(), isA<TrackRecordingIdle>());
+    final s = state() as TrackRecordingActive;
+    expect(s.trackId, 'next');
+    expect(s.startedAt, nextDay);
+    expect(s.pointCount, 0);
+
+    // 前の軌跡の出来事はもう反映しない
+    service.emit(RecordingPointsSaved(id, 9));
+    await pumpEventQueue();
+    expect((state() as TrackRecordingActive).pointCount, 0);
   });
 
   test('裏の処理で記録が止まったら、理由を出して軌跡を閉じる', () async {
@@ -139,5 +149,59 @@ void main() {
     expect(service.stopCount, 1);
     final track = (await c.read(trackRepositoryProvider).fetchTracks()).single;
     expect(track.endedAt, _t0.add(const Duration(minutes: 30)));
+  });
+
+  group('アプリを開いたときの自動の開始', () {
+    late ProviderContainer auto;
+
+    setUp(() {
+      auto = ProviderContainer(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          positionSourceProvider.overrideWithValue(FakePositionSource()),
+          recordingServiceProvider.overrideWithValue(service),
+          clockProvider.overrideWithValue(() => clock),
+        ],
+      );
+    });
+
+    tearDown(() => auto.dispose());
+
+    test('記録していなければ、自動で記録を始める', () async {
+      auto.listen(trackRecorderProvider, (_, _) {});
+      await pumpEventQueue();
+
+      final id = service.started.single;
+      final s = auto.read(trackRecorderProvider);
+      expect((s as TrackRecordingActive).trackId, id);
+    });
+
+    test('裏で記録が続いていれば、新しく始めずに記録中の表示に戻す', () async {
+      final id = await auto
+          .read(trackRepositoryProvider)
+          .startTrack(source: TrackSource.appGps, startedAt: _t0);
+      service.running = id;
+
+      auto.listen(trackRecorderProvider, (_, _) {});
+      await pumpEventQueue();
+
+      expect(service.started, isEmpty);
+      final s = auto.read(trackRecorderProvider);
+      expect((s as TrackRecordingActive).trackId, id);
+    });
+
+    test('始められなかったら理由を出し、自動ではやり直さない', () async {
+      service.startError = '記録を始められませんでした(テスト)';
+      auto.listen(trackRecorderProvider, (_, _) {});
+      await pumpEventQueue();
+
+      final s = auto.read(trackRecorderProvider);
+      expect((s as TrackRecordingIdle).error, '記録を始められませんでした(テスト)');
+      await pumpEventQueue();
+      expect(
+        await auto.read(trackRepositoryProvider).fetchTracks(),
+        hasLength(1),
+      );
+    });
   });
 }

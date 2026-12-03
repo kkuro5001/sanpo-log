@@ -1,12 +1,14 @@
 // 記録中の点の保存(RecordingSession)のテスト。
 //
 // 届いた点を順番どおりに保存して数を知らせること、続きから記録するときの数え方、
-// 測位が止まったとき・保存できなかったときに失敗を 1 回だけ知らせて測位をやめることを確かめる。
+// 測位が止まったとき・保存できなかったときに失敗を 1 回だけ知らせて測位をやめること、
+// 止まっている間は測位を控えめにして動き出したら戻すこと、日が変わったら軌跡を分けること(ADR 0026)を確かめる。
 // 偽の測位(FakePositionSource)とインメモリの DB を使う。
 //
 //   flutter test test/recording_session_test.dart
 
 import 'package:app/core/database/app_database.dart';
+import 'package:app/features/tracks/position_source.dart';
 import 'package:app/features/tracks/recording_session.dart';
 import 'package:app/features/tracks/track.dart';
 import 'package:app/features/tracks/track_repository.dart';
@@ -46,13 +48,19 @@ void main() {
     List<int>? counts,
     List<String>? failures,
     int initialCount = 0,
+    DateTime? startedAt,
+    Duration idleAfter = RecordingSession.defaultIdleAfter,
+    List<(String, String, DateTime)>? changes,
   }) => RecordingSession(
     repository: repository,
     source: source,
     trackId: trackId,
+    startedAt: startedAt,
     initialCount: initialCount,
+    idleAfter: idleAfter,
     onPointSaved: (c) => counts?.add(c),
     onFailed: (r) => failures?.add(r),
+    onTrackChanged: (previous, next, at) => changes?.add((previous, next, at)),
   );
 
   test('届いた点を順番どおりに保存し、ここまでの数を知らせる', () async {
@@ -110,5 +118,87 @@ void main() {
     expect(failures.single, contains('点を保存できなかった'));
     expect(source.isListening, isFalse);
     await s.stop();
+  });
+
+  TrackPoint pointAt(DateTime at, double lat) =>
+      TrackPoint(recordedAt: at, position: LatLng(lat, 135.4694), accuracy: 8);
+
+  test('しばらく点が届かなければ測位を控えめにし、点が届いたら細かい測位に戻す', () async {
+    const idle = Duration(milliseconds: 50);
+    final s = session(idleAfter: idle)..start();
+    expect(s.power, PositionPower.normal);
+
+    await Future<void>.delayed(idle * 2);
+    expect(s.power, PositionPower.saving);
+    expect(source.requestedPowers, [
+      PositionPower.normal,
+      PositionPower.saving,
+    ]);
+    expect(source.isListening, isTrue);
+
+    // 控えめな測位で届いた点(動き出した)も保存し、細かい測位に戻す
+    source.emit(_point(0, 34.1));
+    await pumpEventQueue();
+    expect(s.power, PositionPower.normal);
+    expect(source.requestedPowers.last, PositionPower.normal);
+    expect(await repository.fetchPoints(trackId), hasLength(1));
+
+    await s.stop();
+    expect(source.isListening, isFalse);
+  });
+
+  test('点が届き続けている間は、細かい測位のまま', () async {
+    const idle = Duration(milliseconds: 80);
+    final s = session(idleAfter: idle)..start();
+
+    for (var i = 0; i < 4; i++) {
+      await Future<void>.delayed(idle ~/ 2);
+      source.emit(_point(i * 5, 34.1 + i / 1000));
+    }
+    await pumpEventQueue();
+    expect(s.power, PositionPower.normal);
+    expect(source.requestedPowers, [PositionPower.normal]);
+    await s.stop();
+  });
+
+  test('開始日と違う日の点が届いたら、今の軌跡を前の点の時刻で閉じて新しい軌跡に保存する', () async {
+    final counts = <int>[];
+    final changes = <(String, String, DateTime)>[];
+    final s = session(counts: counts, changes: changes, startedAt: _t0)
+      ..start();
+
+    final lastOfDay = DateTime(2026, 11, 9, 23, 59, 50);
+    final firstOfNext = DateTime(2026, 11, 10, 0, 0, 5);
+    source.emit(_point(0, 34.1));
+    source.emit(pointAt(lastOfDay, 34.2));
+    source.emit(pointAt(firstOfNext, 34.3));
+    await pumpEventQueue();
+    await s.stop();
+
+    expect(counts, [1, 2, 1]);
+    final (previous, next, at) = changes.single;
+    expect(previous, trackId);
+    expect(next, s.trackId);
+    expect(next, isNot(trackId));
+    expect(at, firstOfNext);
+
+    final first = (await repository.fetchTrack(trackId))!;
+    expect(first.endedAt, lastOfDay);
+    expect(await repository.fetchPoints(trackId), hasLength(2));
+    final second = (await repository.fetchTrack(next))!;
+    expect(second.startedAt, firstOfNext);
+    expect(second.isFinished, isFalse);
+    expect(await repository.fetchPoints(next), hasLength(1));
+  });
+
+  test('開始日時を渡さなければ、日が変わっても軌跡を分けない', () async {
+    final s = session()..start();
+    source.emit(_point(0, 34.1));
+    source.emit(pointAt(DateTime(2026, 11, 10, 0, 0, 5), 34.2));
+    await pumpEventQueue();
+    await s.stop();
+
+    expect(s.trackId, trackId);
+    expect(await repository.fetchPoints(trackId), hasLength(2));
   });
 }

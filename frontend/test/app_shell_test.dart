@@ -9,6 +9,7 @@ import 'package:app/features/history/history_providers.dart';
 import 'package:app/features/location/location_providers.dart';
 import 'package:app/features/shell/app_shell.dart';
 import 'package:app/features/spots/spot_providers.dart';
+import 'package:app/features/tracks/track_recorder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,6 +24,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          // 記録は自動で始めない(端末の GPS と DB を使わない)
+          autoStartRecordingProvider.overrideWithValue(false),
           currentLocationProvider.overrideWith(
             (ref) async => const LocationAvailable(LatLng(34.7817, 135.4694)),
           ),

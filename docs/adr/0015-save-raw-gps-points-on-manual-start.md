@@ -1,6 +1,6 @@
 # 0015. 散歩の記録はボタンで始め、測位した点を加工せずにすぐ保存する
 
-- 状態: 採用。Android での記録の動かし方(geolocator のフォアグラウンドサービス → 記録用のサービスの裏の処理)は [ADR 0018](0018-keep-recording-after-app-closed-on-android.md) で変更
+- 状態: 採用。Android での記録の動かし方(geolocator のフォアグラウンドサービス → 記録用のサービスの裏の処理)は [ADR 0018](0018-keep-recording-after-app-closed-on-android.md) で変更。記録の始め方(ボタンで始める・終える)は [ADR 0026](0026-record-always-with-quiet-notification.md) で置き換え(常に記録する)。点を加工せずに保存する方針はそのまま
 - 日付: 2026-11-09
 
 ## 背景
