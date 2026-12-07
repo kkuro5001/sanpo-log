@@ -21,3 +21,18 @@
 - Go の API 専用の、弱い権限の DB ユーザーを作る
 - 配置のブランチ(`chore/deploy-home-server`)を Supabase につなぐように直してマージする
 - Supabase の DB のバックアップの仕組みを決める
+
+## 2026-12-07(API 専用の DB ロール)
+
+### やったこと
+- Supabase に、スポットの表を読むことだけができるロール `sanpo_api` を作った。RLS は外さず、このロールにだけ読むポリシーを足した([ADR 0035](../adr/0035-api-connects-to-supabase-with-read-only-role.md))
+- 本番と同じ Supavisor 経由でつなぎ、62,561 件読めること、`ST_DWithin` が使えること(大阪駅付近 1km で 537 件)、削除が `permission denied` で断られることを確かめた
+
+### わかったこと・ハマったこと
+- RLS をかけた表は、持ち主以外のロールには、ポリシーがなければ 1 行も見えない。権限(`GRANT`)とポリシーの両方が要る
+- Supavisor を通すときのユーザー名は `ロール名.<POOLER_TENANT_ID>`
+- コマンドを Proxmox 本体で実行してしまい、`docker: command not found` になった。Supabase の作業は `pct enter 107` で中に入ってから行う
+
+### 次にやること
+- 配置のブランチ(`chore/deploy-home-server`)を、`sanpo_api` で Supabase につなぐように直してマージする
+- Supabase の DB のバックアップの仕組みを決める
