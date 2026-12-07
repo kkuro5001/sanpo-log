@@ -1,6 +1,6 @@
 # データモデル
 
-最終更新: 2026-12-03
+最終更新: 2026-12-07
 
 現時点で**確定しているのはアプリ内のスポットモデルだけ**。サーバー側の DB は未設計で、以下は検討メモを含む。
 
@@ -48,7 +48,7 @@ OSM の type + id をそのまま使う。全世界で一意であり、独自�
 
 ## 2. サーバー側 DB(一部実装済み)
 
-PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 0009](../adr/0009-self-host-postgresql-instead-of-supabase.md))。**セルフホストした Supabase の PostgreSQL に移す予定**([ADR 0011](../adr/0011-self-host-supabase.md)、未実装)。軌跡・滞在の表もサーバーに置き、利用者本人の行だけを読み書きできるようにする([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))。ローカル開発ではリポジトリ直下の `compose.yaml` で API・Web 版と一緒に起動し([ADR 0016](../adr/0016-run-dev-stack-with-docker-compose.md))、スキーマは `backend/db/init/001_schema.sql`・`002_spot_cells.sql`。
+PostgreSQL 17 + PostGIS 3.5。自宅サーバーの Docker で動かす([ADR 0009](../adr/0009-self-host-postgresql-instead-of-supabase.md))。**セルフホストした Supabase の PostgreSQL に移す予定**([ADR 0011](../adr/0011-self-host-supabase.md))。Supabase は 2026-12-07 に立て、同じ表と関西のスポットを入れた。表には RLS をかけ、Supabase の REST API からは読み書きできない([ADR 0034](../adr/0034-run-supabase-in-dedicated-lxc-with-minimal-services.md))。API はまだつないでいない。軌跡・滞在の表もサーバーに置き、利用者本人の行だけを読み書きできるようにする([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))。ローカル開発ではリポジトリ直下の `compose.yaml` で API・Web 版と一緒に起動し([ADR 0016](../adr/0016-run-dev-stack-with-docker-compose.md))、スキーマは `backend/db/init/001_schema.sql`・`002_spot_cells.sql`。
 
 ### spots(実装済み)
 
