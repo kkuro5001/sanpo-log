@@ -243,9 +243,9 @@ sanpo-plus/
 ├── compose.yaml       # ローカル開発用(DB・API・Web 版をまとめて起動、スポットの投入)
 ├── .env.example       # compose.yaml の設定(ポート・DB の接続情報)
 ├── api/               # (未作成)OpenAPI 仕様書
-├── deploy/            # 自宅サーバー用の Docker Compose(overpass/: 関西の Overpass。使わない方針。API・DB・cloudflared は未作成)
+├── deploy/            # 自宅サーバー用の Docker Compose(compose.yaml: API・Web 版。CD が使う。overpass/: 関西の Overpass。使わない方針)
 ├── experiments/       # (未作成)回線劣化実験の設定と計測スクリプト
-├── .github/workflows/ # CI/CD(ci.yml: 解析・テスト・イメージのビルド、cd.yml: GHCR への push)
+├── .github/workflows/ # CI/CD(ci.yml: 解析・テスト・イメージのビルド、cd.yml: GHCR への push と自宅サーバーへの配置)
 └── docs/              # 仕様書・設計判断の記録(ADR)・実験・開発ログ
 ```
 
@@ -344,12 +344,40 @@ API には、まだ取得していないマス目を Overpass からその場で
 docker compose exec -T db psql -U sanpo -d sanpo -v ON_ERROR_STOP=1 < backend/db/init/002_spot_cells.sql
 ```
 
-### 4. 自宅サーバーでの公開運用(未作成)
+### 4. 自宅サーバーでの公開運用
+main にマージすると、CD(`cd.yml` の `deploy` ジョブ)がセルフホストランナー(Proxmox の LXC 106)の上で `deploy/compose.yaml` を使い、サーバーの API と Web 版を新しいイメージに入れ替えます([ADR 0031](docs/adr/0031-deploy-to-home-server-from-cd.md))。
+
+DB は持たず、LXC 107 のセルフホストの Supabase に、読むだけのロール `sanpo_api` でつなぎます([ADR 0034](docs/adr/0034-run-supabase-in-dedicated-lxc-with-minimal-services.md)・[0035](docs/adr/0035-api-connects-to-supabase-with-read-only-role.md))。スキーマとスポットは CD では流さず、Supabase に `postgres` で手で入れます。
+
+外に出すのは Web 版のポート(既定 7878)だけです。Web 版の nginx が `/cells/` を API に転送するので、Web 版と API は同じ URL で配ります。
+
+サーバーで一度だけ行う準備:
+
+1. **Proxmox 本体で**、106 のランナーのユーザーに `~/sanpo/deploy.env` を作る。パスワードは 107 の `/root/sanpo-api-db.pass` から読み、画面には出さない。すでにファイルがあれば上書きせずに止まる
+   ```bash
+   PW=$(pct exec 107 -- cat /root/sanpo-api-db.pass)
+   TENANT=$(pct exec 107 -- sh -c "grep '^POOLER_TENANT_ID=' /opt/supabase/.env | cut -d= -f2-")
+   printf 'DATABASE_URL=postgres://sanpo_api.%s:%s@192.168.11.34:5432/postgres
+WEB_BIND=127.0.0.1
+WEB_PORT=7878
+' "$TENANT" "$PW"      | pct exec 106 -- su - gh-runner -c 'umask 077; mkdir -p ~/sanpo; set -C; cat > ~/sanpo/deploy.env'
+   unset PW TENANT
+   pct exec 106 -- su - gh-runner -c 'ls -l ~/sanpo/deploy.env; cut -d= -f1 ~/sanpo/deploy.env'
+   ```
+   cloudflared が別の LXC・VM で動いているなら、`WEB_BIND` を 106 の LAN の IP にする
+2. Cloudflare Zero Trust の Tunnel の公開ホスト名の転送先を `http://localhost:7878`(別のマシンなら `http://<WEB_BIND>:7878`)にする
+3. GitHub のリポジトリの Settings → Secrets and variables → Actions → Variables の `SANPO_API_BASE_URL` に公開する URL(例 `https://sanpo.example.com`。末尾にパスを付けない)を設定する。未設定でもサイトは表示され、スポットはアプリに同梱したアセットを使う
+4. Actions の画面で CD を「Run workflow」(main)で動かすか、main にマージする
+
+サーバー(106)で状態を見るとき(ランナーの作業フォルダの `deploy/` で):
+
 ```bash
-cd deploy
-# cloudflared のトークンなどを .env に記入
-docker compose up -d
+docker compose --env-file ~/sanpo/deploy.env ps
+docker compose --env-file ~/sanpo/deploy.env logs -f api
 ```
+
+- 前のコミットに戻すときは、Actions の CD を前の SHA で動かし直すか、`IMAGE_TAG=<SHA> docker compose --env-file ~/sanpo/deploy.env up -d` を実行する
+- スキーマを変えたときは、Supabase に変更の SQL を手で流す
 
 <!-- Cloudflare 側の設定(HTTP/3 の有効化、キャッシュ無効化)の手順を記入する -->
 
@@ -357,7 +385,7 @@ docker compose up -d
 GitHub Actions は自宅サーバーのセルフホストランナーで動かします([ADR 0025](docs/adr/0025-ci-cd-with-github-actions.md))。
 
 - `ci.yml`: プルリクエストと main への push で、`flutter analyze` / `flutter test`・Go のテスト(PostGIS つき)・3 つのイメージのビルド。`frontend/` と `ci.yml` が変わっていなければ、Flutter のテストと web のイメージのビルドは飛ばす([ADR 0029](docs/adr/0029-skip-flutter-ci-when-unchanged.md))
-- `cd.yml`: main で CI が通ったら、`ghcr.io/<owner>/sanpo-api`・`sanpo-web` に SHA と `latest` のタグで push
+- `cd.yml`: main で CI が通ったら、`ghcr.io/<owner>/sanpo-api`・`sanpo-web` に SHA と `latest` のタグで push し、サーバーのコンテナを入れ替える(「4. 自宅サーバーでの公開運用」)
 
 ランナーの用意(サーバーで一度だけ):
 
@@ -378,7 +406,7 @@ root でログインしていて `sudo` がない場合(Debian の最小構成�
    ```
 5. Settings → Runners でランナーが Idle になっていることを確かめる
 
-- Web 版に焼き込む API の URL は、Settings → Secrets and variables → Actions → Variables の `SANPO_API_BASE_URL` で決める(未設定なら同梱アセットのスポットを使う)
+- Web 版に焼き込む API の URL は、Settings → Secrets and variables → Actions → Variables の `SANPO_API_BASE_URL` で決める(公開する URL。未設定なら同梱アセットのスポットを使う)
 - リポジトリは公開なので、他人のプルリクエストのコードがサーバーで動かないようにする([ADR 0033](docs/adr/0033-block-fork-jobs-on-self-hosted-runner.md))
   - GitHub の設定で、外部の人の PR は毎回承認を必須にしてある。**フォークの PR の実行は承認しない**
   - サーバーに `.github/runner/job-started.sh` を置き、フォークからのジョブを断る(設置の手順はファイルの冒頭)

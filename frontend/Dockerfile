@@ -23,5 +23,7 @@ RUN flutter build web --release --dart-define=SANPO_API_BASE_URL=${SANPO_API_BAS
 # --- 配信 ---
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+# 設定の書き間違いを、起動したときではなくビルド(CI)で止める
+RUN nginx -t
 COPY --from=build /src/build/web /usr/share/nginx/html
 EXPOSE 80

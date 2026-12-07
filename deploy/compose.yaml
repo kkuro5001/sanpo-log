@@ -1,0 +1,36 @@
+# sanpo+ を自宅サーバーで動かす構成。CD(.github/workflows/cd.yml の deploy ジョブ)が
+# セルフホストランナー(LXC 106)の上でこのファイルを使い、main の新しいイメージに入れ替える。
+#
+# リポジトリ直下の compose.yaml(開発用)との違い:
+# - イメージはビルドせず、CD が作った ghcr.io/<owner>/sanpo-api・sanpo-web を使う
+# - DB は持たない。別の LXC 107 で動くセルフホストの Supabase に、読むだけのロール sanpo_api で
+#   つなぐ(docs/adr/0034・0035)。スキーマとスポットは Supabase に手で入れる
+# - 外に出すのは Web 版のポート(既定 7878)だけ。API は web の nginx が同じオリジンの
+#   /cells/ を転送するので、Cloudflare Tunnel の転送先は 1 つでよく、CORS の設定も要らない
+#
+# 設定はサーバーに置く deploy.env(deploy/.env.example を写す。既定は ~/sanpo/deploy.env)。
+# CD を使わずにサーバーで手で動かすときは、リポジトリの deploy/ で:
+#   docker compose --env-file ~/sanpo/deploy.env up -d --wait
+#
+# 設計の判断は docs/adr/0031-deploy-to-home-server-from-cd.md を参照。
+name: sanpo-prod
+
+services:
+  api:
+    image: ${IMAGE_PREFIX:-ghcr.io/kkuro5001}/sanpo-api:${IMAGE_TAG:-latest}
+    environment:
+      ADDR: ":8080"
+      # Supabase の Supavisor(セッションモード)を通してつなぐ。書き方は deploy/.env.example
+      DATABASE_URL: ${DATABASE_URL:?deploy.env に DATABASE_URL を書く}
+    restart: unless-stopped
+
+  web:
+    image: ${IMAGE_PREFIX:-ghcr.io/kkuro5001}/sanpo-web:${IMAGE_TAG:-latest}
+    ports:
+      # cloudflared が同じサーバーで動くなら 127.0.0.1 のまま。別の LXC・VM から
+      # 接続するなら WEB_BIND をこのサーバーの LAN の IP にする
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-7878}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

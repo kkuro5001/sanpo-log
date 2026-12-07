@@ -1,4 +1,5 @@
-# CD: main で CI(ci.yml)が成功したら、API と Web 版のイメージを GitHub Container Registry に push する。
+# CD: main で CI(ci.yml)が成功したら、API と Web 版のイメージを GitHub Container Registry に push し、
+# 自宅サーバーで動いている sanpo+ をそのイメージに入れ替える(deploy ジョブ)。
 #
 #   ghcr.io/<owner>/sanpo-api:<コミットの SHA> と :latest
 #   ghcr.io/<owner>/sanpo-web:<コミットの SHA> と :latest
@@ -13,9 +14,17 @@
 # - Web 版に焼き込む API の URL は、リポジトリの Variables の SANPO_API_BASE_URL で決める
 #   (Settings → Secrets and variables → Actions → Variables)。未設定なら空になり、アプリは同梱アセットのスポットを使う
 # - seed(data/Dockerfile)は開発機で使うだけなので push しない
-# - 自宅サーバーへの配置(deploy/ の compose で起動し直す)はまだ行わない。deploy/ を作るときに足す
+# - deploy: 2 つのイメージの push が済んだら、同じランナー(自宅サーバー)で deploy/compose.yaml を使って
+#   コンテナを入れ替える。push に使ったサーバーの Docker にイメージが残っているので、pull はほぼ起きない
+#   - main のときだけ動く(手で main 以外を選んだときは push だけ)
+#   - DB は持たず、別の LXC で動く Supabase に読むだけのロールでつなぐ。スキーマとスポットは手で入れる
+#   - 設定(DB の接続先・ポート)はサーバーの ~/sanpo/deploy.env から読む(deploy/.env.example)。
+#     置き場所はリポジトリの Variables の SANPO_DEPLOY_ENV_FILE で変えられる
+#   - Web 版は API を同じオリジンの /cells/ で呼ぶ(nginx が api に転送する)。
+#     SANPO_API_BASE_URL には公開する URL(例 https://sanpo.example.com)を設定する
 #
-# 設計の判断は docs/adr/0025-ci-cd-with-github-actions.md を参照。
+# 設計の判断は docs/adr/0025-ci-cd-with-github-actions.md と
+# docs/adr/0031-deploy-to-home-server-from-cd.md を参照。
 name: CD
 
 on:
@@ -91,3 +100,63 @@ jobs:
             org.opencontainers.image.revision=${{ steps.target.outputs.sha }}
           build-args: |
             SANPO_API_BASE_URL=${{ matrix.image == 'web' && vars.SANPO_API_BASE_URL || '' }}
+
+  deploy:
+    name: deploy (自宅サーバー)
+    needs: publish
+    # main のイメージ(:latest を更新したとき)だけを反映する
+    if: >-
+      github.event_name == 'workflow_run' || github.ref == 'refs/heads/main'
+    # イメージを push したのと同じサーバーで動かす(ランナーは今 1 台)
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 15
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      # compose.yaml の ${IMAGE_TAG}。シェルの環境変数は deploy.env より優先される。
+      # IMAGE_PREFIX と ENV_FILE は最初のステップで決める
+      IMAGE_TAG: ${{ github.event.workflow_run.head_sha || github.sha }}
+      OWNER: ${{ github.repository_owner }}
+      DEPLOY_ENV_FILE: ${{ vars.SANPO_DEPLOY_ENV_FILE }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+
+      - name: 設定ファイルを確かめる
+        run: |
+          # 未設定ならランナーのユーザーのホームの ~/sanpo/deploy.env を使う
+          ENV_FILE="${DEPLOY_ENV_FILE:-$HOME/sanpo/deploy.env}"
+          if [ ! -f "$ENV_FILE" ]; then
+            echo "::error::$ENV_FILE がない。deploy/.env.example を写して DATABASE_URL を書く(README の「自宅サーバーでの公開運用」)"
+            exit 1
+          fi
+          echo "ENV_FILE=$ENV_FILE" >> "$GITHUB_ENV"
+          # イメージの名前は小文字でないといけない
+          echo "IMAGE_PREFIX=ghcr.io/${OWNER,,}" >> "$GITHUB_ENV"
+
+      # サーバーにイメージが残っていなかったとき(掃除したあとなど)に GHCR から pull できるようにする。
+      # ジョブが終わるとログアウトする
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # 以降の docker compose は deploy/ で動かし、deploy.env を読む
+      - name: API と Web 版を入れ替える
+        working-directory: deploy
+        run: docker compose --env-file "$ENV_FILE" up -d --wait --remove-orphans api web
+
+      # nginx の中から、Web 版と /cells/ の転送(nginx → API → Supabase)が返るかを確かめる。
+      # マス目 xn0m7m は大阪駅のあたり。関西の外のマス目は 503 になる(ADR 0028・0030)
+      - name: 動作を確かめる
+        working-directory: deploy
+        run: |
+          docker compose --env-file "$ENV_FILE" exec -T web wget -qO /dev/null http://127.0.0.1/
+          docker compose --env-file "$ENV_FILE" exec -T web wget -qO /dev/null http://127.0.0.1/cells/xn0m7m/spots
+          docker compose --env-file "$ENV_FILE" ps
+
+      # 入れ替えで使われなくなった古いイメージ(タグのないもの)を消す
+      - name: 古いイメージを消す
+        if: always()
+        run: docker image prune -f

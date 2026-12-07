@@ -36,3 +36,25 @@
 ### 次にやること
 - 配置のブランチ(`chore/deploy-home-server`)を、`sanpo_api` で Supabase につなぐように直してマージする
 - Supabase の DB のバックアップの仕組みを決める
+
+## 2026-12-07(自宅サーバーへの配置を Supabase につなぐ)
+
+### やったこと
+- 11-30 に作って待たせていた配置の作業(`chore/deploy-home-server`)を、最新の main から切ったブランチに移し、DB を Supabase にして書き直した([ADR 0031](../adr/0031-deploy-to-home-server-from-cd.md))
+  - `deploy/compose.yaml` から db と seed を外し、api は `DATABASE_URL` で Supabase の Supavisor に `sanpo_api` でつなぐ
+  - `cd.yml` の `deploy` ジョブから、DB の起動・スキーマ・スポットの投入を外した。`sanpo_api` は読むだけなので、どれもできない
+  - 動作確認のマス目を `xn76ur`(東京。今の API では 503)から `xn0m7m`(大阪駅のあたり)に変えた
+  - ADR の番号は、main の 0027 と重なっていたので 0031 にした
+- `frontend/nginx.conf`(`/cells/` を api に転送)と `frontend/Dockerfile`(`nginx -t`)は 11-30 のまま持ってきた
+- README の「4. 自宅サーバーでの公開運用」に、`deploy.env` をパスワードを画面に出さずに作る手順(Proxmox 本体で `pct exec`)を書いた。CLAUDE.md の構成表、`docs/spec/data-model.md`、ADR 0025 の状態も更新した
+- 確かめたこと: `cd.yml` と `deploy/compose.yaml` が YAML として読めること。この PC は Docker が止まっていたので、`docker compose config` と nginx の検査は CI と最初の CD で確かめる
+
+### わかったこと・ハマったこと
+- `deploy` ジョブは `workflow_run` で動く `cd.yml` の中にあるので、ブランチの上では試せない。初めて動くのはマージしたあと
+- cloudflared は 106 ではなく、LXC 600 で動いていた。Cloudflare からの通信は 600 の Nginx Proxy Manager がホスト名で振り分けていて、`sanpo.kkuro.com` の転送先は `192.168.11.33:8787`(開発用の compose の Web 版のポート)のままだった。11-30 の「Host Error」の原因はこれと考えられる。106 の `deploy.env` の `WEB_BIND` を 106 の LAN の IP(192.168.11.33)にし、Nginx Proxy Manager の転送先のポートを 7878 に変えた
+- GitHub の Variables の `SANPO_API_BASE_URL` を `https://sanpo.kkuro.com` にした
+- サーバーで確かめたこと: 106 から 107 の 5432 に届く。106 の `~/sanpo/deploy.env`(gh-runner だけが読める)を、パスワードを画面に出さずに Proxmox 本体の `pct exec` で作った
+
+### 次にやること
+- マージ後の CD で `deploy` ジョブまで通るか、Cloudflare 経由で開けるかを確かめる
+- Supabase の DB のバックアップの仕組みを決める
