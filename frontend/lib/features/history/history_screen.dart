@@ -182,10 +182,13 @@ class _RangeBarState extends ConsumerState<_RangeBar> {
 
 /// 選んだ範囲の軌跡の地図。ノイズを除いた線を、散歩ごと・記録が途切れたところで分けて描き、
 /// 範囲の最初の点に「始」、最後の点に「終」、滞在した場所に古い順の番号を出す。
+/// その下に、記録したすべての点(精度の悪い点も含む)を時刻の順につないだ線を、細く薄く描く。
+/// ノイズを除いた線が途切れたところや、精度が悪くて線にならなかったところも、歩いた順が分かる。
 /// 線は時刻で色を変え、左下に色の凡例を出す。
 /// 選び直すたびに、軌跡が収まるように地図を動かす。
 ///
-/// 線は測位した時刻の順に伸びていくように描く(replay.dart)。読み込むたびに最初から自動で
+/// 線は測位した時刻の順に伸びていくように描く(replay.dart)。再生の時間はすべての点で決め、
+/// 長く点が来なかった間は飛ばす。読み込むたびに最初から自動で
 /// 再生し、地図の下の操作バーで一時停止・好きな時刻への移動・速さの切り替えができる。
 /// 「終」の印は最後まで描いたときに、滞在の番号はその滞在が始まった時刻を過ぎたときに出す。
 /// 乗り物の区間は灰色の破線で描く。再生の時間には含めないので、再生がその時刻を過ぎると一度に出る。
@@ -297,11 +300,11 @@ class _TrackMapState extends ConsumerState<_TrackMap>
   void _changeSpeed() =>
       setState(() => _speedIndex = (_speedIndex + 1) % replaySpeeds.length);
 
-  /// 読み直した線を受け取ったら、最初から再生し直す。
-  void _restartIfChanged(List<List<TrackPoint>> segments) {
-    if (identical(segments, _replayed)) return;
-    _replayed = segments;
-    _timeline = ReplayTimeline(segments);
+  /// 読み直した点を受け取ったら、最初から再生し直す。
+  void _restartIfChanged(List<List<TrackPoint>> points) {
+    if (identical(points, _replayed)) return;
+    _replayed = points;
+    _timeline = ReplayTimeline(points, maxPause: replayMaxPause);
     _elapsed = Duration.zero;
     _ticker.stop();
     if (_timeline.total > Duration.zero) _play();
@@ -309,20 +312,22 @@ class _TrackMapState extends ConsumerState<_TrackMap>
 
   @override
   Widget build(BuildContext context) {
+    // 記録したすべての点(軌跡ごと、時刻順)。再生の時間・始と終・地図を合わせる範囲に使う
+    final raw = ref.watch(rangePointsProvider).value ?? const [];
+    _restartIfChanged(raw);
     final segments = ref.watch(rangeLinesProvider).value ?? const [];
-    _restartIfChanged(segments);
     final day = ref.watch(displayedDayProvider);
     final range = ref.watch(selectedTimeRangeProvider);
     final vehicles = ref.watch(rangeVehicleLinesProvider).value ?? const [];
     final all = [
-      for (final s in segments) ...[for (final p in s) p.position],
+      for (final s in raw) ...[for (final p in s) p.position],
     ];
     // 地図を合わせる範囲は、乗り物の区間も含める
     final fit = [
       ...all,
       for (final s in vehicles) ...[for (final p in s) p.position],
     ];
-    final span = timeSpanOf(segments);
+    final span = timeSpanOf(raw);
     final stays = ref.watch(rangeStaysProvider).value ?? const [];
 
     // 再生で描き終えている時刻までの線と滞在
@@ -330,6 +335,7 @@ class _TrackMapState extends ConsumerState<_TrackMap>
     final shown = now == null || _finished
         ? segments
         : linesUntil(segments, now);
+    final shownRaw = now == null || _finished ? raw : linesUntil(raw, now);
     final lines = [
       for (final s in shown) [for (final p in s) p.position],
     ];
@@ -372,6 +378,18 @@ class _TrackMapState extends ConsumerState<_TrackMap>
                         'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                     // OSM のタイル利用規約で識別可能な UA が必須
                     userAgentPackageName: 'dev.sanpoplus.app',
+                  ),
+                  // 記録したすべての点の線。精度の悪い点も含めて時刻の順につなぎ、
+                  // ノイズを除いた線の下に細く薄く描く
+                  PolylineLayer(
+                    polylines: [
+                      for (final l in timeGradientLines(shownRaw, span: span))
+                        Polyline(
+                          points: l.points,
+                          strokeWidth: 3,
+                          color: l.color.withValues(alpha: 0.45),
+                        ),
+                    ],
                   ),
                   // 乗り物の区間。歩いた線の下に、色分けしない破線で描く
                   if (shownVehicles.isNotEmpty)

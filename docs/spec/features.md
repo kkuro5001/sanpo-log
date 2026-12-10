@@ -1,6 +1,6 @@
 # 機能一覧と優先度
 
-最終更新: 2026-12-03
+最終更新: 2026-12-10
 
 優先度は MoSCoW で表す。
 
@@ -34,7 +34,7 @@
 | 2-1 | バックグラウンドでの軌跡記録 | Must | 🟨 | 軌跡の本筋([ADR 0014](../adr/0014-record-walks-with-in-app-gps.md))。常に記録する。アプリを開いたときに記録していなければ自動で始め、ボタンでは止めない([ADR 0026](../adr/0026-record-always-with-quiet-notification.md))。3 分動かなければ測位を控えめにし、日が変わったら軌跡を分ける。測位した点はそのまま端末内 DB に保存する([ADR 0015](../adr/0015-save-raw-gps-points-on-manual-start.md)、`frontend/lib/features/tracks/`)。Android は記録をフォアグラウンドサービスの裏の処理で動かすので、アプリを閉じても終えるまで続く。通知は重要度を最小にして目立たなくし、止めるボタンは出さない([ADR 0018](../adr/0018-keep-recording-after-app-closed-on-android.md)・0026)。iOS はアプリを閉じると止まる。Android 実機で、アプリを閉じたあとも軌跡が保存されることを確かめた(2026-11-10)。位置情報が「常に許可」なら、端末の再起動・アプリの更新のあとも裏から記録を再開する(地図画面の「再起動後も記録する」から申請する。`background_location.dart`)。再開を実機で確かめるのと、一日中記録したときの電池の計測は未着手 |
 | 2-2 | GPS ノイズの除去 | Must | ✅ | 精度・速さによる除外、途切れでの分割、Douglas-Peucker。読むときに行う([ADR 0019](../adr/0019-clean-gps-noise-when-reading.md)、`frontend/lib/features/tracks/track_cleaner.dart`)。電車・新幹線などに乗った区間は消さずに「乗り物の区間」として分け、地図に破線で描く([ADR 0024](../adr/0024-split-vehicle-sections-from-walks.md))。閾値は暫定で、精度が落ちる条件や乗り物に乗った記録で見直す |
 | 2-3 | 滞在の自動検出 | Should | ✅ | 半径 40m に 5 分以上。点が出なかった時間も含める([ADR 0021](../adr/0021-detect-stays-from-gaps-and-radius.md)、`frontend/lib/features/tracks/stay_detector.dart`)。振り返りの地図に番号で出す。閾値は暫定 |
-| 2-4 | 一日の軌跡を時間グラデーションで表示 | Should | ✅ | 日付と時間の範囲を選んで、その範囲の軌跡を地図に線で描く([ADR 0017](../adr/0017-select-history-by-day-and-time-range.md)、`frontend/lib/features/history/`)。線はノイズを除いた点で描き(2-2)、測位した時刻で色を変える([ADR 0020](../adr/0020-color-history-lines-by-time.md)、`time_gradient.dart`)。線は測位した時刻の順に伸びていくように再生する(歩いた時間に比例、倍速あり。[ADR 0023](../adr/0023-replay-history-lines-in-time-order.md)、`replay.dart`) |
+| 2-4 | 一日の軌跡を時間グラデーションで表示 | Should | ✅ | 日付と時間の範囲を選んで、その範囲の軌跡を地図に線で描く([ADR 0017](../adr/0017-select-history-by-day-and-time-range.md)、`frontend/lib/features/history/`)。線はノイズを除いた点で描き(2-2)、測位した時刻で色を変える([ADR 0020](../adr/0020-color-history-lines-by-time.md)、`time_gradient.dart`)。線は測位した時刻の順に伸びていくように再生する(歩いた時間に比例、倍速あり。[ADR 0023](../adr/0023-replay-history-lines-in-time-order.md)、`replay.dart`)。再生は精度の悪い点も含めたすべての点を時刻の順につなぎ、薄い線で描く([ADR 0036](../adr/0036-replay-with-all-recorded-points.md)) |
 | 2-5 | 立ち寄った場所を番号と時刻つきで表示 | Should | ⬜ | 地図に番号を出すところまでは 2-3 で作った。時刻の一覧と、近くのスポットとの対応はまだ |
 | 2-6 | 歩いたエリアの「制覇率」 | Could | ⬜ | |
 | 2-7 | Google マップのタイムラインの取り込み | Could | 🟨 | Android で書き出した JSON を読み込む。元のファイルは残さず、変換して保存する([ADR 0012](../adr/0012-store-tracks-on-device-and-sync-to-supabase.md))。形式の調査は済み([experiments/google-timeline-format.md](../experiments/google-timeline-format.md))。点が粗く道筋は描けないため、寄った場所と移動の出発・到着に絞り、後回しにする([ADR 0014](../adr/0014-record-walks-with-in-app-gps.md))。取り込み処理は未実装 |

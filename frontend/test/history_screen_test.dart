@@ -145,9 +145,11 @@ void main() {
     final layers = tester
         .widgetList<PolylineLayer>(find.byType(PolylineLayer))
         .toList();
-    // 下に白い縁取りの線を 1 本、その上に時刻で色を変えた線を重ねる
-    expect(layers, hasLength(2));
-    expect(layers.first.polylines.single.points, hasLength(3));
+    // 一番下にすべての点の薄い線、その上に白い縁取りの線を 1 本、時刻で色を変えた線を重ねる
+    expect(layers, hasLength(3));
+    expect(layers.first.polylines, hasLength(2));
+    expect(layers.first.polylines.first.color.a, lessThan(1));
+    expect(layers[1].polylines.single.points, hasLength(3));
     final colored = layers.last.polylines;
     expect(colored, hasLength(2));
     // 18:30〜18:40 を 24 段階に分ける。区間の中間は 2.5 分(6 段階目)と 7.5 分(18 段階目)
@@ -163,7 +165,7 @@ void main() {
     expect(find.text('この時間の記録はありません'), findsNothing);
   });
 
-  testWidgets('精度の悪い点は線から外すが、点の数には含める', (tester) async {
+  testWidgets('精度の悪い点は色の線から外すが、すべての点の薄い線と点の数には含める', (tester) async {
     _phoneSize(tester);
     await tester.pumpWidget(
       _app(
@@ -182,11 +184,15 @@ void main() {
     await tester.pump();
     await _finishReplay(tester);
 
-    final outline = tester
+    final layers = tester
         .widgetList<PolylineLayer>(find.byType(PolylineLayer))
-        .first
-        .polylines;
+        .toList();
+    final outline = layers[1].polylines;
     expect(outline.single.points, hasLength(3));
+    // すべての点の薄い線は、精度の悪い点も通って時刻の順につなぐ
+    final raw = {for (final l in layers.first.polylines) ...l.points};
+    expect(raw, contains(const LatLng(34.7830, 135.4694)));
+    expect(raw, hasLength(4));
     expect(find.text('この範囲 20m ・ 10分 ・ 4 点 ・ 滞在 1 か所'), findsOneWidget);
   });
 
@@ -210,7 +216,7 @@ void main() {
 
     List<LatLng> outline() => tester
         .widgetList<PolylineLayer>(find.byType(PolylineLayer))
-        .first
+        .elementAt(1)
         .polylines
         .expand((l) => l.points)
         .toList();
@@ -289,16 +295,54 @@ void main() {
     final layers = tester
         .widgetList<PolylineLayer>(find.byType(PolylineLayer))
         .toList();
-    // 乗り物の破線、白い縁取り、色の線の 3 層
-    expect(layers, hasLength(3));
-    final vehicle = layers.first.polylines.single;
+    // すべての点の薄い線、乗り物の破線、白い縁取り、色の線の 4 層
+    expect(layers, hasLength(4));
+    final vehicle = layers[1].polylines.single;
     expect(vehicle.pattern, isNot(const StrokePattern.solid()));
     // 乗る前の最後の点から、降りる前の最後の点まで
     expect(vehicle.points.first, points[9].position);
     expect(vehicle.points.last, points[29].position);
     // 歩いた線は乗る前と降りた後の 2 本
-    expect(layers[1].polylines, hasLength(2));
+    expect(layers[2].polylines, hasLength(2));
     expect(find.textContaining('・ 乗り物 2.0km'), findsOneWidget);
+  });
+
+  testWidgets('精度の悪い点しかなくても、最初の点から時刻の順に線をつないで再生する', (tester) async {
+    _phoneSize(tester);
+    await tester.pumpWidget(
+      _app(
+        [_mondayRecording],
+        segments: [
+          [
+            _point(30, 34.7810, accuracy: 80),
+            _point(35, 34.7820, accuracy: 80),
+            _point(40, 34.7830, accuracy: 80),
+          ],
+        ],
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    await tester.pump();
+
+    List<PolylineLayer> layers() =>
+        tester.widgetList<PolylineLayer>(find.byType(PolylineLayer)).toList();
+
+    // 色の線は 1 本もないが、再生は始まり、始の印も出る
+    expect(find.byTooltip('一時停止'), findsOneWidget);
+    expect(find.text('始'), findsOneWidget);
+    expect(find.text('この時間の記録はありません'), findsNothing);
+    // 0.9 秒 × 360 倍 = 5 分 24 秒 → 18:35:24 までの線
+    await tester.pump(const Duration(milliseconds: 900));
+    final shown = {for (final l in layers().first.polylines) ...l.points};
+    expect(shown, contains(const LatLng(34.7820, 135.4694)));
+    expect(shown, isNot(contains(const LatLng(34.7830, 135.4694))));
+    expect(layers().last.polylines, isEmpty);
+
+    await _finishReplay(tester);
+    final all = {for (final l in layers().first.polylines) ...l.points};
+    expect(all, hasLength(3));
+    expect(find.text('終'), findsOneWidget);
   });
 
   testWidgets('範囲に点がなければ、その旨を出す', (tester) async {
