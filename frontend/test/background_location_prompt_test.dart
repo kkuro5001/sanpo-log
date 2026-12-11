@@ -1,4 +1,4 @@
-// 地図画面の「再起動後も記録する」の案内(位置情報の「常に許可」、ADR 0026)のテスト。
+// 地図画面の「画面を消すと記録が粗くなります」の警告(位置情報の「常に許可」、ADR 0026)のテスト。
 //
 // 記録中で「常に許可」でないときだけ案内を出し、押すと理由のダイアログを経て申請すること、
 // 申請しても許可されなかったら設定画面を開く SnackBar を出すことを確かめる。
@@ -66,7 +66,7 @@ void main() {
     await tester.pumpWidget(_app(recording: true, granted: false));
     await tester.pump();
 
-    expect(find.text('再起動後も記録する'), findsOneWidget);
+    expect(find.text('画面を消すと記録が粗くなります'), findsOneWidget);
     expect(find.text('記録中(0 点)'), findsOneWidget);
   });
 
@@ -75,7 +75,7 @@ void main() {
     await tester.pumpWidget(_app(recording: true, granted: true));
     await tester.pump();
 
-    expect(find.text('再起動後も記録する'), findsNothing);
+    expect(find.text('画面を消すと記録が粗くなります'), findsNothing);
   });
 
   testWidgets('記録していなければ案内を出さない', (tester) async {
@@ -83,7 +83,7 @@ void main() {
     await tester.pumpWidget(_app(recording: false, granted: false));
     await tester.pump();
 
-    expect(find.text('再起動後も記録する'), findsNothing);
+    expect(find.text('画面を消すと記録が粗くなります'), findsNothing);
     expect(find.text('記録を始める'), findsOneWidget);
   });
 
@@ -95,9 +95,9 @@ void main() {
     );
     await tester.pump();
 
-    await tester.tap(find.text('再起動後も記録する'));
+    await tester.tap(find.text('画面を消すと記録が粗くなります'));
     await tester.pumpAndSettle();
-    expect(find.text('位置情報を「常に許可」にしますか'), findsOneWidget);
+    expect(find.text('位置情報を「常に許可」にしてください'), findsOneWidget);
 
     await tester.tap(find.text('あとで'));
     await tester.pumpAndSettle();
@@ -118,7 +118,7 @@ void main() {
     );
     await tester.pump();
 
-    await tester.tap(find.text('再起動後も記録する'));
+    await tester.tap(find.text('画面を消すと記録が粗くなります'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('設定する'));
     await tester.pumpAndSettle();
@@ -143,7 +143,7 @@ void main() {
     );
     await tester.pump();
 
-    await tester.tap(find.text('再起動後も記録する'));
+    await tester.tap(find.text('画面を消すと記録が粗くなります'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('設定する'));
     await tester.pumpAndSettle();

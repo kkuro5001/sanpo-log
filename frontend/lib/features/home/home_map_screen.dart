@@ -258,9 +258,11 @@ class _RecordButton extends ConsumerWidget {
   }
 }
 
-/// 位置情報が「常に許可」でないときに、記録の表示の上に出す案内(features.md 2-1、ADR 0026)。
+/// 位置情報が「常に許可」でないときに、記録の表示の上に出す警告(features.md 2-1、ADR 0026・0037)。
 ///
-/// 「常に許可」にすると、端末の再起動・アプリの更新のあとも、アプリを開かずに記録が始まる。
+/// 「アプリの使用中のみ」では、画面を消している間は位置が 3 分に 1 回ほど、100m ほどの粗さでしか
+/// 届かず、歩いた道が線にならない(実機で確かめた。experiments/android-track-data.md)。
+/// 端末の再起動・アプリの更新のあとも、アプリを開くまで記録が止まる。
 /// 押すと理由を説明するダイアログを出し、「設定する」で申請する(Android 11 以降は設定画面が開く)。
 /// 記録中で、許可されていないときだけ出す。設定画面から戻ってきたら確かめ直す。
 class _BackgroundLocationPrompt extends ConsumerStatefulWidget {
@@ -293,10 +295,12 @@ class _BackgroundLocationPromptState
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('位置情報を「常に許可」にしますか'),
+        title: const Text('位置情報を「常に許可」にしてください'),
         content: const Text(
-          '端末を再起動したあとや、アプリを更新したあとも、アプリを開かずに記録を始められるようになります。\n\n'
-          '次の画面で「常に許可」を選んでください。許可しなくても、アプリを開いたあとは記録できます。',
+          '「アプリの使用中のみ」では、画面を消している間は位置が 3 分に 1 回ほど、'
+          '100m ほどの粗さでしか届かず、歩いた道が線になりません。'
+          '端末を再起動したあとや、アプリを更新したあとも、アプリを開くまで記録が止まります。\n\n'
+          '次の画面で「常に許可」を選んでください。',
         ),
         actions: [
           TextButton(
@@ -334,11 +338,20 @@ class _BackgroundLocationPromptState
     final granted = ref.watch(backgroundLocationGrantedProvider).value ?? true;
     if (!recording || granted) return const SizedBox.shrink();
 
+    final colors = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: ActionChip(
-        avatar: const Icon(Icons.restart_alt, size: 18),
-        label: const Text('再起動後も記録する'),
+        avatar: Icon(
+          Icons.warning_amber_rounded,
+          size: 18,
+          color: colors.onErrorContainer,
+        ),
+        label: Text(
+          '画面を消すと記録が粗くなります',
+          style: TextStyle(color: colors.onErrorContainer),
+        ),
+        backgroundColor: colors.errorContainer,
         onPressed: _ask,
       ),
     );
