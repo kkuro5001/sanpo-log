@@ -1,6 +1,6 @@
 # 機能一覧と優先度
 
-最終更新: 2026-12-03
+最終更新: 2026-12-11
 
 優先度は MoSCoW で表す。
 
@@ -26,6 +26,8 @@
 | 1-7 | スポットに近づいたら通知 | Should | ⬜ | ポケットに入れたまま使えること |
 | 1-8 | 「定番寄り〜穴場寄り」の調整 | Should | ⬜ | 知名度スコアが前提。[ADR 0007](../adr/0007-spot-category-definition.md) の課題を参照 |
 | 1-9 | 気分タグ(静か・景色・歴史)で絞り込み | Could | ⬜ | エリアによって選べるタグが変わる問題あり |
+| 1-10 | 向いている方向のスポットだけを表示するかの切り替え | Must | ⬜ | 未実装(2026-12-11 にメモ)。オンにすると、向いている方向にあるおすすめだけを地図に出す。オフなら今と同じく範囲内のすべてを出す。1-6(進行方向の優先)と方向の求め方を共通にする想定 |
+| 1-11 | おすすめのスポットを 1 つだけ提案するボタン | Must | ⬜ | 未実装(2026-12-11 にメモ)。範囲内のスポットを地図にまとめて出すのではなく、ボタンを押すと 1 か所を選んで提案する。選び方(距離・方向・カテゴリなど)は未定 |
 
 ## 2. 軌跡の記録と振り返り
 
@@ -73,6 +75,12 @@
 | 5-5 | 知名度スコアの算出 | Should | ⬜ | Wikipedia 閲覧数だけでは足りない(後述) |
 | 5-6 | データ更新の自動化 | Could | ⬜ | PBF をときどき取り込み直す予定([ADR 0030](../adr/0030-import-spots-from-kansai-pbf.md)、未実装) |
 | 5-7 | まだ取得していないマス目をサーバーがその場で取る | Must | 🟨 | API が Overpass から取得して DB に保存してから返す(`backend/internal/service/spot.go`・`backend/internal/overpass/overpass.go`、[ADR 0027](../adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))。取得先は `OVERPASS_URL` で指定し、なければ取りに行かない([ADR 0028](../adr/0028-do-not-query-overpass-unless-configured.md))。自宅の Overpass は立てず、PBF の取り込みに切り替える([ADR 0030](../adr/0030-import-spots-from-kansai-pbf.md))。このコードは当面残す。問い合わせと変換は、公開サーバーで 1 マスだけ確かめた |
+
+## 6. 地図の表示
+
+| # | 機能 | 優先度 | 状態 | 備考 |
+|---|---|---|---|---|
+| 6-1 | 地図の表示をすべて Google マップにする | Must | ⬜ | 未実装(2026-12-11 にメモ)。今は flutter_map + OpenStreetMap のタイル(`frontend/lib/features/home/home_map_screen.dart`・`frontend/lib/features/history/history_screen.dart`)。ホーム・振り返りの両方を替える。google_maps_flutter に置き換えるか、flutter_map のままタイルだけ Map Tiles API にするかは未定。どちらも API キーと課金の設定が要り、方式を決めたら ADR に書く。時刻で色を変える線(`time_gradient.dart`)の作り直し、Web 版への API キーの設定、スポットの出典としての OSM の表示が課題 |
 
 ---
 
