@@ -4,8 +4,14 @@
 /// [replaySpeeds] の倍率で速められる。線と線の間(散歩と散歩の間や、記録が途切れた間)は
 /// 何も描かれずに待つだけになるので、再生の時間には含めずに飛ばす([ReplayTimeline])。
 ///
-/// 使い方: history_screen.dart の地図で、ノイズを除いた線から [ReplayTimeline] を作り、
-/// 再生の経過時間を [ReplayTimeline.timeAt] で時刻に直し、[linesUntil] でその時刻までの線にする。
+/// 再生の時間軸は、ノイズを除く前の、記録したすべての点(精度の悪い点も含む)で作る。
+/// ノイズを除いた線が途切れていても、最初の点から時刻の順に途切れずに描いていくため。
+/// 常に記録するので(ADR 0026)一日の中には長く止まっていた間があり、
+/// [replayMaxPause] より長く点が来なかった間も飛ばす(その間の 2 点は一度に線でつながる)。
+///
+/// 使い方: history_screen.dart の地図で、記録したすべての点から [ReplayTimeline] を作り、
+/// 再生の経過時間を [ReplayTimeline.timeAt] で時刻に直し、[linesUntil] でその時刻までの線にする
+/// (すべての点の線と、ノイズを除いた線の両方に使う)。
 /// 色は全体の時刻の範囲で決めるため、`timeGradientLines` に全体の `span` を渡す。
 library;
 
@@ -19,15 +25,39 @@ const replayBaseRate = 360;
 /// 選べる再生の速さ(等速に対する倍率)。ボタンを押すたびに順に切り替わる。
 const replaySpeeds = [1, 2, 4, 8];
 
+/// これより長く点が来なかった間は、再生の時間に含めずに飛ばす。
+/// 歩いている間は 5 m ごと(数秒おき)に点が来る。止まっている間の控えめな測位でも
+/// 1 分おきなので(position_source.dart)、それより十分長くし、信号待ちほどの間は飛ばさずに待つ。
+const replayMaxPause = Duration(minutes: 5);
+
 /// 線(時刻順の点の列)を並べた、再生の時間軸。
 ///
 /// 再生の経過時間は、線ごとの最初の点から最後の点までの時間を、古い線から順につないだもの。
+/// [maxPause] を渡すと、線の中でそれより長く点の間が空いたところも飛ばす。
 class ReplayTimeline {
-  ReplayTimeline(List<List<TrackPoint>> lines)
-    : _spans = [
-        for (final l in lines)
-          if (l.isNotEmpty) (start: l.first.recordedAt, end: l.last.recordedAt),
-      ]..sort((a, b) => a.start.compareTo(b.start));
+  ReplayTimeline(List<List<TrackPoint>> lines, {Duration? maxPause})
+    : _spans = [for (final l in lines) ..._spansOf(l, maxPause)]
+        ..sort((a, b) => a.start.compareTo(b.start));
+
+  /// 線 [line] の、再生する時間の区切り。[maxPause] より長く空いた間で分ける。
+  static List<({DateTime start, DateTime end})> _spansOf(
+    List<TrackPoint> line,
+    Duration? maxPause,
+  ) {
+    if (line.isEmpty) return const [];
+    final spans = <({DateTime start, DateTime end})>[];
+    var start = line.first.recordedAt;
+    for (var i = 1; i < line.length; i++) {
+      final a = line[i - 1].recordedAt;
+      final b = line[i].recordedAt;
+      if (maxPause != null && b.difference(a) > maxPause) {
+        spans.add((start: start, end: a));
+        start = b;
+      }
+    }
+    spans.add((start: start, end: line.last.recordedAt));
+    return spans;
+  }
 
   final List<({DateTime start, DateTime end})> _spans;
 

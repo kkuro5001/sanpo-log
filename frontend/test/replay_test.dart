@@ -48,6 +48,29 @@ void main() {
       expect(timeline.timeAt(const Duration(minutes: 5)), _at(5));
     });
 
+    test('maxPause を渡すと、線の中で長く点が来なかった間も飛ばす', () {
+      // 9:00〜9:10 の間に 1 分ごとの点、9:10 から 9:40 まで止まって、9:40〜9:45
+      final timeline = ReplayTimeline([
+        [
+          for (var m = 0; m <= 10; m++) _p(m, 34.70 + m * 0.0001),
+          _p(40, 34.72),
+          _p(45, 34.73),
+        ],
+      ], maxPause: const Duration(minutes: 5));
+
+      expect(timeline.total, const Duration(minutes: 15));
+      expect(timeline.timeAt(const Duration(minutes: 10)), _at(10));
+      // 止まっていた 30 分は飛ばし、次は 9:40 から
+      expect(timeline.timeAt(const Duration(minutes: 12)), _at(42));
+      // maxPause を渡さなければ飛ばさない
+      expect(
+        ReplayTimeline([
+          [_p(0, 34.70), _p(10, 34.71), _p(40, 34.72), _p(45, 34.73)],
+        ]).total,
+        const Duration(minutes: 45),
+      );
+    });
+
     test('線がなければ長さ 0 で、時刻は null', () {
       final timeline = ReplayTimeline(const []);
 
