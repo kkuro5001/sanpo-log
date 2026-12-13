@@ -1,6 +1,6 @@
 # 機能一覧と優先度
 
-最終更新: 2026-12-11
+最終更新: 2026-12-13
 
 優先度は MoSCoW で表す。
 
@@ -80,7 +80,7 @@
 
 | # | 機能 | 優先度 | 状態 | 備考 |
 |---|---|---|---|---|
-| 6-1 | 地図の表示をすべて Google マップにする | Must | ⬜ | 未実装(2026-12-11 にメモ)。今は flutter_map + OpenStreetMap のタイル(`frontend/lib/features/home/home_map_screen.dart`・`frontend/lib/features/history/history_screen.dart`)。ホーム・振り返りの両方を替える。google_maps_flutter に置き換えるか、flutter_map のままタイルだけ Map Tiles API にするかは未定。どちらも API キーと課金の設定が要り、方式を決めたら ADR に書く。時刻で色を変える線(`time_gradient.dart`)の作り直し、Web 版への API キーの設定、スポットの出典としての OSM の表示が課題 |
+| 6-1 | 地図の表示をすべて Google マップにする | Must | 🟨 | Android・iOS はホーム・振り返りとも google_maps_flutter で Google マップを描く。Web は flutter_map + OpenStreetMap のタイルのまま([ADR 0038](../adr/0038-show-maps-with-google-maps-on-mobile.md)、`frontend/lib/core/map/`)。画面は共通の部品 `SanpoMap` に線・円・印を渡し、どちらの地図で描くかは部品の中で決める。API キーは `frontend/android/local.properties` の `MAPS_API_KEY`(Git に入らない)。実機での見た目の確認、Web 版の Google マップ化(別のキーと料金の判断が要る)は未着手 |
 
 ---
 

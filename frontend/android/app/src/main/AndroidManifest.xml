@@ -22,6 +22,11 @@
         android:label="sanpo+"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- Google マップ(Maps SDK for Android)の API キー。app/build.gradle.kts が
+             android/local.properties の MAPS_API_KEY から入れる(ADR 0038) -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

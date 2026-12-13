@@ -5,6 +5,7 @@
 //
 //   flutter test test/app_shell_test.dart
 
+import 'package:app/core/map/sanpo_map.dart';
 import 'package:app/features/history/history_providers.dart';
 import 'package:app/features/location/location_providers.dart';
 import 'package:app/features/shell/app_shell.dart';
@@ -24,6 +25,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          // 地図は OSM で描く(Google マップはテストの中では描けない)
+          mapRendererProvider.overrideWithValue(MapRenderer.osm),
           // 記録は自動で始めない(端末の GPS と DB を使わない)
           autoStartRecordingProvider.overrideWithValue(false),
           currentLocationProvider.overrideWith(

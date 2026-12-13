@@ -6,7 +6,7 @@ sanpo+(散歩中に寄り道先を提案し、歩いた軌跡を残すアプリ)
 
 | ディレクトリ | 内容 | 状態 |
 |---|---|---|
-| `frontend/` | Flutter アプリ(Riverpod / flutter_map / geolocator / drift)。`Dockerfile` で Web 版をビルドして nginx で配る | 地図表示・周辺スポット表示、端末内 DB での周辺検索、散歩の軌跡の保存まで実装済み |
+| `frontend/` | Flutter アプリ(Riverpod / google_maps_flutter・flutter_map / geolocator / drift)。地図は Android・iOS が Google マップ、Web が OpenStreetMap([ADR 0038](docs/adr/0038-show-maps-with-google-maps-on-mobile.md))。Google マップの API キーは Git に入らない `frontend/android/local.properties` の `MAPS_API_KEY` に書く。`Dockerfile` で Web 版をビルドして nginx で配る | 地図表示・周辺スポット表示、端末内 DB での周辺検索、散歩の軌跡の保存まで実装済み |
 | `backend/` | Go API サーバー + PostgreSQL / PostGIS(Docker) | `GET /cells/{geohash}/spots` を実装済み。アプリから呼んでいる。まだ取得していないマス目は Overpass(`OVERPASS_URL`)からその場で取って保存する([ADR 0027](docs/adr/0027-fetch-spot-cells-on-demand-from-self-hosted-overpass.md))。`OVERPASS_URL` がなければ取りに行かない([ADR 0028](docs/adr/0028-do-not-query-overpass-unless-configured.md)) |
 | `data/` | スポット収集・DB 投入・タイムライン調査のスクリプト(Python、標準ライブラリのみ。`pbf_probe.py` だけ pyosmium が要る)。アプリやサーバーの実行時には使わない | 調査用。`import_spots.py` は Docker の seed からも使う |
 | `compose.yaml` | DB・API・Web 版をまとめて起動する Docker Compose([ADR 0016](docs/adr/0016-run-dev-stack-with-docker-compose.md))。設定は直下の `.env`(`.env.example` を写す) | |

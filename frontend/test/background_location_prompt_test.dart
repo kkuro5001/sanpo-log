@@ -6,6 +6,7 @@
 //
 //   flutter test test/background_location_prompt_test.dart
 
+import 'package:app/core/map/sanpo_map.dart';
 import 'package:app/features/home/home_map_screen.dart';
 import 'package:app/features/location/location_providers.dart';
 import 'package:app/features/spots/spot_providers.dart';
@@ -37,6 +38,8 @@ Widget _app({
   bool grantOnRequest = false,
 }) => ProviderScope(
   overrides: [
+    // 地図は OSM で描く(Google マップはテストの中では描けない)
+    mapRendererProvider.overrideWithValue(MapRenderer.osm),
     currentLocationProvider.overrideWith(
       (ref) async => const LocationAvailable(LatLng(34.7817, 135.4694)),
     ),

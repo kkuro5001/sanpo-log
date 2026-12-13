@@ -108,7 +108,7 @@ flowchart LR
 
 | 領域 | 技術 |
 |---|---|
-| アプリ | Flutter / Riverpod / drift / geolocator / flutter_map |
+| アプリ | Flutter / Riverpod / drift / geolocator / google_maps_flutter(Android・iOS)/ flutter_map(Web) |
 | 通信 | cronet_http(Android)/ cupertino_http(iOS)による HTTP/3(Cloudflare エッジで終端) |
 | API | Go / net/http / pgx / sqlc |
 | API 仕様 | OpenAPI(oapi-codegen で Go、OpenAPI Generator で Dart を生成) |

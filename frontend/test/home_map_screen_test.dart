@@ -8,6 +8,7 @@
 
 import 'dart:async';
 
+import 'package:app/core/map/sanpo_map.dart';
 import 'package:app/features/home/home_map_screen.dart';
 import 'package:app/features/location/location_providers.dart';
 import 'package:app/features/spots/spot.dart';
@@ -20,6 +21,8 @@ import 'package:latlong2/latlong.dart';
 
 Widget _app(Future<List<NearbySpot>> Function() search) => ProviderScope(
   overrides: [
+    // 地図は OSM で描く(Google マップはテストの中では描けない)
+    mapRendererProvider.overrideWithValue(MapRenderer.osm),
     // 記録は自動で始めない(端末の GPS と DB を使わない)
     autoStartRecordingProvider.overrideWithValue(false),
     currentLocationProvider.overrideWith(

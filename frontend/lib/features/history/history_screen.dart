@@ -18,10 +18,10 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../core/map/sanpo_map.dart';
 import '../location/location_providers.dart';
 import '../tracks/track.dart';
 import '../tracks/track_cleaner.dart';
@@ -199,51 +199,17 @@ class _TrackMap extends ConsumerStatefulWidget {
   ConsumerState<_TrackMap> createState() => _TrackMapState();
 
   /// 滞在した場所の印。線の色と紛れないよう、白地に黒い縁と番号にする。
-  static Marker _stay(LatLng point, int number) => Marker(
+  static MapBadge _stay(LatLng point, int number) => MapBadge(
     point: point,
-    width: 26,
-    height: 26,
-    child: Container(
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.black87, width: 2),
-        boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3)],
-      ),
-      child: Text(
-        '$number',
-        style: const TextStyle(
-          color: Colors.black87,
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    ),
+    size: 26,
+    color: Colors.white,
+    borderColor: Colors.black87,
+    label: '$number',
+    foreground: Colors.black87,
   );
 
-  static Marker _endpoint(LatLng point, String label, Color color) => Marker(
-    point: point,
-    width: 28,
-    height: 28,
-    child: Container(
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: color,
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.white, width: 2),
-        boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3)],
-      ),
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    ),
-  );
+  static MapBadge _endpoint(LatLng point, String label, Color color) =>
+      MapBadge(point: point, size: 28, color: color, label: label);
 }
 
 class _TrackMapState extends ConsumerState<_TrackMap>
@@ -355,95 +321,60 @@ class _TrackMapState extends ConsumerState<_TrackMap>
         Expanded(
           child: Stack(
             children: [
-              FlutterMap(
-                // 選び直したら地図を作り直し、initialCameraFit で軌跡に合わせる。
-                // 再生中に線が伸びても作り直さないよう、全体の点の数で決める
-                key: ValueKey((day, range, fit.length)),
-                options: MapOptions(
-                  initialCenter: fallbackMapCenter,
-                  initialZoom: 14,
-                  initialCameraFit: fit.isEmpty
-                      ? null
-                      : CameraFit.coordinates(
-                          coordinates: fit,
-                          padding: const EdgeInsets.all(40),
-                          maxZoom: 17,
-                        ),
-                  minZoom: 5,
-                  maxZoom: 18,
-                ),
-                children: [
-                  TileLayer(
-                    urlTemplate:
-                        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                    // OSM のタイル利用規約で識別可能な UA が必須
-                    userAgentPackageName: 'dev.sanpoplus.app',
-                  ),
+              SanpoMap(
+                // 選び直したら、軌跡が収まるように地図を合わせ直す。
+                // 再生中に線が伸びても合わせ直さないよう、全体の点の数で決める
+                fitKey: (day, range, fit.length),
+                fit: fit.isEmpty ? null : MapFit(points: fit),
+                initialCenter: fallbackMapCenter,
+                initialZoom: 14,
+                minZoom: 5,
+                maxZoom: 18,
+                // 左下の凡例の上に Google マップのロゴを出す
+                padding: const EdgeInsets.only(bottom: 36),
+                lineLayers: [
                   // 記録したすべての点の線。精度の悪い点も含めて時刻の順につなぎ、
                   // ノイズを除いた線の下に細く薄く描く
-                  PolylineLayer(
-                    polylines: [
-                      for (final l in timeGradientLines(shownRaw, span: span))
-                        Polyline(
-                          points: l.points,
-                          strokeWidth: 3,
-                          color: l.color.withValues(alpha: 0.45),
-                        ),
-                    ],
-                  ),
+                  [
+                    for (final l in timeGradientLines(shownRaw, span: span))
+                      MapLine(
+                        points: l.points,
+                        width: 3,
+                        color: l.color.withValues(alpha: 0.45),
+                      ),
+                  ],
                   // 乗り物の区間。歩いた線の下に、色分けしない破線で描く
                   if (shownVehicles.isNotEmpty)
-                    PolylineLayer(
-                      polylines: [
-                        for (final l in shownVehicles)
-                          if (l.length >= 2)
-                            Polyline(
-                              points: l,
-                              strokeWidth: 4,
-                              color: Colors.blueGrey,
-                              pattern: StrokePattern.dashed(segments: [10, 8]),
-                            ),
-                      ],
-                    ),
-                  // 白い縁取り。色ごとの線に縁を付けると、つなぎ目で次の線の縁が前の線に
-                  // 重なるので、散歩ごとの線を 1 本ずつ下に敷く
-                  PolylineLayer(
-                    polylines: [
-                      for (final l in lines)
+                    [
+                      for (final l in shownVehicles)
                         if (l.length >= 2)
-                          Polyline(
+                          MapLine(
                             points: l,
-                            strokeWidth: 9,
-                            color: Colors.white,
+                            width: 4,
+                            color: Colors.blueGrey,
+                            dashed: true,
                           ),
                     ],
-                  ),
+                  // 白い縁取り。色ごとの線に縁を付けると、つなぎ目で次の線の縁が前の線に
+                  // 重なるので、散歩ごとの線を 1 本ずつ下に敷く
+                  [
+                    for (final l in lines)
+                      if (l.length >= 2)
+                        MapLine(points: l, width: 9, color: Colors.white),
+                  ],
                   // 色は再生の途中でも全体の時刻の範囲で決める
-                  PolylineLayer(
-                    polylines: [
-                      for (final l in timeGradientLines(shown, span: span))
-                        Polyline(
-                          points: l.points,
-                          strokeWidth: 5,
-                          color: l.color,
-                        ),
-                    ],
-                  ),
-                  MarkerLayer(
-                    markers: [
-                      for (final s in shownStays)
-                        _TrackMap._stay(s.stay.center, s.number),
-                      if (all.isNotEmpty)
-                        _TrackMap._endpoint(all.first, '始', Colors.green),
-                      if (all.length >= 2 && _finished)
-                        _TrackMap._endpoint(all.last, '終', Colors.red),
-                    ],
-                  ),
-                  const RichAttributionWidget(
-                    attributions: [
-                      TextSourceAttribution('OpenStreetMap contributors'),
-                    ],
-                  ),
+                  [
+                    for (final l in timeGradientLines(shown, span: span))
+                      MapLine(points: l.points, width: 5, color: l.color),
+                  ],
+                ],
+                badges: [
+                  for (final s in shownStays)
+                    _TrackMap._stay(s.stay.center, s.number),
+                  if (all.isNotEmpty)
+                    _TrackMap._endpoint(all.first, '始', Colors.green),
+                  if (all.length >= 2 && _finished)
+                    _TrackMap._endpoint(all.last, '終', Colors.red),
                 ],
               ),
               if (span != null && all.length >= 2)

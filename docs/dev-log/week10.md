@@ -123,3 +123,20 @@
 
 ### 次にやること
 - 端末の再起動のあとに、裏から記録が再開するかを確かめる
+
+## 2026-12-13(Android の地図を Google マップにする)
+
+### やったこと
+- Google Maps Platform の料金を確かめた。Maps SDK for Android はマップ ID を使わなければ無料で上限なし、Web の Maps JavaScript API は月 1 万回まで無料。API キーを作り、Maps SDK for Android と Android アプリ(パッケージ名・デバッグ版の署名の SHA-1)で制限した
+- 地図を共通の部品 `SanpoMap`(`frontend/lib/core/map/`)にまとめ、Android・iOS は google_maps_flutter、Web は今までの flutter_map で描くようにした。ホーム画面・振り返り画面とも、この部品に線・円・印を渡す形に変えた([ADR 0038](../adr/0038-show-maps-with-google-maps-on-mobile.md))
+- API キーは Git に入らない `frontend/android/local.properties` の `MAPS_API_KEY` から、ビルドのときに `AndroidManifest.xml` に入れる。デバッグ版の APK の manifest にキーが入ることを確かめた
+- `flutter analyze` は指摘なし、`flutter test` は 118 件すべて通過(地図の部品のテスト 4 件を追加。画面のテストは地図を OSM に差し替えて、今までどおり flutter_map のレイヤーを確かめる)
+
+### わかったこと・ハマったこと
+- Google マップの線の太さは端末のピクセルで決まる。flutter_map と同じ太さにするには、画面の倍率をかける
+- Google マップの印は画像で渡すしかない。丸と文字・アイコンを Canvas で描いて PNG にした
+- `local.properties` の最後に改行がないと、行を書き足したときに前の行とつながってしまう
+
+### 次にやること
+- Pixel 9a に入れて、見た目・線の太さ・印の大きさ・カメラの合わせ方を確かめる
+- Google のお店のアイコンとスポットの印が重なって見づらければ、地図のスタイルで調整する
