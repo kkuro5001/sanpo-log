@@ -10,6 +10,8 @@
 /// 画面側は [ForegroundTaskRecordingService] 越しに開始・終了し、保存した点の数などを受け取る。
 /// 記録中の軌跡の ID はサービスのデータ(SharedPreferences)に保存し、アプリを開き直したときや、
 /// OS がサービスを作り直したときに続きから記録できるようにする。
+/// 位置情報がオフになるなどして測位が止まっても、サービスは止めずに測位をやり直す(ADR 0039)。
+/// 最後に止まった時刻と理由は、サービスのデータ([lastInterruptionKey])に残す。
 ///
 /// 前提:
 /// - AndroidManifest.xml に flutter_foreground_task の ForegroundService を
@@ -32,6 +34,10 @@ import 'track_repository.dart';
 
 /// サービスのデータに保存する、記録中の軌跡の ID のキー。
 const _trackIdKey = 'recordingTrackId';
+
+/// サービスのデータに保存する、最後に測位が止まった時刻(ISO 8601)と理由のキー。
+/// 「2026-12-11T21:48:00.000 測位でエラーが出ました(...)」の形。後から原因を調べるため。
+const lastInterruptionKey = 'lastRecordingInterruption';
 
 const _serviceId = 1001;
 
@@ -187,6 +193,14 @@ class RecordingTaskHandler extends TaskHandler {
           'trackId': _trackId,
           'count': count,
         });
+      },
+      onInterrupted: (reason) {
+        unawaited(
+          FlutterForegroundTask.saveData(
+            key: lastInterruptionKey,
+            value: '${DateTime.now().toIso8601String()} $reason',
+          ),
+        );
       },
       onFailed: (reason) {
         FlutterForegroundTask.sendDataToMain({
