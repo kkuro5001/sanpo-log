@@ -8,6 +8,7 @@
 //
 //   flutter test test/history_screen_test.dart
 
+import 'package:app/core/map/sanpo_map.dart';
 import 'package:app/features/history/history_providers.dart';
 import 'package:app/features/history/history_screen.dart';
 import 'package:app/features/history/time_gradient.dart';
@@ -57,6 +58,8 @@ Widget _app(
   List<List<TrackPoint>> segments = const [],
 }) => ProviderScope(
   overrides: [
+    // 地図は OSM で描く(Google マップはテストの中では描けない)
+    mapRendererProvider.overrideWithValue(MapRenderer.osm),
     trackSummariesProvider.overrideWith((ref) async => summaries),
     rangePointsProvider.overrideWith((ref) async => segments),
   ],

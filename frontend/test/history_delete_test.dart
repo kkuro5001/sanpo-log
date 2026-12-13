@@ -6,6 +6,7 @@ library;
 
 import 'dart:io';
 
+import 'package:app/core/map/sanpo_map.dart';
 import 'package:app/core/database/app_database.dart';
 import 'package:app/features/history/history_screen.dart';
 import 'package:app/features/tracks/track.dart';
@@ -51,6 +52,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          // 地図は OSM で描く(Google マップはテストの中では描けない)
+          mapRendererProvider.overrideWithValue(MapRenderer.osm),
           appDatabaseProvider.overrideWithValue(db),
           recordingServiceProvider.overrideWithValue(FakeRecordingService()),
           clockProvider.overrideWithValue(() => DateTime(2026, 11, 9, 20)),

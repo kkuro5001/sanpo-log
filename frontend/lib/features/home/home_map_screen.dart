@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../core/map/sanpo_map.dart';
 import '../location/location_providers.dart';
 import '../spots/spot.dart';
 import '../spots/spot_providers.dart';
@@ -19,7 +19,7 @@ class HomeMapScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
-  final _mapController = MapController();
+  final _mapController = SanpoMapController();
 
   /// 地図は [fallbackMapCenter] で即座に描き、現在地が確定したら移動する。
   /// 測位を待ってから描画すると、室内では十数秒間なにも出ない画面になるため。
@@ -37,7 +37,6 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
   @override
   void dispose() {
     _lifecycle.dispose();
-    _mapController.dispose();
     super.dispose();
   }
 
@@ -54,13 +53,8 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
   }
 
   /// 地図を [position] に動かす。
-  /// move() をビルド中に呼ぶとタイルレイヤーの更新が走らず地図が白いままになるため、
-  /// フレーム描画後に実行する。
-  void _moveTo(LatLng position) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _mapController.move(position, _initialZoom);
-    });
-  }
+  void _moveTo(LatLng position) =>
+      _mapController.moveTo(position, _initialZoom);
 
   /// 「現在地へ」ボタン。現在地がわかっていればそこへ動かし、わからなければ
   /// 権限の確認からやり直す(拒否されていれば、もう一度許可ダイアログが出る)。
@@ -90,56 +84,40 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          FlutterMap(
-            mapController: _mapController,
-            options: MapOptions(
+          // 下の提案のシートに隠れる分を空け、Google マップのロゴが隠れないようにする
+          LayoutBuilder(
+            builder: (context, constraints) => SanpoMap(
+              controller: _mapController,
               // 初回描画用。現在地の確定後は上の ref.listen が動かす。
               initialCenter: center,
               initialZoom: _initialZoom,
               minZoom: 10,
               maxZoom: 18,
-            ),
-            children: [
-              TileLayer(
-                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                // OSM のタイル利用規約で識別可能な UA が必須
-                userAgentPackageName: 'dev.sanpoplus.app',
+              padding: EdgeInsets.only(
+                bottom: constraints.maxHeight * _SuggestionSheet.initialSize,
               ),
               // 提案範囲の可視化
-              CircleLayer(
-                circles: [
-                  CircleMarker(
-                    point: center,
-                    radius: radius,
-                    useRadiusInMeter: true,
-                    color: Colors.blue.withValues(alpha: 0.06),
-                    borderColor: Colors.blue.withValues(alpha: 0.4),
-                    borderStrokeWidth: 1,
+              circles: [
+                MapCircle(
+                  center: center,
+                  radiusMeters: radius,
+                  color: Colors.blue.withValues(alpha: 0.06),
+                  borderColor: Colors.blue.withValues(alpha: 0.4),
+                ),
+              ],
+              badges: [
+                for (final n in nearby)
+                  MapBadge(
+                    point: n.spot.position,
+                    size: 40,
+                    color: n.spot.category.color,
+                    icon: n.spot.category.icon,
+                    onTap: () => _showSpotDetail(n),
                   ),
-                ],
-              ),
-              MarkerLayer(
-                markers: [
-                  for (final n in nearby)
-                    Marker(
-                      point: n.spot.position,
-                      width: 40,
-                      height: 40,
-                      child: _SpotPin(
-                        spot: n.spot,
-                        onTap: () => _showSpotDetail(n),
-                      ),
-                    ),
-                  if (livePosition != null)
-                    _currentLocationMarker(livePosition),
-                ],
-              ),
-              RichAttributionWidget(
-                attributions: [
-                  TextSourceAttribution('OpenStreetMap contributors'),
-                ],
-              ),
-            ],
+              ],
+              // 現在地がわからないときは出さない(使えない理由は上部の案内に出す)
+              myLocation: livePosition,
+            ),
           ),
           SafeArea(
             child: Column(
@@ -169,24 +147,6 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
           const _BackgroundLocationPrompt(),
           const _RecordButton(),
         ],
-      ),
-    );
-  }
-
-  /// 現在地のマーカー。歩くと livePositionProvider に合わせて動く。
-  /// 現在地がわからないときは出さない(使えない理由は上部の案内に出す)。
-  Marker _currentLocationMarker(LatLng position) {
-    return Marker(
-      point: position,
-      width: 24,
-      height: 24,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: Colors.blue,
-          border: Border.all(color: Colors.white, width: 3),
-          boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4)],
-        ),
       ),
     );
   }
@@ -449,36 +409,15 @@ class _CategoryChip extends StatelessWidget {
   }
 }
 
-/// 地図上のピン。カテゴリごとに色とアイコンを変える。
-class _SpotPin extends StatelessWidget {
-  const _SpotPin({required this.spot, required this.onTap});
-
-  final Spot spot;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          color: spot.category.color,
-          shape: BoxShape.circle,
-          border: Border.all(color: Colors.white, width: 2),
-          boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3)],
-        ),
-        child: Icon(spot.category.icon, color: Colors.white, size: 18),
-      ),
-    );
-  }
-}
-
 /// 画面下部の提案一覧。地図を見ながら引き出せるようにシートにしている。
 class _SuggestionSheet extends ConsumerWidget {
   const _SuggestionSheet({required this.nearby, required this.onTapSpot});
 
   final List<NearbySpot> nearby;
   final void Function(NearbySpot) onTapSpot;
+
+  /// 最初に開いている高さ(画面に対する割合)。
+  static const initialSize = 0.25;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -490,7 +429,7 @@ class _SuggestionSheet extends ConsumerWidget {
     );
 
     return DraggableScrollableSheet(
-      initialChildSize: 0.25,
+      initialChildSize: initialSize,
       minChildSize: 0.12,
       maxChildSize: 0.8,
       builder: (context, scrollController) {
