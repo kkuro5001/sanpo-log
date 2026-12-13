@@ -117,20 +117,18 @@ void main() {
     );
   });
 
-  test('測位が止まったら、それまでの点を残して記録を終える', () async {
+  test('測位が止まっても記録を終えない(位置情報を一瞬オフにしたときなど。ADR 0039)', () async {
     await recorder().start();
     source.emit(_point(0, 34.1));
     await settle();
 
-    source.emitError(Exception('GPS が使えません'));
+    source.emitError(Exception('位置情報がオフです'));
     await settle();
 
-    expect(state(), isA<TrackRecordingIdle>());
-    expect((state() as TrackRecordingIdle).error, contains('測位が止まった'));
-
+    expect(state(), isA<TrackRecordingActive>());
     final repository = container.read(trackRepositoryProvider);
     final track = (await repository.fetchTracks()).single;
-    expect(track.isFinished, isTrue);
+    expect(track.isFinished, isFalse);
     expect(await repository.fetchPoints(track.id), hasLength(1));
   });
 

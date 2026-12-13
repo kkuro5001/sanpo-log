@@ -1,7 +1,8 @@
 // 記録中の点の保存(RecordingSession)のテスト。
 //
 // 届いた点を順番どおりに保存して数を知らせること、続きから記録するときの数え方、
-// 測位が止まったとき・保存できなかったときに失敗を 1 回だけ知らせて測位をやめること、
+// 測位が止まったら記録を終えずに間を空けてやり直すこと(ADR 0039)、
+// 保存できなかったときに失敗を知らせて測位をやめること、
 // 止まっている間は測位を控えめにして動き出したら戻すこと、日が変わったら軌跡を分けること(ADR 0026)を確かめる。
 // 偽の測位(FakePositionSource)とインメモリの DB を使う。
 //
@@ -51,6 +52,8 @@ void main() {
     DateTime? startedAt,
     Duration idleAfter = RecordingSession.defaultIdleAfter,
     List<(String, String, DateTime)>? changes,
+    List<String>? interruptions,
+    List<Duration> retryDelays = const [Duration(milliseconds: 10)],
   }) => RecordingSession(
     repository: repository,
     source: source,
@@ -61,6 +64,8 @@ void main() {
     onPointSaved: (c) => counts?.add(c),
     onFailed: (r) => failures?.add(r),
     onTrackChanged: (previous, next, at) => changes?.add((previous, next, at)),
+    onInterrupted: (r) => interruptions?.add(r),
+    retryDelays: retryDelays,
   );
 
   test('届いた点を順番どおりに保存し、ここまでの数を知らせる', () async {
@@ -90,20 +95,68 @@ void main() {
     expect(counts, [8]);
   });
 
-  test('測位が止まったら、失敗を 1 回だけ知らせて測位をやめる', () async {
+  test('測位でエラーが出ても記録を終えず、間を空けて測位をやり直す', () async {
     final failures = <String>[];
-    final s = session(failures: failures)..start();
+    final interruptions = <String>[];
+    final s = session(failures: failures, interruptions: interruptions)
+      ..start();
 
     source.emit(_point(0, 34.1));
     await pumpEventQueue();
-    source.emitError(Exception('GPS が使えません'));
+    // 位置情報をオフにしたときなど
+    source.emitError(Exception('位置情報がオフです'));
     await pumpEventQueue();
 
-    expect(failures, hasLength(1));
-    expect(failures.single, contains('測位が止まった'));
+    expect(failures, isEmpty);
+    expect(interruptions.single, contains('位置情報がオフです'));
+    // やり直すまでは測位していない
     expect(source.isListening, isFalse);
+
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+    expect(source.isListening, isTrue);
+    expect(source.requestedPowers.last, PositionPower.normal);
+
+    // 同じ軌跡に続けて保存する
+    source.emit(_point(60, 34.2));
+    await pumpEventQueue();
     await s.stop();
-    expect(await repository.fetchPoints(trackId), hasLength(1));
+    expect(await repository.fetchPoints(trackId), hasLength(2));
+    expect(source.isListening, isFalse);
+  });
+
+  test('測位が続けて止まると、やり直すまでの間を延ばし、最後の間で試し続ける', () async {
+    final interruptions = <String>[];
+    final s = session(
+      interruptions: interruptions,
+      retryDelays: const [
+        Duration(milliseconds: 10),
+        Duration(milliseconds: 200),
+      ],
+    )..start();
+
+    source.emitError(Exception('1 回目'));
+    await Future<void>.delayed(const Duration(milliseconds: 40));
+    expect(source.isListening, isTrue);
+
+    source.emitError(Exception('2 回目'));
+    await Future<void>.delayed(const Duration(milliseconds: 40));
+    // 2 回目は 200 ミリ秒空けるので、まだやり直していない
+    expect(source.isListening, isFalse);
+    await Future<void>.delayed(const Duration(milliseconds: 250));
+    expect(source.isListening, isTrue);
+    expect(interruptions, hasLength(2));
+    await s.stop();
+  });
+
+  test('やり直しを待っている間に終えたら、もう測位しない', () async {
+    final s = session(retryDelays: const [Duration(milliseconds: 20)])..start();
+
+    source.emitError(Exception('GPS が使えません'));
+    await pumpEventQueue();
+    await s.stop();
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    expect(source.isListening, isFalse);
   });
 
   test('保存できなかったら、失敗を知らせて測位をやめる', () async {
