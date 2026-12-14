@@ -110,7 +110,24 @@ class TrackPoints extends Table {
   RealColumn get speed => real().nullable()();
 }
 
-@DriftDatabase(tables: [Spots, SpotCells, Tracks, TrackPoints])
+/// 「行った」スポット。スポットの詳細の「行った」ボタンで付ける(features.md 1-12)。
+///
+/// 軌跡と同じく、端末にしかない記録が入る。spots はマス目ごとに消して入れ替える
+/// キャッシュなので、そこに列を足すと記録が消えてしまう。別の表にし、外部キーも張らず
+/// スポットの ID だけを持つ(ADR 0040)。
+@DataClassName('VisitedSpotRow')
+class VisitedSpots extends Table {
+  /// スポットの ID(Spots.id と同じ値)。
+  TextColumn get spotId => text()();
+
+  /// 初めて「行った」にした日時。
+  DateTimeColumn get visitedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {spotId};
+}
+
+@DriftDatabase(tables: [Spots, SpotCells, Tracks, TrackPoints, VisitedSpots])
 class AppDatabase extends _$AppDatabase {
   /// テストではインメモリの executor を渡す。
   AppDatabase([QueryExecutor? executor])
@@ -128,7 +145,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -163,6 +180,10 @@ class AppDatabase extends _$AppDatabase {
         // v4: 時刻だけで点を探す索引を追加。v3 から上げるときだけ作る
         // (v2 以前から上げるときは、上の createTable で表と一緒に作られている)。
         if (from == 3) await m.createIndex(trackPointsTime);
+      }
+      if (from < 5) {
+        // v5: 「行った」スポットの表を追加。
+        await m.createTable(visitedSpots);
       }
     },
   );
