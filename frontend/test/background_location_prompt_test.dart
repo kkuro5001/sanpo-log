@@ -44,6 +44,8 @@ Widget _app({
       (ref) async => const LocationAvailable(LatLng(34.7817, 135.4694)),
     ),
     spotsInRadiusProvider.overrideWith((ref) async => const []),
+    // 「行った」の記録は DB を使わず、空にする
+    visitedSpotIdsProvider.overrideWith((ref) => Stream.value(const {})),
     trackRecorderProvider.overrideWith(recording ? _Recording.new : _Idle.new),
     backgroundLocationGrantedProvider.overrideWith((ref) async => granted),
     backgroundLocationRequestProvider.overrideWithValue(() async {

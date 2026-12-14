@@ -1,6 +1,6 @@
 # データモデル
 
-最終更新: 2026-12-07
+最終更新: 2026-12-14
 
 現時点で**確定しているのはアプリ内のスポットモデルだけ**。サーバー側の DB は未設計で、以下は検討メモを含む。
 
@@ -109,13 +109,14 @@ API が Overpass から取得済みのマス目(`backend/db/init/002_spot_cells.
 
 ## 3. 端末側 DB(一部実装済み)
 
-drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。スポットはマス目単位で取得し、周辺検索は端末内で行う([ADR 0008](../adr/0008-search-spots-on-device-by-geohash-cells.md))。定義は `frontend/lib/core/database/app_database.dart`。現在のスキーマバージョンは 4。外部キー制約は接続ごとに `PRAGMA foreign_keys = ON` で有効にしている。表の型の `DATETIME` は drift の `DateTimeColumn` のことで、SQLite には INTEGER の UNIX 秒(ミリ秒ではない)で入る。bool は INTEGER の 0/1、enum は名前の文字列で入る(Android 実機の DB で確かめた。[experiments/android-track-data.md](../experiments/android-track-data.md))。Android では画面と記録用の裏の処理が別々に接続して同時に書き込むため、WAL モード(`journal_mode = WAL`)にし、書き込みが重なったときは最大 5 秒待つ(`busy_timeout = 5000`)([ADR 0018](../adr/0018-keep-recording-after-app-closed-on-android.md))。
+drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。スポットはマス目単位で取得し、周辺検索は端末内で行う([ADR 0008](../adr/0008-search-spots-on-device-by-geohash-cells.md))。定義は `frontend/lib/core/database/app_database.dart`。現在のスキーマバージョンは 5。外部キー制約は接続ごとに `PRAGMA foreign_keys = ON` で有効にしている。表の型の `DATETIME` は drift の `DateTimeColumn` のことで、SQLite には INTEGER の UNIX 秒(ミリ秒ではない)で入る。bool は INTEGER の 0/1、enum は名前の文字列で入る(Android 実機の DB で確かめた。[experiments/android-track-data.md](../experiments/android-track-data.md))。Android では画面と記録用の裏の処理が別々に接続して同時に書き込むため、WAL モード(`journal_mode = WAL`)にし、書き込みが重なったときは最大 5 秒待つ(`busy_timeout = 5000`)([ADR 0018](../adr/0018-keep-recording-after-app-closed-on-android.md))。
 
 | テーブル | 役割 | 状態 |
 |---|---|---|
 | `spots` | サーバーから取得したスポットのキャッシュ | ✅ |
 | `spot_cells` | 取得済みの geohash マス目と取得日時 | ✅ |
 | `tracks` / `track_points` | 軌跡。入手元(`googleTimeline` / `appGps`)を持つ。点は測位したままを保存し、ノイズ除去は読むときに行う([ADR 0015](../adr/0015-save-raw-gps-points-on-manual-start.md)) | ✅(アプリの GPS 記録のみ) |
+| `visited_spots` | 利用者が「行った」にしたスポット(features 1-12) | ✅ |
 | `visits` | 滞在した区間。Google タイムラインの滞在と、アプリで検出した滞在を同じ表に入れる | ⬜ |
 | `outbox` | 送信待ちキュー。冪等キーを持つ | ⬜ |
 
@@ -170,6 +171,15 @@ drift / SQLite を前提とする([ADR 0003](../adr/0003-offline-first.md))。�
 | `speed` | REAL NULL | 速度(m/s)。端末が精度を返さないときは NULL |
 
 インデックス: `(track_id, recorded_at)`(軌跡ごとに時刻順で読む)、`recorded_at`(振り返りで、日付と時間の範囲から軌跡をまたいで点を探す。v4 で追加、[ADR 0017](../adr/0017-select-history-by-day-and-time-range.md))
+
+### visited_spots(実装済み)
+
+利用者がスポットの詳細の「行った」ボタンで付けたスポット。読み書きは `frontend/lib/features/spots/visited_spot_repository.dart`。v5 で追加。**端末にしかない記録なので、スキーマを変えるときも作り直さず中身を残す。** `spots` はマス目ごとに消して入れ替えるキャッシュなので、そこに列を足さず別の表にし、外部キーも張らない([ADR 0040](../adr/0040-keep-visited-spots-in-separate-table.md))。スポットがキャッシュから消えても記録は残り、同じ ID で取り直されればまた「行った」として出る。
+
+| 列 | 型 | 内容 |
+|---|---|---|
+| `spot_id` | TEXT 主キー | `spots.id` と同じ値(OSM の type + id) |
+| `visited_at` | DATETIME | 初めて「行った」にした日時。もう一度付けても書き換えない。取り消すと行ごと消す |
 
 ### スポットキャッシュの鮮度と容量(未対応)
 

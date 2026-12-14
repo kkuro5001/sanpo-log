@@ -43,6 +43,8 @@ Widget _app(LocationState location, {List<int>? calls, LatLng? live}) =>
           (ref) => live == null ? const Stream.empty() : Stream.value(live),
         ),
         spotsInRadiusProvider.overrideWith((ref) async => const []),
+        // 「行った」の記録は DB を使わず、空にする
+        visitedSpotIdsProvider.overrideWith((ref) => Stream.value(const {})),
       ],
       child: const MaterialApp(home: HomeMapScreen()),
     );

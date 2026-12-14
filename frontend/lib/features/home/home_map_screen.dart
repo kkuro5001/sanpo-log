@@ -5,6 +5,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../../core/map/sanpo_map.dart';
 import '../location/location_providers.dart';
+import '../spots/facing.dart';
 import '../spots/spot.dart';
 import '../spots/spot_providers.dart';
 import '../tracks/background_location.dart';
@@ -20,6 +21,12 @@ class HomeMapScreen extends ConsumerStatefulWidget {
 
 class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
   final _mapController = SanpoMapController();
+
+  /// 提案シートの今の高さ(画面に対する割合)。地図のボタンをシートのすぐ上に置くために追う。
+  double _sheetExtent = _SuggestionSheet.initialSize;
+
+  /// シートをこれより高く引き出したら、地図のボタンを隠す(画面の上の方に浮いて邪魔になるため)。
+  static const _hideButtonsAbove = 0.5;
 
   /// 地図は [fallbackMapCenter] で即座に描き、現在地が確定したら移動する。
   /// 測位を待ってから描画すると、室内では十数秒間なにも出ない画面になるため。
@@ -77,9 +84,18 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
     final center = ref.watch(mapCenterProvider);
     final locationState = ref.watch(currentLocationProvider);
     final livePosition = ref.watch(livePositionProvider).value;
-    final nearby = ref.watch(nearbySpotsProvider);
+    // 「おすすめ 1 つ」がオンならその 1 つだけ、オフなら提案のすべて
+    final shown = ref.watch(shownSpotsProvider);
+    final recommending = ref.watch(recommendationProvider) != null;
+    final facingOnly = ref.watch(facingOnlyProvider);
     final radius = ref.watch(searchRadiusProvider);
     final spotsAsync = ref.watch(spotsInRadiusProvider);
+    final visited = ref.watch(visitedSpotIdsProvider).value ?? const {};
+    final heading = ref.watch(activeHeadingProvider);
+    final facingOrigin = ref.watch(facingOriginProvider);
+    final facing = heading == null
+        ? null
+        : facingEdges(facingOrigin, heading, radius);
 
     return Scaffold(
       body: Stack(
@@ -96,6 +112,19 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
               padding: EdgeInsets.only(
                 bottom: constraints.maxHeight * _SuggestionSheet.initialSize,
               ),
+              // 「向いている方向だけ」で絞っているときは、扇の両端を破線で描く
+              lineLayers: [
+                if (facing case (final left, final right))
+                  [
+                    for (final edge in [left, right])
+                      MapLine(
+                        points: [facingOrigin, edge],
+                        color: Colors.blue.withValues(alpha: 0.6),
+                        width: 2,
+                        dashed: true,
+                      ),
+                  ],
+              ],
               // 提案範囲の可視化
               circles: [
                 MapCircle(
@@ -106,13 +135,18 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
                 ),
               ],
               badges: [
-                for (final n in nearby)
+                for (final n in shown)
                   MapBadge(
                     point: n.spot.position,
                     size: 40,
-                    color: n.spot.category.color,
-                    icon: n.spot.category.icon,
-                    onTap: () => _showSpotDetail(n),
+                    // 「行った」スポットは薄くして、まだ行っていない所を目立たせる
+                    color: visited.contains(n.spot.id)
+                        ? n.spot.category.color.withValues(alpha: 0.4)
+                        : n.spot.category.color,
+                    icon: visited.contains(n.spot.id)
+                        ? Icons.check
+                        : n.spot.category.icon,
+                    onTap: () => _showSpotDetail(n, recommended: recommending),
                   ),
               ],
               // 現在地がわからないときは出さない(使えない理由は上部の案内に出す)
@@ -130,32 +164,162 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
               ],
             ),
           ),
-          _SuggestionSheet(nearby: nearby, onTapSpot: _showSpotDetail),
-        ],
-      ),
-      floatingActionButton: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          FloatingActionButton.small(
-            heroTag: 'my_location',
-            onPressed: _goToCurrentLocation,
-            tooltip: '現在地へ',
-            child: const Icon(Icons.my_location),
+          NotificationListener<DraggableScrollableNotification>(
+            onNotification: (n) {
+              setState(() => _sheetExtent = n.extent);
+              return false;
+            },
+            child: _SuggestionSheet(
+              spots: shown,
+              recommending: recommending,
+              onTapSpot: (n) => _showSpotDetail(n, recommended: recommending),
+              onPickAnother: _pickAnother,
+            ),
           ),
-          const SizedBox(height: 12),
-          const _BackgroundLocationPrompt(),
-          const _RecordButton(),
+          // 地図のボタンは、シートに重ならないようシートの上端のすぐ上に置き、シートを
+          // 引き出したら一緒に上がる。Scaffold の floatingActionButton だと画面の下に
+          // 固定され、シートの見出しや半径の表示に重なっていた
+          Positioned.fill(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final hidden = _sheetExtent > _hideButtonsAbove;
+                return Stack(
+                  children: [
+                    Positioned(
+                      right: 16,
+                      bottom: constraints.maxHeight * _sheetExtent + 12,
+                      child: IgnorePointer(
+                        ignoring: hidden,
+                        child: AnimatedOpacity(
+                          opacity: hidden ? 0 : 1,
+                          duration: const Duration(milliseconds: 150),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              _ToggleFab(
+                                heroTag: 'facing_only',
+                                icon: Icons.navigation,
+                                selected: facingOnly,
+                                tooltip: facingOnly
+                                    ? '向いている方向だけ出すのをやめる'
+                                    : '向いている方向だけ出す',
+                                onPressed: _toggleFacing,
+                              ),
+                              const SizedBox(height: 8),
+                              _ToggleFab(
+                                heroTag: 'recommend_one',
+                                icon: Icons.casino,
+                                selected: recommending,
+                                tooltip: recommending
+                                    ? 'すべてのスポットに戻す'
+                                    : 'おすすめを 1 つだけ出す',
+                                onPressed: _toggleRecommendation,
+                              ),
+                              const SizedBox(height: 8),
+                              FloatingActionButton.small(
+                                heroTag: 'my_location',
+                                onPressed: _goToCurrentLocation,
+                                tooltip: '現在地へ',
+                                child: const Icon(Icons.my_location),
+                              ),
+                              const SizedBox(height: 12),
+                              const _BackgroundLocationPrompt(),
+                              const _RecordButton(),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
         ],
       ),
     );
   }
 
-  void _showSpotDetail(NearbySpot n) {
+  /// 「向いている方向だけ」ボタン(features.md 1-10、ADR 0041)。
+  /// オンにしても向きがわからなければ(コンパスがない・Web)、絞り込めないことを知らせる。
+  Future<void> _toggleFacing() async {
+    final notifier = ref.read(facingOnlyProvider.notifier)..toggle();
+    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    if (!ref.read(facingOnlyProvider)) return;
+    final heading = await ref
+        .read(headingProvider.future)
+        .timeout(const Duration(seconds: 3), onTimeout: () => null)
+        .catchError((Object _) => null);
+    if (!mounted || !ref.read(facingOnlyProvider)) return;
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          heading == null
+              ? 'この端末では向きがわからないため、すべての方向のスポットを出しています'
+              : '${compassPointName(heading)}の方向のスポットだけを出しています',
+        ),
+      ),
+    );
+    // 向きがわからないまま「オン」の見た目で残さない
+    if (heading == null) notifier.toggle();
+  }
+
+  /// 「おすすめ 1 つ」ボタン(features.md 1-11、ADR 0042)。オンにすると、いま出している
+  /// スポットから 1 つ選んで地図と一覧をその 1 つにし、詳細を開く。オフで全部に戻す。
+  void _toggleRecommendation() {
+    final recommendation = ref.read(recommendationProvider.notifier);
+    if (ref.read(recommendationProvider) != null) {
+      recommendation.stop();
+      return;
+    }
+    if (!recommendation.start()) {
+      _showNothingToPick();
+      return;
+    }
+    _showRecommended();
+  }
+
+  /// 「別の場所にする」。選び直して、地図をそこへ動かす。
+  void _pickAnother() {
+    if (!ref.read(recommendationProvider.notifier).pickAnother()) {
+      _showNothingToPick();
+      return;
+    }
+    _showRecommended();
+  }
+
+  void _showRecommended() {
+    final picked = ref.read(recommendationProvider);
+    if (picked == null) return;
+    _mapController.moveTo(picked.spot.position, _initialZoom);
+    _showSpotDetail(picked, recommended: true);
+  }
+
+  void _showNothingToPick() {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(content: Text('選べるスポットがありません。半径を広げるか、絞り込みを見直してください')),
+      );
+  }
+
+  /// [recommended] なら、詳細に「おすすめの寄り道」と「別の場所にする」を出す。
+  void _showSpotDetail(NearbySpot n, {bool recommended = false}) {
     showModalBottomSheet(
       context: context,
       showDragHandle: true,
-      builder: (_) => _SpotDetail(nearby: n),
+      // 一覧から開くと、本文の高さが画面の半分を超えることがある
+      isScrollControlled: true,
+      builder: (sheetContext) => _SpotDetail(
+        nearby: n,
+        onPickAnother: recommended
+            ? () {
+                Navigator.pop(sheetContext);
+                _pickAnother();
+              }
+            : null,
+      ),
     );
   }
 }
@@ -318,7 +482,8 @@ class _BackgroundLocationPromptState
   }
 }
 
-/// カテゴリの表示フィルタ。件数つきで、構成が一目でわかるようにしている。
+/// 表示の絞り込み。先頭に「行ったことがない所だけ」、続けてカテゴリを件数つきで並べ、
+/// 構成が一目でわかるようにしている。
 class _CategoryFilter extends ConsumerWidget {
   const _CategoryFilter();
 
@@ -326,6 +491,7 @@ class _CategoryFilter extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final visible = ref.watch(visibleCategoriesProvider);
     final counts = ref.watch(categoryCountsProvider);
+    final hideVisited = ref.watch(hideVisitedProvider);
 
     // 半径内に 1 件もないカテゴリはチップごと出さない
     final shown = SpotCategory.values.where((c) => (counts[c] ?? 0) > 0);
@@ -337,12 +503,24 @@ class _CategoryFilter extends ConsumerWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         children: [
+          // 件数が 0 になっても消さない(オンのまま戻せなくなるため)
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: _FilterChip(
+              icon: Icons.flag,
+              label: '行ったことがない所だけ',
+              color: Theme.of(context).colorScheme.primary,
+              selected: hideVisited,
+              onTap: () => ref.read(hideVisitedProvider.notifier).toggle(),
+            ),
+          ),
           for (final c in shown)
             Padding(
               padding: const EdgeInsets.only(right: 8),
-              child: _CategoryChip(
-                category: c,
-                count: counts[c] ?? 0,
+              child: _FilterChip(
+                icon: c.icon,
+                label: '${c.label} ${counts[c] ?? 0}',
+                color: c.color,
                 selected: visible.contains(c),
                 onTap: () =>
                     ref.read(visibleCategoriesProvider.notifier).toggle(c),
@@ -354,26 +532,27 @@ class _CategoryFilter extends ConsumerWidget {
   }
 }
 
-/// カテゴリ 1 件分のチップ。
+/// 絞り込み 1 件分のチップ。
 ///
 /// FilterChip は日本語ラベルのときに幅の計算が合わず文字が欠けたため、
 /// 内部寸法に頼らない作りにしている。
-class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({
-    required this.category,
-    required this.count,
+class _FilterChip extends StatelessWidget {
+  const _FilterChip({
+    required this.icon,
+    required this.label,
+    required this.color,
     required this.selected,
     required this.onTap,
   });
 
-  final SpotCategory category;
-  final int count;
+  final IconData icon;
+  final String label;
+  final Color color;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final color = category.color;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(20),
@@ -390,13 +569,13 @@ class _CategoryChip extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              category.icon,
+              icon,
               size: 18,
               color: selected ? color : Theme.of(context).disabledColor,
             ),
             const SizedBox(width: 6),
             Text(
-              '${category.label} $count',
+              label,
               softWrap: false,
               style: TextStyle(
                 color: selected ? null : Theme.of(context).disabledColor,
@@ -410,11 +589,21 @@ class _CategoryChip extends StatelessWidget {
 }
 
 /// 画面下部の提案一覧。地図を見ながら引き出せるようにシートにしている。
+///
+/// 「おすすめ 1 つ」がオンのときは、見出しを「おすすめの寄り道」にし、「別の場所にする」を出す。
 class _SuggestionSheet extends ConsumerWidget {
-  const _SuggestionSheet({required this.nearby, required this.onTapSpot});
+  const _SuggestionSheet({
+    required this.spots,
+    required this.recommending,
+    required this.onTapSpot,
+    required this.onPickAnother,
+  });
 
-  final List<NearbySpot> nearby;
+  /// 一覧に出すスポット(おすすめがオンならその 1 つ)。
+  final List<NearbySpot> spots;
+  final bool recommending;
   final void Function(NearbySpot) onTapSpot;
+  final VoidCallback onPickAnother;
 
   /// 最初に開いている高さ(画面に対する割合)。
   static const initialSize = 0.25;
@@ -427,6 +616,7 @@ class _SuggestionSheet extends ConsumerWidget {
     final searching = ref.watch(
       spotsInRadiusProvider.select((s) => s.isLoading && !s.hasValue),
     );
+    final visited = ref.watch(visitedSpotIdsProvider).value ?? const {};
 
     return DraggableScrollableSheet(
       initialChildSize: initialSize,
@@ -446,10 +636,18 @@ class _SuggestionSheet extends ConsumerWidget {
                       child: Text(
                         searching
                             ? '近くの寄り道を探しています…'
-                            : '近くの寄り道 ${nearby.length} 件',
+                            : recommending
+                            ? 'おすすめの寄り道'
+                            : '近くの寄り道 ${spots.length} 件',
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ),
+                    if (recommending)
+                      TextButton.icon(
+                        onPressed: onPickAnother,
+                        icon: const Icon(Icons.refresh, size: 18),
+                        label: const Text('別の場所にする'),
+                      ),
                     Text('${radius.round()}m'),
                   ],
                 ),
@@ -467,8 +665,12 @@ class _SuggestionSheet extends ConsumerWidget {
               const _CategoryFilter(),
               const SizedBox(height: 8),
               Expanded(
+                // ListView は、何も指定しないと画面上端の余白(ステータスバーの高さ)を
+                // 自分の上にも空ける。シートは画面の下にあるので要らず、絞り込みの下が
+                // 空白になっていた(Pixel 9a で約 58dp)。3 つとも余白なしにする
                 child: searching
                     ? ListView(
+                        padding: EdgeInsets.zero,
                         controller: scrollController,
                         children: const [
                           Padding(
@@ -477,25 +679,27 @@ class _SuggestionSheet extends ConsumerWidget {
                           ),
                         ],
                       )
-                    : nearby.isEmpty
+                    : spots.isEmpty
                     ? ListView(
+                        padding: EdgeInsets.zero,
                         controller: scrollController,
                         children: const [
                           Padding(
                             padding: EdgeInsets.all(24),
                             child: Text(
                               'この範囲に提案できるスポットがありません。\n'
-                              '半径を広げるか、カテゴリの絞り込みを見直してください。',
+                              '半径を広げるか、絞り込みを見直してください。',
                               textAlign: TextAlign.center,
                             ),
                           ),
                         ],
                       )
                     : ListView.builder(
+                        padding: EdgeInsets.zero,
                         controller: scrollController,
-                        itemCount: nearby.length,
+                        itemCount: spots.length,
                         itemBuilder: (context, i) {
-                          final n = nearby[i];
+                          final n = spots[i];
                           return ListTile(
                             leading: CircleAvatar(
                               backgroundColor: n.spot.category.color,
@@ -506,7 +710,11 @@ class _SuggestionSheet extends ConsumerWidget {
                               ),
                             ),
                             title: Text(n.spot.name),
-                            subtitle: Text(n.spot.category.label),
+                            subtitle: Text(
+                              visited.contains(n.spot.id)
+                                  ? '${n.spot.category.label} ・ 行った'
+                                  : n.spot.category.label,
+                            ),
                             trailing: Text('${n.distanceMeters.round()}m'),
                             onTap: () => onTapSpot(n),
                           );
@@ -522,20 +730,48 @@ class _SuggestionSheet extends ConsumerWidget {
 }
 
 /// ピンをタップしたときの詳細。OSM の補助タグをそのまま並べている。
-class _SpotDetail extends StatelessWidget {
-  const _SpotDetail({required this.nearby});
+///
+/// 「行った」ボタンで、行ったことのある場所として記録する(もう一度押すと取り消す)。
+///
+/// 「おすすめ 1 つ」で開いたときは、上に「おすすめの寄り道」と「別の場所にする」を出す。
+class _SpotDetail extends ConsumerWidget {
+  const _SpotDetail({required this.nearby, this.onPickAnother});
 
   final NearbySpot nearby;
 
+  /// 「別の場所にする」を押したとき。null なら(ふつうに開いたとき)ボタンを出さない。
+  final VoidCallback? onPickAnother;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final spot = nearby.spot;
+    final visited =
+        ref.watch(visitedSpotIdsProvider).value?.contains(spot.id) ?? false;
+    final repository = ref.read(visitedSpotRepositoryProvider);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (onPickAnother case final pickAnother?)
+            Row(
+              children: [
+                const Icon(Icons.casino, size: 18),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    'おすすめの寄り道',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: pickAnother,
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('別の場所にする'),
+                ),
+              ],
+            ),
           Row(
             children: [
               Icon(spot.category.icon, color: spot.category.color),
@@ -551,8 +787,24 @@ class _SpotDetail extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             '${spot.category.label} ・ ${nearby.distanceMeters.round()}m'
-            '${spot.isChain ? " ・ チェーン" : ""}',
+            '${spot.isChain ? " ・ チェーン" : ""}'
+            '${visited ? " ・ 行った" : ""}',
             style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: visited
+                ? OutlinedButton.icon(
+                    onPressed: () => repository.unmark(spot.id),
+                    icon: const Icon(Icons.undo),
+                    label: const Text('「行った」を取り消す'),
+                  )
+                : FilledButton.icon(
+                    onPressed: () => repository.markVisited(spot.id),
+                    icon: const Icon(Icons.check),
+                    label: const Text('行った'),
+                  ),
           ),
           if (spot.tags.isNotEmpty) ...[
             const Divider(height: 24),
@@ -643,6 +895,36 @@ class _TopBanner extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 地図の右下に置く、オン/オフを切り替える小さい丸ボタン。オンのときは塗りつぶす。
+class _ToggleFab extends StatelessWidget {
+  const _ToggleFab({
+    required this.heroTag,
+    required this.icon,
+    required this.selected,
+    required this.tooltip,
+    required this.onPressed,
+  });
+
+  final String heroTag;
+  final IconData icon;
+  final bool selected;
+  final String tooltip;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return FloatingActionButton.small(
+      heroTag: heroTag,
+      onPressed: onPressed,
+      tooltip: tooltip,
+      backgroundColor: selected ? colors.primary : null,
+      foregroundColor: selected ? colors.onPrimary : null,
+      child: Icon(icon),
     );
   }
 }

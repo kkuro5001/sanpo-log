@@ -1550,6 +1550,225 @@ class TrackPointsCompanion extends UpdateCompanion<TrackPointRow> {
   }
 }
 
+class $VisitedSpotsTable extends VisitedSpots
+    with TableInfo<$VisitedSpotsTable, VisitedSpotRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $VisitedSpotsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _spotIdMeta = const VerificationMeta('spotId');
+  @override
+  late final GeneratedColumn<String> spotId = GeneratedColumn<String>(
+    'spot_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _visitedAtMeta = const VerificationMeta(
+    'visitedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> visitedAt = GeneratedColumn<DateTime>(
+    'visited_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [spotId, visitedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'visited_spots';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<VisitedSpotRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('spot_id')) {
+      context.handle(
+        _spotIdMeta,
+        spotId.isAcceptableOrUnknown(data['spot_id']!, _spotIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_spotIdMeta);
+    }
+    if (data.containsKey('visited_at')) {
+      context.handle(
+        _visitedAtMeta,
+        visitedAt.isAcceptableOrUnknown(data['visited_at']!, _visitedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_visitedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {spotId};
+  @override
+  VisitedSpotRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return VisitedSpotRow(
+      spotId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}spot_id'],
+      )!,
+      visitedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}visited_at'],
+      )!,
+    );
+  }
+
+  @override
+  $VisitedSpotsTable createAlias(String alias) {
+    return $VisitedSpotsTable(attachedDatabase, alias);
+  }
+}
+
+class VisitedSpotRow extends DataClass implements Insertable<VisitedSpotRow> {
+  /// スポットの ID(Spots.id と同じ値)。
+  final String spotId;
+
+  /// 初めて「行った」にした日時。
+  final DateTime visitedAt;
+  const VisitedSpotRow({required this.spotId, required this.visitedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['spot_id'] = Variable<String>(spotId);
+    map['visited_at'] = Variable<DateTime>(visitedAt);
+    return map;
+  }
+
+  VisitedSpotsCompanion toCompanion(bool nullToAbsent) {
+    return VisitedSpotsCompanion(
+      spotId: Value(spotId),
+      visitedAt: Value(visitedAt),
+    );
+  }
+
+  factory VisitedSpotRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return VisitedSpotRow(
+      spotId: serializer.fromJson<String>(json['spotId']),
+      visitedAt: serializer.fromJson<DateTime>(json['visitedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'spotId': serializer.toJson<String>(spotId),
+      'visitedAt': serializer.toJson<DateTime>(visitedAt),
+    };
+  }
+
+  VisitedSpotRow copyWith({String? spotId, DateTime? visitedAt}) =>
+      VisitedSpotRow(
+        spotId: spotId ?? this.spotId,
+        visitedAt: visitedAt ?? this.visitedAt,
+      );
+  VisitedSpotRow copyWithCompanion(VisitedSpotsCompanion data) {
+    return VisitedSpotRow(
+      spotId: data.spotId.present ? data.spotId.value : this.spotId,
+      visitedAt: data.visitedAt.present ? data.visitedAt.value : this.visitedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VisitedSpotRow(')
+          ..write('spotId: $spotId, ')
+          ..write('visitedAt: $visitedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(spotId, visitedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is VisitedSpotRow &&
+          other.spotId == this.spotId &&
+          other.visitedAt == this.visitedAt);
+}
+
+class VisitedSpotsCompanion extends UpdateCompanion<VisitedSpotRow> {
+  final Value<String> spotId;
+  final Value<DateTime> visitedAt;
+  final Value<int> rowid;
+  const VisitedSpotsCompanion({
+    this.spotId = const Value.absent(),
+    this.visitedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  VisitedSpotsCompanion.insert({
+    required String spotId,
+    required DateTime visitedAt,
+    this.rowid = const Value.absent(),
+  }) : spotId = Value(spotId),
+       visitedAt = Value(visitedAt);
+  static Insertable<VisitedSpotRow> custom({
+    Expression<String>? spotId,
+    Expression<DateTime>? visitedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (spotId != null) 'spot_id': spotId,
+      if (visitedAt != null) 'visited_at': visitedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  VisitedSpotsCompanion copyWith({
+    Value<String>? spotId,
+    Value<DateTime>? visitedAt,
+    Value<int>? rowid,
+  }) {
+    return VisitedSpotsCompanion(
+      spotId: spotId ?? this.spotId,
+      visitedAt: visitedAt ?? this.visitedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (spotId.present) {
+      map['spot_id'] = Variable<String>(spotId.value);
+    }
+    if (visitedAt.present) {
+      map['visited_at'] = Variable<DateTime>(visitedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VisitedSpotsCompanion(')
+          ..write('spotId: $spotId, ')
+          ..write('visitedAt: $visitedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1557,6 +1776,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SpotCellsTable spotCells = $SpotCellsTable(this);
   late final $TracksTable tracks = $TracksTable(this);
   late final $TrackPointsTable trackPoints = $TrackPointsTable(this);
+  late final $VisitedSpotsTable visitedSpots = $VisitedSpotsTable(this);
   late final Index spotsLatLon = Index(
     'spots_lat_lon',
     'CREATE INDEX spots_lat_lon ON spots (lat, lon)',
@@ -1582,6 +1802,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     spotCells,
     tracks,
     trackPoints,
+    visitedSpots,
     spotsLatLon,
     spotsGeohash,
     trackPointsTrackTime,
@@ -2669,6 +2890,158 @@ typedef $$TrackPointsTableProcessedTableManager =
       TrackPointRow,
       PrefetchHooks Function({bool trackId})
     >;
+typedef $$VisitedSpotsTableCreateCompanionBuilder =
+    VisitedSpotsCompanion Function({
+      required String spotId,
+      required DateTime visitedAt,
+      Value<int> rowid,
+    });
+typedef $$VisitedSpotsTableUpdateCompanionBuilder =
+    VisitedSpotsCompanion Function({
+      Value<String> spotId,
+      Value<DateTime> visitedAt,
+      Value<int> rowid,
+    });
+
+class $$VisitedSpotsTableFilterComposer
+    extends Composer<_$AppDatabase, $VisitedSpotsTable> {
+  $$VisitedSpotsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get spotId => $composableBuilder(
+    column: $table.spotId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get visitedAt => $composableBuilder(
+    column: $table.visitedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$VisitedSpotsTableOrderingComposer
+    extends Composer<_$AppDatabase, $VisitedSpotsTable> {
+  $$VisitedSpotsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get spotId => $composableBuilder(
+    column: $table.spotId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get visitedAt => $composableBuilder(
+    column: $table.visitedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$VisitedSpotsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $VisitedSpotsTable> {
+  $$VisitedSpotsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get spotId =>
+      $composableBuilder(column: $table.spotId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get visitedAt =>
+      $composableBuilder(column: $table.visitedAt, builder: (column) => column);
+}
+
+class $$VisitedSpotsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $VisitedSpotsTable,
+          VisitedSpotRow,
+          $$VisitedSpotsTableFilterComposer,
+          $$VisitedSpotsTableOrderingComposer,
+          $$VisitedSpotsTableAnnotationComposer,
+          $$VisitedSpotsTableCreateCompanionBuilder,
+          $$VisitedSpotsTableUpdateCompanionBuilder,
+          (
+            VisitedSpotRow,
+            BaseReferences<_$AppDatabase, $VisitedSpotsTable, VisitedSpotRow>,
+          ),
+          VisitedSpotRow,
+          PrefetchHooks Function()
+        > {
+  $$VisitedSpotsTableTableManager(_$AppDatabase db, $VisitedSpotsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$VisitedSpotsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$VisitedSpotsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$VisitedSpotsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> spotId = const Value.absent(),
+                Value<DateTime> visitedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VisitedSpotsCompanion(
+                spotId: spotId,
+                visitedAt: visitedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String spotId,
+                required DateTime visitedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => VisitedSpotsCompanion.insert(
+                spotId: spotId,
+                visitedAt: visitedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$VisitedSpotsTable, VisitedSpotRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $VisitedSpotsTable,
+                    VisitedSpotRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$VisitedSpotsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $VisitedSpotsTable,
+      VisitedSpotRow,
+      $$VisitedSpotsTableFilterComposer,
+      $$VisitedSpotsTableOrderingComposer,
+      $$VisitedSpotsTableAnnotationComposer,
+      $$VisitedSpotsTableCreateCompanionBuilder,
+      $$VisitedSpotsTableUpdateCompanionBuilder,
+      (
+        VisitedSpotRow,
+        BaseReferences<_$AppDatabase, $VisitedSpotsTable, VisitedSpotRow>,
+      ),
+      VisitedSpotRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2681,4 +3054,6 @@ class $AppDatabaseManager {
       $$TracksTableTableManager(_db, _db.tracks);
   $$TrackPointsTableTableManager get trackPoints =>
       $$TrackPointsTableTableManager(_db, _db.trackPoints);
+  $$VisitedSpotsTableTableManager get visitedSpots =>
+      $$VisitedSpotsTableTableManager(_db, _db.visitedSpots);
 }

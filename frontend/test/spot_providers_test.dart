@@ -1,7 +1,9 @@
 import 'package:app/core/database/app_database.dart';
 import 'package:app/features/location/location_providers.dart';
+import 'package:app/features/spots/facing.dart';
 import 'package:app/features/spots/spot.dart';
 import 'package:app/features/spots/spot_providers.dart';
+import 'package:app/features/spots/visited_spot_repository.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,7 +42,7 @@ const _spots = [
   ),
 ];
 
-ProviderContainer _container({LocationState? location}) {
+ProviderContainer _container({LocationState? location, double? heading}) {
   final db = AppDatabase(NativeDatabase.memory());
   final container = ProviderContainer(
     overrides: [
@@ -52,6 +54,9 @@ ProviderContainer _container({LocationState? location}) {
         (ref) async =>
             location ?? const LocationAvailable(LatLng(34.7817, 135.4694)),
       ),
+      // コンパスと実際の現在地も固定する(豊中駅で [heading] を向いている)
+      headingProvider.overrideWith((ref) => Stream.value(heading)),
+      facingOriginProvider.overrideWithValue(const LatLng(34.7817, 135.4694)),
     ],
   );
   addTearDown(() async {
@@ -61,8 +66,11 @@ ProviderContainer _container({LocationState? location}) {
   return container;
 }
 
-Future<ProviderContainer> _ready({LocationState? location}) async {
-  final container = _container(location: location);
+Future<ProviderContainer> _ready({
+  LocationState? location,
+  double? heading,
+}) async {
+  final container = _container(location: location, heading: heading);
   await container.read(currentLocationProvider.future);
   await container.read(spotsInRadiusProvider.future);
   return container;
@@ -121,6 +129,164 @@ void main() {
     final counts = container.read(categoryCountsProvider);
     expect(counts[SpotCategory.cafe], 1);
     expect(counts[SpotCategory.park], 1);
+  });
+
+  /// 「行った」を付けて、記録の読み込み(stream)が反映されるまで待つ。
+  Future<void> markVisited(ProviderContainer container, String spotId) async {
+    final sub = container.listen(visitedSpotIdsProvider, (_, _) {});
+    addTearDown(sub.close);
+    await container.read(visitedSpotRepositoryProvider).markVisited(spotId);
+    while (!(container.read(visitedSpotIdsProvider).value?.contains(spotId) ??
+        false)) {
+      await Future<void>.delayed(Duration.zero);
+    }
+  }
+
+  test('「行ったことがない所だけ」をオンにすると、行ったスポットは提案から消える', () async {
+    final container = await _ready();
+    await markVisited(container, 'n2');
+
+    // オフのうちは、行ったスポットも出す
+    expect(container.read(nearbySpotsProvider).map((n) => n.spot.name), [
+      '近い喫茶',
+      '近い公園',
+    ]);
+
+    container.read(hideVisitedProvider.notifier).toggle();
+
+    expect(container.read(nearbySpotsProvider).map((n) => n.spot.name), [
+      '近い公園',
+    ]);
+    // カテゴリ別件数も、行ったスポットを数えない
+    final counts = container.read(categoryCountsProvider);
+    expect(counts[SpotCategory.cafe], isNull);
+    expect(counts[SpotCategory.park], 1);
+  });
+
+  test('「行った」を取り消すと、また提案に出る', () async {
+    final container = await _ready();
+    await markVisited(container, 'n2');
+    container.read(hideVisitedProvider.notifier).toggle();
+
+    await container.read(visitedSpotRepositoryProvider).unmark('n2');
+    while (container.read(visitedSpotIdsProvider).value?.contains('n2') ??
+        true) {
+      await Future<void>.delayed(Duration.zero);
+    }
+
+    expect(container.read(nearbySpotsProvider).map((n) => n.spot.name), [
+      '近い喫茶',
+      '近い公園',
+    ]);
+  });
+
+  test('もう一度「行った」にしても、最初に付けた日時を残す', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repository = VisitedSpotRepository(db);
+
+    await repository.markVisited('n1', at: DateTime(2026, 12, 1));
+    await repository.markVisited('n1', at: DateTime(2026, 12, 14));
+
+    final rows = await db.select(db.visitedSpots).get();
+    expect(rows.single.visitedAt, DateTime(2026, 12, 1));
+  });
+
+  /// 「向いている方向だけ」をオンにして、向きが読めるまで待つ。
+  Future<void> faceOn(ProviderContainer container) async {
+    container.read(facingOnlyProvider.notifier).toggle();
+    final sub = container.listen(activeHeadingProvider, (_, _) {});
+    addTearDown(sub.close);
+    await container.read(headingProvider.future);
+  }
+
+  test('「向いている方向だけ」をオンにすると、向いている方向のスポットだけを出す', () async {
+    final container = await _ready(heading: 180); // 南を向いている
+    container.read(searchRadiusProvider.notifier).update(1500);
+    await container.read(spotsInRadiusProvider.future);
+
+    // オフのうちは向きに関係なく出す
+    expect(
+      container.read(nearbySpotsProvider).map((n) => n.spot.name),
+      containsAll(['近い公園', '遠い古墳']),
+    );
+
+    await faceOn(container);
+
+    // 北にある公園(約 33m)と古墳(約 900m)は消え、すぐ近く(30m 未満)の喫茶は残る
+    expect(container.read(nearbySpotsProvider).map((n) => n.spot.name), [
+      '近い喫茶',
+    ]);
+    expect(
+      container.read(categoryCountsProvider)[SpotCategory.history],
+      isNull,
+    );
+  });
+
+  test('北を向けば、北のスポットが出る', () async {
+    final container = await _ready(heading: 0);
+    container.read(searchRadiusProvider.notifier).update(1500);
+    await container.read(spotsInRadiusProvider.future);
+    await faceOn(container);
+
+    expect(
+      container.read(nearbySpotsProvider).map((n) => n.spot.name),
+      containsAll(['近い公園', '遠い古墳']),
+    );
+  });
+
+  test('向きがわからない端末では、オンにしても絞り込まない', () async {
+    final container = await _ready();
+    await faceOn(container);
+
+    expect(container.read(activeHeadingProvider), isNull);
+    expect(container.read(nearbySpotsProvider).map((n) => n.spot.name), [
+      '近い喫茶',
+      '近い公園',
+    ]);
+  });
+
+  test('「おすすめ 1 つ」は、出しているスポットから 1 つ選んで、それだけを出す', () async {
+    final container = await _ready();
+    final recommendation = container.read(recommendationProvider.notifier);
+
+    expect(recommendation.start(), isTrue);
+    final picked = container.read(recommendationProvider)!;
+    expect(['近い喫茶', '近い公園'], contains(picked.spot.name));
+    expect(container.read(shownSpotsProvider).single.spot.id, picked.spot.id);
+
+    // 別の場所にすると、もう一方になる
+    expect(recommendation.pickAnother(), isTrue);
+    expect(
+      container.read(shownSpotsProvider).single.spot.id,
+      isNot(picked.spot.id),
+    );
+
+    recommendation.stop();
+    expect(container.read(shownSpotsProvider), hasLength(2));
+  });
+
+  test('「おすすめ 1 つ」は絞り込みを通ったものから選ぶ', () async {
+    final container = await _ready();
+    container
+        .read(visibleCategoriesProvider.notifier)
+        .toggle(SpotCategory.cafe);
+
+    for (var i = 0; i < 10; i++) {
+      container.read(recommendationProvider.notifier).start();
+      expect(container.read(recommendationProvider)!.spot.name, '近い公園');
+    }
+  });
+
+  test('選べるスポットがなければ、オフのまま', () async {
+    final container = await _ready();
+    container.read(searchRadiusProvider.notifier).update(100);
+    for (final c in SpotCategory.values) {
+      container.read(visibleCategoriesProvider.notifier).toggle(c);
+    }
+
+    expect(container.read(recommendationProvider.notifier).start(), isFalse);
+    expect(container.read(recommendationProvider), isNull);
   });
 
   test('どこにいても現在地をスポットを探す中心にする', () async {

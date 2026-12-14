@@ -106,7 +106,7 @@ class ForegroundTaskRecordingService implements RecordingService {
     );
 
     await FlutterForegroundTask.saveData(key: _trackIdKey, value: trackId);
-    final result = await FlutterForegroundTask.startService(
+    var result = await FlutterForegroundTask.startService(
       serviceId: _serviceId,
       serviceTypes: const [ForegroundServiceTypes.location],
       notificationTitle: 'sanpo+ で記録しています',
@@ -114,6 +114,14 @@ class ForegroundTaskRecordingService implements RecordingService {
       notificationInitialRoute: '/',
       callback: startRecordingCallback,
     );
+    if (result case ServiceRequestFailure(
+      error: ServiceAlreadyStartedException(),
+    )) {
+      // サービスはもう動いているのに、記録中の軌跡の ID を見失っている。アプリの更新の
+      // 直後にアプリを開くと、裏からの起動と画面からの開始が重なってこうなる。
+      // 裏の処理を作り直し、いま保存した ID の軌跡に記録させる(サービスは止めない)
+      result = await FlutterForegroundTask.restartService();
+    }
     if (result case ServiceRequestFailure(:final error)) {
       await FlutterForegroundTask.removeData(key: _trackIdKey);
       return '記録を始められませんでした($error)';

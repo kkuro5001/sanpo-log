@@ -33,6 +33,8 @@ void main() {
             (ref) async => const LocationAvailable(LatLng(34.7817, 135.4694)),
           ),
           spotsInRadiusProvider.overrideWith((ref) async => const []),
+          // 「行った」の記録は DB を使わず、空にする
+          visitedSpotIdsProvider.overrideWith((ref) => Stream.value(const {})),
           trackSummariesProvider.overrideWith((ref) async => const []),
         ],
         child: const MaterialApp(home: AppShell()),
